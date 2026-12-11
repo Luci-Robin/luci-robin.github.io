@@ -297,14 +297,180 @@ footer { text-align: center; color: #a18bb6; font-size: .82rem; margin-top: 18px
     font-size: 2rem;
   }
 }
+      .result-value {
+    font-size: 2rem;
+  }
+}
+
+/* Luci Goes Starward Banner */
+
+.starward-banner {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 24px;
+  width: 100%;
+  padding: 24px 0;
+}
+
+/* Circular character images */
+
+.character-icon {
+  width: 130px;
+  height: 130px;
+  flex-shrink: 0;
+  object-fit: cover;
+  border-radius: 50%;
+  border: 4px solid #d9b8f4;
+  background: #241735;
+
+  box-shadow:
+    0 0 12px #b98ae8,
+    0 0 28px rgba(185, 138, 232, 0.45);
+}
+
+/* Main title */
+
+.banner-title {
+  position: relative;
+  padding: 12px;
+  isolation: isolate;
+}
+
+.banner-title h1 {
+  font-family: Georgia, "Times New Roman", serif;
+  font-style: italic;
+  font-weight: 800;
+  font-size: clamp(2rem, 4vw, 4rem);
+  line-height: 1.05;
+  margin: 0;
+  letter-spacing: -1px;
+  color: #f8f0ff;
+
+  text-shadow:
+    0 0 10px #b98ae8,
+    0 0 24px rgba(185, 138, 232, 0.6);
+}
+
+/* Decorative orbital ring */
+
+.banner-title::before {
+  content: "";
+  position: absolute;
+  inset: 5% -8%;
+  border: 3px solid #b98ae8;
+  border-top-color: transparent;
+  border-bottom-color: #d9b8f4;
+  border-radius: 50%;
+  transform: rotate(-20deg);
+  z-index: -1;
+  opacity: 0.8;
+  pointer-events: none;
+}
+
+/* Decorative stars */
+
+.star {
+  position: absolute;
+  color: #e0c5ff;
+  font-size: 26px;
+  text-shadow: 0 0 12px #b98ae8;
+}
+
+.star-left {
+  left: -14px;
+  bottom: 20%;
+}
+
+.star-right {
+  right: -14px;
+  top: 10%;
+}
+
+.banner-subtitle {
+  font-size: 1.2rem;
+  font-weight: 600;
+  letter-spacing: 4px;
+  color: #d9b8f4;
+  margin-bottom: 12px;
+}
+
+/* Mobile banner */
+
+@media (max-width: 768px) {
+
+  .starward-banner {
+    gap: 10px;
+    padding: 20px 0;
+  }
+
+  .character-icon {
+    width: clamp(48px, 17vw, 90px);
+    height: clamp(48px, 17vw, 90px);
+    border-width: 2px;
+  }
+
+  .banner-title {
+    padding: 6px;
+  }
+
+  .banner-title h1 {
+    font-size: clamp(1.2rem, 5vw, 2.2rem);
+  }
+
+  .banner-title::before {
+    border-width: 2px;
+  }
+
+  .star {
+    font-size: 14px;
+  }
+
+  .star-left {
+    left: -6px;
+  }
+
+  .star-right {
+    right: -6px;
+  }
+
+  .banner-subtitle {
+    font-size: 0.9rem;
+    letter-spacing: 2px;
+  }
+}
+
+</style>
+</head>
+<body>
 </style>
 </head>
 <body>
   <main class="app">
-    <header>
-      <h1>Luci Goes Starward AIO Calculator</h1>
-      <p>Choose a calculator to get started.</p>
-    </header>
+   <header>
+  <div class="starward-banner">
+
+    <img src="HimeNova.png"
+         class="character-icon"
+         alt="HimeNova">
+
+    <div class="banner-title">
+      <span class="star star-left">✦</span>
+
+      <h1>Luci Goes<br>Starward</h1>
+
+      <span class="star star-right">✦</span>
+    </div>
+
+    <img src="Nihilux.png"
+         class="character-icon"
+         alt="Nihilux">
+
+  </div>
+
+  <p class="banner-subtitle">AIO Calculator</p>
+  <p>Choose a calculator to get started.</p>
+</header>
 
     <section class="panel" id="main-menu" aria-labelledby="menu-title">
       <h2 id="menu-title">Main Menu</h2>
