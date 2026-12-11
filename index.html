@@ -535,6 +535,36 @@ height: 150px;
   font-size: 0.8rem;
   margin-top: 18px;
 }
+/* Share Link Button */
+.share-button {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 18px;
+  background: #35234b;
+  color: #d9b8f4;
+  border: 1px solid #b98ae8;
+  border-radius: 30px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  z-index: 1000;
+  box-shadow: 0 0 15px rgba(185, 138, 232, 0.15);
+  transition: background 0.2s, box-shadow 0.2s;
+}
+.share-button:hover {
+  background: #49305f;
+  box-shadow: 0 0 20px rgba(185, 138, 232, 0.35);
+}
+.share-button svg { width: 18px; height: 18px; }
+@media (max-width: 768px) {
+  .share-button { bottom: 12px; right: 12px; padding: 10px 14px; font-size: 0.8rem; }
+  body { padding-bottom: 80px; }
+}
+
 </style>
 </head>
 <body>
@@ -574,6 +604,7 @@ height: 150px;
         <button class="menu-button" type="button" data-open="aha">
           <span>Aha Instant Calculator<small>Calculate the speed of your Aha instants.</small></span>
           <span class="arrow" aria-hidden="true">›</span>
+        </button>
           <button class="menu-button changelog-button"
         type="button" data-open="changelog">
   <span>
@@ -582,7 +613,6 @@ height: 150px;
   </span>
   <span class="arrow" aria-hidden="true">›</span>
 </button>
-        </button>
       </div>
       <p class="version-number">Current Version: v1.2.0</p>
     </section>
@@ -889,6 +919,19 @@ height: 150px;
 </footer>
   </main>
 
+<button class="share-button" id="share-button" type="button">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+       stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <circle cx="18" cy="5" r="3"/>
+    <circle cx="6" cy="12" r="3"/>
+    <circle cx="18" cy="19" r="3"/>
+    <path d="M8.7 10.5 15.3 6.5"/>
+    <path d="M8.7 13.5 15.3 17.5"/>
+  </svg>
+  <span id="share-text" aria-live="polite">Share Link</span>
+</button>
+
+
   <script>
     const menu = document.getElementById('main-menu');
    const pages = {
@@ -996,6 +1039,22 @@ const baseSpeed = 80 + globalPassive + signature;
 const ahaSpeed = baseSpeed + (a1 / 5) + (a2 / 10) + (a3 / 20) + (a4 / 40);
       displayResult('aha-result', 'aha-value', ahaSpeed);
     });
-  </script>
+  // Share Link Button
+let shareTimeout;
+document.getElementById('share-button').addEventListener('click', async () => {
+  const shareText = document.getElementById('share-text');
+  clearTimeout(shareTimeout);
+  try {
+    await navigator.clipboard.writeText('https://luci-robin.github.io/');
+    shareText.textContent = 'Link Copied!';
+  } catch (error) {
+    shareText.textContent = 'Copy Failed';
+  }
+  shareTimeout = setTimeout(() => {
+    shareText.textContent = 'Share Link';
+  }, 2000);
+});
+
+</script>
 </body>
 </html>
