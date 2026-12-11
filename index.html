@@ -224,8 +224,6 @@ footer { text-align: center; color: #a18bb6; font-size: .82rem; margin-top: 18px
 }
 </style>
 </head>
-</style>
-</head>
 <body>
   <main class="app">
     <header>
@@ -268,61 +266,183 @@ footer { text-align: center; color: #a18bb6; font-size: .82rem; margin-top: 18px
             <input id="aa-decimal" name="aaDecimal" type="number" step="any" placeholder="e.g. 0.25" required>
           </div>
         </div>
+        <section class="aa-reference">
+  <h3>Sources of Action Advance (AA)</h3>
+
+  <div class="aa-table-wrap">
+    <table class="aa-table">
+
+      <thead>
+        <tr>
+          <th>AA Decimal</th>
+          <th>1</th>
+          <th>1</th>
+          <th>0.7</th>
+          <th>0.5</th>
+          <th>0.4</th>
+          <th>0.38</th>
+          <th>0.35</th>
+          <th>0.33</th>
+          <th>0.3</th>
+          <th>0.25</th>
+          <th>0.24</th>
+          <th>0.2</th>
+          <th>0.16</th>
+          <th>0.15</th>
+          <th>0.12</th>
+          <th>0.1</th>
+        </tr>
+
+        <tr>
+          <th>AA</th>
+          <th>∞</th>
+          <th>100%</th>
+          <th>70%</th>
+          <th>50%</th>
+          <th>40%</th>
+          <th>38%</th>
+          <th>35%</th>
+          <th>33%</th>
+          <th>30%</th>
+          <th>25%</th>
+          <th>24%</th>
+          <th>20%</th>
+          <th>16%</th>
+          <th>15%</th>
+          <th>12%</th>
+          <th>10%</th>
+        </tr>
+      </thead>
+
+      <tbody>
+        <tr>
+          <td>Sources of AA</td>
+
+          <!-- Infinite AA -->
+          <td>
+            Saber A1 ***
+          </td>
+
+          <!-- 100% AA -->
+          <td>
+            Bronya Skill<br><br>
+            Sunday Skill<br><br>
+            Gallagher Ult<br><br>
+            THerta Ult<br><br>
+            E2 Castorice Ult<br><br>
+            E6 Gep Talent<br><br>
+            Firefly Ult<br><br>
+            Mydei Talent<br><br>
+            Jingliu Talent<br><br>
+            Mem TD AA<br><br>
+            Robin Ult<br><br>
+            E2 DHIL Ult<br><br>
+            Robin SP Ult
+          </td>
+
+          <!-- 70% AA -->
+          <td>
+            Rappa Sig S5
+          </td>
+
+          <!-- 50% AA -->
+          <td>
+            Sparkle Skill<br><br>
+            Jade Trace A2<br><br>
+            Rappa Sig S1
+          </td>
+
+          <!-- 40% AA -->
+          <td>
+            2pc Vonwaq<br><br>
+            S5 Robin SP Sig<br><br>
+            2pc God's MoJ
+          </td>
+
+          <!-- 38% AA -->
+          <td>
+            S4 Robin SP Sig
+          </td>
+
+          <!-- 35% AA -->
+          <td>
+            S3 Robin SP Sig
+          </td>
+
+          <!-- 33% AA -->
+          <td>
+            S2 Robin SP Sig
+          </td>
+
+          <!-- 30% AA -->
+          <td>
+            RMC Trace A2<br><br>
+            Moze A4 Wave<br><br>
+            Pearl Ult x3<br><br>
+            Robin SP Sig<br><br>
+            Aha Int Trace A3
+          </td>
+
+          <!-- 25% AA -->
+          <td>
+            4pc Eagle<br><br>
+            M7-H Trace A3<br><br>
+            Mem Death AV<br><br>
+            Guinaifen A2
+          </td>
+
+          <!-- 24% AA -->
+          <td>
+            DDD (S5) x1<br><br>
+            E2 Fugue Ult<br><br>
+            E6 Cyrene Ult<br><br>
+            Castorice Sig S5
+          </td>
+
+          <!-- 20% AA -->
+          <td>
+            E6 Dahlia FuA<br><br>
+            E4 Topaz FuA<br><br>
+            Seele A3 BA<br><br>
+            Moze A4 Dispel<br><br>
+            Hook A3 Ult<br><br>
+            Multiply LC<br><br>
+            Robin SP Tech
+          </td>
+
+          <!-- 16% AA -->
+          <td>
+            DDD (S1) x1
+          </td>
+
+          <!-- 15% AA -->
+          <td>
+            E1 Hanya Ult Kill<br><br>
+            Pearl Ult x2
+          </td>
+
+          <!-- 12% AA -->
+          <td>
+            Castorice Sig S1
+          </td>
+
+          <!-- 10% AA -->
+          <td>
+            Pearl Ult x1
+          </td>
+
+        </tr>
+      </tbody>
+
+    </table>
+  </div>
+</section>
         <button class="calculate" type="submit">Calculate Effective Speed</button>
         <p class="error" id="effective-error" role="alert"></p>
       </form>
       <div class="result" id="effective-result" aria-live="polite">
         <div class="result-label">The speed required is</div>
         <div class="result-value" id="effective-value"></div>
-        <section class="aa-reference">
-  <h3>Action Advance (AA) Reference</h3>
-
-  <div class="aa-table-wrap">
-    <table class="aa-table">
-     <thead>
-  <tr>
-    <th>AA Decimal</th>
-    <th>1</th>
-    <th>1</th>
-    <th>0.7</th>
-    <th>0.5</th>
-    <th>0.4</th>
-    <th>0.38</th>
-    <th>0.35</th>
-    <th>0.33</th>
-    <th>0.3</th>
-    <th>0.25</th>
-    <th>0.24</th>
-    <th>0.2</th>
-    <th>0.16</th>
-    <th>0.15</th>
-    <th>0.12</th>
-    <th>0.1</th>
-  </tr>
-  <tr>
-    <th>AA</th>
-    <th>∞</th>
-    <th>100%</th>
-    <th>70%</th>
-    <th>50%</th>
-    <th>40%</th>
-    <th>38%</th>
-    <th>35%</th>
-    <th>33%</th>
-    <th>30%</th>
-    <th>25%</th>
-    <th>24%</th>
-    <th>20%</th>
-    <th>16%</th>
-    <th>15%</th>
-    <th>12%</th>
-    <th>10%</th>
-  </tr>
-</thead>
-      </tbody>
-    </table>
-  </div>
-</section>
       </div>
       </section>
 
