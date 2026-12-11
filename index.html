@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#111827">
+  <title>Speed Calculator</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #0b1020;
+      --panel: #151d31;
+      --panel-2: #1c2942;
+      --text: #f3f6ff;
+      --muted: #aab6cf;
+      --accent: #75a7ff;
+      --accent-hover: #96bcff;
+      --border: #2b3955;
+      --danger: #ff8585;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      padding: 32px 16px;
+      display: grid;
+      place-items: center;
+      background: radial-gradient(ellipse at top, #1a2a4a 0%, var(--bg) 58%);
+      color: var(--text);
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+    .app { width: min(100%, 680px); }
+    header { text-align: center; margin-bottom: 28px; }
+    header h1 { margin: 0 0 8px; font-size: clamp(2rem, 6vw, 2.8rem); letter-spacing: -1px; }
+    header p { margin: 0; color: var(--muted); }
+    .panel {
+      background: rgba(21, 29, 49, .96);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: clamp(20px, 5vw, 32px);
+      box-shadow: 0 24px 70px rgba(0,0,0,.32);
+    }
+    .menu-grid { display: grid; gap: 14px; margin-top: 22px; }
+    button {
+      font: inherit;
+      cursor: pointer;
+      border: 0;
+      border-radius: 12px;
+      padding: 14px 18px;
+      font-weight: 650;
+      transition: transform .15s ease, background .15s ease;
+    }
+    button:hover { transform: translateY(-1px); }
+    button:focus-visible, input:focus-visible { outline: 3px solid #b4d0ff; outline-offset: 3px; }
+    .menu-button {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      width: 100%;
+      min-height: 68px;
+      color: var(--text);
+      background: var(--panel-2);
+      border: 1px solid var(--border);
+      text-align: left;
+    }
+    .menu-button:hover { background: #263958; }
+    .menu-button small { display: block; color: var(--muted); font-weight: 400; margin-top: 4px; }
+    .arrow { color: var(--accent); font-size: 1.35rem; }
+    .topline { display: flex; align-items: center; gap: 12px; margin-bottom: 22px; }
+    .back {
+      padding: 9px 13px;
+      color: var(--text);
+      background: var(--panel-2);
+      border: 1px solid var(--border);
+    }
+    h2 { margin: 0; font-size: 1.45rem; }
+    .description { color: var(--muted); margin: -10px 0 22px; line-height: 1.5; }
+    .fields { display: grid; gap: 17px; }
+    label { display: block; font-weight: 600; margin-bottom: 7px; }
+    input {
+      width: 100%;
+      padding: 13px 14px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      color: var(--text);
+      background: #0e1628;
+      font: inherit;
+    }
+    input::placeholder { color: #71809d; }
+    .calculate {
+      width: 100%;
+      margin-top: 22px;
+      background: var(--accent);
+      color: #081326;
+    }
+    .calculate:hover { background: var(--accent-hover); }
+    .result {
+      display: none;
+      margin-top: 20px;
+      padding: 18px;
+      border-radius: 12px;
+      background: #102b2a;
+      border: 1px solid #28665e;
+    }
+    .result.show { display: block; }
+    .result-label { color: #b5d9d3; font-size: .92rem; }
+    .result-value { font-size: clamp(1.7rem, 6vw, 2.3rem); font-weight: 750; margin-top: 5px; overflow-wrap: anywhere; }
+    .error { color: var(--danger); min-height: 1.4em; margin: 12px 0 0; }
+    .hidden { display: none; }
+    footer { text-align: center; color: #7786a2; font-size: .82rem; margin-top: 18px; }
+    @media (min-width: 560px) { .menu-grid { grid-template-columns: 1fr 1fr; } }
+    @media (max-width: 420px) { body { padding: 18px 12px; } .panel { border-radius: 15px; } }
+  </style>
+</head>
+<body>
+  <main class="app">
+    <header>
+      <h1>Speed Calculator</h1>
+      <p>Choose a calculator to get started.</p>
+    </header>
+
+    <section class="panel" id="main-menu" aria-labelledby="menu-title">
+      <h2 id="menu-title">Main Menu</h2>
+      <div class="menu-grid">
+        <button class="menu-button" type="button" data-open="effective">
+          <span>Effective Speed Calculator<small>Calculate the speed required for your target actions.</small></span>
+          <span class="arrow" aria-hidden="true">›</span>
+        </button>
+        <button class="menu-button" type="button" data-open="aha">
+          <span>Aha Instant Calculator<small>Calculate the speed of your Aha instants.</small></span>
+          <span class="arrow" aria-hidden="true">›</span>
+        </button>
+      </div>
+    </section>
+
+    <section class="panel hidden" id="effective-page" aria-labelledby="effective-title">
+      <div class="topline">
+        <button class="back" type="button" data-home>← Menu</button>
+        <h2 id="effective-title">Effective Speed Calculator</h2>
+      </div>
+      <p class="description">Enter your total action value, the number of actions you want, and the decimal value of Action Advance.</p>
+      <form id="effective-form" novalidate>
+        <div class="fields">
+          <div>
+            <label for="total-av">Total AV to be used</label>
+            <input id="total-av" name="totalAV" type="number" min="0" step="any" placeholder="e.g. 150" required>
+          </div>
+          <div>
+            <label for="actions-wanted">Total actions wanted</label>
+            <input id="actions-wanted" name="actionsWanted" type="number" step="any" placeholder="e.g. 2" required>
+          </div>
+          <div>
+            <label for="aa-decimal">Total decimal value of Action Advance used</label>
+            <input id="aa-decimal" name="aaDecimal" type="number" step="any" placeholder="e.g. 0.25" required>
+          </div>
+        </div>
+        <button class="calculate" type="submit">Calculate Effective Speed</button>
+        <p class="error" id="effective-error" role="alert"></p>
+      </form>
+      <div class="result" id="effective-result" aria-live="polite">
+        <div class="result-label">The speed required is</div>
+        <div class="result-value" id="effective-value"></div>
+      </div>
+    </section>
+
+    <section class="panel hidden" id="aha-page" aria-labelledby="aha-title">
+      <div class="topline">
+        <button class="back" type="button" data-home>← Menu</button>
+        <h2 id="aha-title">Aha Instant Calculator</h2>
+      </div>
+      <p class="description">Enter the four speed values, from highest to lowest, to calculate your Aha instant speed.</p>
+      <form id="aha-form" novalidate>
+        <div class="fields">
+          <div>
+            <label for="speed-1">Highest speed</label>
+            <input id="speed-1" type="number" step="any" placeholder="Highest speed" required>
+          </div>
+          <div>
+            <label for="speed-2">Second highest speed</label>
+            <input id="speed-2" type="number" step="any" placeholder="Second highest speed" required>
+          </div>
+          <div>
+            <label for="speed-3">Second lowest speed</label>
+            <input id="speed-3" type="number" step="any" placeholder="Second lowest speed" required>
+          </div>
+          <div>
+            <label for="speed-4">Lowest speed</label>
+            <input id="speed-4" type="number" step="any" placeholder="Lowest speed" required>
+          </div>
+        </div>
+        <button class="calculate" type="submit">Calculate Aha Instant Speed</button>
+        <p class="error" id="aha-error" role="alert"></p>
+      </form>
+      <div class="result" id="aha-result" aria-live="polite">
+        <div class="result-label">The speed of your Aha instants is</div>
+        <div class="result-value" id="aha-value"></div>
+      </div>
+    </section>
+
+    <footer>Runs in your browser — no installation or server required.</footer>
+  </main>
+
+  <script>
+    const menu = document.getElementById('main-menu');
+    const pages = {
+      effective: document.getElementById('effective-page'),
+      aha: document.getElementById('aha-page')
+    };
+
+    function showPage(page) {
+      menu.classList.toggle('hidden', page !== 'home');
+      Object.entries(pages).forEach(([key, element]) => {
+        element.classList.toggle('hidden', key !== page);
+      });
+    }
+
+    document.querySelectorAll('[data-open]').forEach(button => {
+      button.addEventListener('click', () => showPage(button.dataset.open));
+    });
+    document.querySelectorAll('[data-home]').forEach(button => {
+      button.addEventListener('click', () => showPage('home'));
+    });
+
+    function readNumbers(ids) {
+      const values = ids.map(id => {
+        const input = document.getElementById(id);
+        return input.value.trim() === '' ? NaN : Number(input.value);
+      });
+      return values;
+    }
+
+    function displayResult(resultId, valueId, value) {
+      document.getElementById(valueId).textContent = Number(value).toLocaleString(undefined, {
+        maximumFractionDigits: 6
+      });
+      document.getElementById(resultId).classList.add('show');
+    }
+
+    document.getElementById('effective-form').addEventListener('submit', event => {
+      event.preventDefault();
+      const error = document.getElementById('effective-error');
+      const result = document.getElementById('effective-result');
+      error.textContent = '';
+      result.classList.remove('show');
+
+      const [totalAV, actionsWanted, aaDecimal] =
+        readNumbers(['total-av', 'actions-wanted', 'aa-decimal']);
+
+      if (![totalAV, actionsWanted, aaDecimal].every(Number.isFinite)) {
+        error.textContent = 'Please enter a valid number in every field.';
+        return;
+      }
+      if (totalAV === 0) {
+        error.textContent = 'Total AV cannot be zero.';
+        return;
+      }
+
+      const speedRequired = ((actionsWanted * 10000) - (aaDecimal * 10000)) / totalAV;
+      displayResult('effective-result', 'effective-value', speedRequired);
+    });
+
+    document.getElementById('aha-form').addEventListener('submit', event => {
+      event.preventDefault();
+      const error = document.getElementById('aha-error');
+      const result = document.getElementById('aha-result');
+      error.textContent = '';
+      result.classList.remove('show');
+
+      const speeds = readNumbers(['speed-1', 'speed-2', 'speed-3', 'speed-4']);
+      if (!speeds.every(Number.isFinite)) {
+        error.textContent = 'Please enter a valid number in every field.';
+        return;
+      }
+
+      const [a1, a2, a3, a4] = speeds;
+      const ahaSpeed = 80 + (a1 / 5) + (a2 / 10) + (a3 / 20) + (a4 / 40);
+      displayResult('aha-result', 'aha-value', ahaSpeed);
+    });
+  </script>
+</body>
+</html>
