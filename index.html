@@ -177,6 +177,51 @@ footer { text-align: center; color: #a18bb6; font-size: .82rem; margin-top: 18px
 .aa-table-wrap::-webkit-scrollbar-thumb:hover {
   background: #b98ae8;
 }
+    /* Expand the website when Effective Speed is open */
+.app:has(#effective-page:not(.hidden)) {
+  width: min(98vw, 1800px);
+}
+
+/* Keep calculator inputs centred */
+#effective-page .fields {
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+/* Full-width Action Advance table */
+.aa-reference {
+  width: 100%;
+  margin-top: 30px;
+  padding-top: 24px;
+}
+
+.aa-table-wrap {
+  width: 100%;
+  overflow: visible;
+}
+
+.aa-table {
+  width: 100%;
+  min-width: 0;
+  table-layout: fixed;
+  font-size: 0.75rem;
+}
+
+.aa-table th,
+.aa-table td {
+  min-width: 0;
+  padding: 8px 5px;
+  overflow-wrap: anywhere;
+  text-align: center;
+  vertical-align: top;
+}
+
+.aa-table th:first-child,
+.aa-table td:first-child {
+  position: static;
+  min-width: 0;
+  width: 85px;
+}
 </style>
 </head>
 </style>
