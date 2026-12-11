@@ -329,7 +329,7 @@ footer { text-align: center; color: #a18bb6; font-size: .82rem; margin-top: 18px
 
 /* Main title */
 
-..banner-title {
+.banner-title {
   position: relative;
   display: inline-block;
   width: fit-content;
@@ -338,7 +338,6 @@ footer { text-align: center; color: #a18bb6; font-size: .82rem; margin-top: 18px
   isolation: isolate;
   text-align: center;
 }
-
 .banner-title h1 {
   font-family: Georgia, "Times New Roman", serif;
   font-style: italic;
@@ -357,19 +356,23 @@ footer { text-align: center; color: #a18bb6; font-size: .82rem; margin-top: 18px
 /* Decorative orbital ring */
 
 .banner-title::before {
+  .banner-title::before {
   content: "";
   position: absolute;
-  inset: 5% -8%;
-  border: 3px solid #b98ae8;
+  top: 50%;
+  left: 50%;
+  width: 115%;
+  height: 75%;
+  border: 2px solid #b98ae8;
   border-top-color: transparent;
   border-bottom-color: #d9b8f4;
   border-radius: 50%;
-  transform: rotate(-20deg);
+  transform: translate(-50%, -50%) rotate(-20deg);
+  box-shadow: 0 0 8px rgba(185, 138, 232, 0.4);
   z-index: -1;
   opacity: 0.8;
   pointer-events: none;
 }
-
 /* Decorative stars */
 
 .star {
