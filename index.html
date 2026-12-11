@@ -66,6 +66,21 @@ input {
   width: 100%; padding: 13px 14px; border: 1px solid var(--border);
   border-radius: 10px; color: var(--text); background: #1a1128; font: inherit;
 }
+    select {
+  width: 100%;
+  padding: 13px 14px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  color: var(--text);
+  background: #1a1128;
+  font: inherit;
+  cursor: pointer;
+}
+
+select:focus-visible {
+  outline: 3px solid #e0c5ff;
+  outline-offset: 3px;
+}
 input::placeholder { color: #927ca8; }
 .calculate { width: 100%; margin-top: 22px; background: var(--accent); color: #21102e; }
 .calculate:hover { background: var(--accent-hover); }
@@ -714,6 +729,25 @@ height: 150px;
       <form id="aha-form" novalidate>
         <div class="fields">
           <div>
+            <div>
+  <label for="global-passive">Global Passive?</label>
+  <select id="global-passive">
+    <option value="0">Disabled</option>
+    <option value="14">Enabled</option>
+  </select>
+</div>
+
+<div>
+  <label for="aha-signature">Aha Signature Imposition</label>
+  <select id="aha-signature">
+    <option value="0">S0</option>
+    <option value="12">S1</option>
+    <option value="14">S2</option>
+    <option value="16">S3</option>
+    <option value="18">S4</option>
+    <option value="20">S5</option>
+  </select>
+</div>
             <label for="speed-1">Highest speed</label>
             <input id="speed-1" type="number" step="any" placeholder="Highest speed" required>
           </div>
@@ -820,7 +854,12 @@ height: 150px;
       }
 
       const [a1, a2, a3, a4] = speeds;
-      const ahaSpeed = 80 + (a1 / 5) + (a2 / 10) + (a3 / 20) + (a4 / 40);
+      const globalPassive = Number(document.getElementById('global-passive').value);
+const signature = Number(document.getElementById('aha-signature').value);
+
+const baseSpeed = 80 + globalPassive + signature;
+
+const ahaSpeed = baseSpeed + (a1 / 5) + (a2 / 10) + (a3 / 20) + (a4 / 40);
       displayResult('aha-result', 'aha-value', ahaSpeed);
     });
   </script>
