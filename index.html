@@ -297,15 +297,13 @@ footer { text-align: center; color: #a18bb6; font-size: .82rem; margin-top: 18px
     font-size: 2rem;
   }
 }
-      .result-value {
-    font-size: 2rem;
-  }
-}
 
 /* Luci Goes Starward Banner */
 
 .starward-banner {
   display: flex;
+  flex-direction: row;
+  flex-wrap: nowrap;
   align-items: center;
   justify-content: center;
   gap: 24px;
@@ -331,10 +329,14 @@ footer { text-align: center; color: #a18bb6; font-size: .82rem; margin-top: 18px
 
 /* Main title */
 
-.banner-title {
+..banner-title {
   position: relative;
+  display: inline-block;
+  width: fit-content;
+  flex: 0 1 auto;
   padding: 12px;
   isolation: isolate;
+  text-align: center;
 }
 
 .banner-title h1 {
@@ -400,9 +402,11 @@ footer { text-align: center; color: #a18bb6; font-size: .82rem; margin-top: 18px
 @media (max-width: 768px) {
 
   .starward-banner {
-    gap: 10px;
-    padding: 20px 0;
-  }
+  flex-direction: row;
+  flex-wrap: nowrap;
+  gap: 8px;
+  padding: 20px 0;
+}
 
   .character-icon {
     width: clamp(48px, 17vw, 90px);
@@ -440,9 +444,6 @@ footer { text-align: center; color: #a18bb6; font-size: .82rem; margin-top: 18px
   }
 }
 
-</style>
-</head>
-<body>
 </style>
 </head>
 <body>
