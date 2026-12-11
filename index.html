@@ -878,7 +878,6 @@ function autoSortSpeeds() {
       result.classList.remove('show');
 autoSortSpeeds();
 const speeds = readNumbers(['speed-1', 'speed-2', 'speed-3', 'speed-4']);
-      const speeds = readNumbers(['speed-1', 'speed-2', 'speed-3', 'speed-4']);
       if (!speeds.every(Number.isFinite)) {
         error.textContent = 'Please enter a valid number in every field.';
         return;
