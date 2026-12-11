@@ -564,7 +564,36 @@ height: 150px;
   .share-button { bottom: 12px; right: 12px; padding: 10px 14px; font-size: 0.8rem; }
   body { padding-bottom: 80px; }
 }
+/* Centred Page Headings */
 
+#menu-title {
+  text-align: center;
+}
+
+.topline {
+  position: relative;
+  justify-content: center;
+  min-height: 42px;
+}
+
+.topline .back {
+  position: absolute;
+  left: 0;
+}
+
+.topline h2 {
+  text-align: center;
+}
+
+.description {
+  text-align: center;
+}
+
+@media (max-width: 600px) {
+  .topline {
+    padding: 0 80px;
+  }
+}
 </style>
 </head>
 <body>
