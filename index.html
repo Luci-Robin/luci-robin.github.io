@@ -314,8 +314,8 @@ footer { text-align: center; color: #a18bb6; font-size: .82rem; margin-top: 18px
 /* Circular character images */
 
 .character-icon {
-  width: 130px;
-  height: 130px;
+ width: 150px;
+height: 150px;
   flex-shrink: 0;
   object-fit: cover;
   border-radius: 50%;
@@ -360,14 +360,29 @@ footer { text-align: center; color: #a18bb6; font-size: .82rem; margin-top: 18px
   position: absolute;
   top: 50%;
   left: 50%;
-  width: 125%;
+  width: 115%;
   height: 85%;
-  border: 2px solid #d9b8f4;
   border-radius: 50%;
-  transform: translate(-50%, -50%) rotate(-20deg);
-  box-shadow: 0 0 10px #b98ae8;
+  background: conic-gradient(
+    from 0deg,
+    #a855f7 0deg,
+    #c084fc 65deg,
+    transparent 100deg,
+    transparent 180deg,
+    #e0b0ff 190deg,
+    #d9b8f4 245deg,
+    transparent 280deg,
+    transparent 360deg
+  );
+  mask: radial-gradient(
+    ellipse,
+    transparent 67%,
+    black 69%,
+    black 73%,
+    transparent 75%
+  );
+  transform: translate(-50%, -50%) rotate(-25deg);
   z-index: -1;
-  opacity: 0.85;
   pointer-events: none;
 }
 /* Decorative stars */
@@ -380,13 +395,15 @@ footer { text-align: center; color: #a18bb6; font-size: .82rem; margin-top: 18px
 }
 
 .star-left {
-  left: -14px;
-  bottom: 20%;
+  left: -18px;
+  top: 50%;
+  transform: translateY(-50%);
 }
 
 .star-right {
-  right: -14px;
-  top: 10%;
+  right: -18px;
+  top: 50%;
+  transform: translateY(-50%);
 }
 
 .banner-subtitle {
