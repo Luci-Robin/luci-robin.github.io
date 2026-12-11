@@ -848,14 +848,36 @@ height: 150px;
       const speedRequired = ((actionsWanted * 10000) - (aaDecimal * 10000)) / totalAV;
       displayResult('effective-result', 'effective-value', speedRequired);
     });
+function autoSortSpeeds() {
+  const inputs = [
+    document.getElementById('speed-1'),
+    document.getElementById('speed-2'),
+    document.getElementById('speed-3'),
+    document.getElementById('speed-4')
+  ];
 
+  const speeds = inputs
+    .filter(input => input.value.trim() !== '')
+    .map(input => Number(input.value))
+    .filter(Number.isFinite)
+    .sort((a, b) => b - a);
+
+  inputs.forEach((input, index) => {
+    input.value = speeds[index] ?? '';
+  });
+}
+
+['speed-1', 'speed-2', 'speed-3', 'speed-4'].forEach(id => {
+  document.getElementById(id).addEventListener('change', autoSortSpeeds);
+});
     document.getElementById('aha-form').addEventListener('submit', event => {
       event.preventDefault();
       const error = document.getElementById('aha-error');
       const result = document.getElementById('aha-result');
       error.textContent = '';
       result.classList.remove('show');
-
+autoSortSpeeds();
+const speeds = readNumbers(['speed-1', 'speed-2', 'speed-3', 'speed-4']);
       const speeds = readNumbers(['speed-1', 'speed-2', 'speed-3', 'speed-4']);
       if (!speeds.every(Number.isFinite)) {
         error.textContent = 'Please enter a valid number in every field.';
