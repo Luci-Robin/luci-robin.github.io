@@ -66,15 +66,20 @@ input {
   width: 100%; padding: 13px 14px; border: 1px solid var(--border);
   border-radius: 10px; color: var(--text); background: #1a1128; font: inherit;
 }
-    select {
+   select {
   width: 100%;
-  padding: 13px 14px;
+  padding: 13px 40px 13px 14px;
   border: 1px solid var(--border);
   border-radius: 10px;
   color: var(--text);
   background: #1a1128;
   font: inherit;
   cursor: pointer;
+
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23d9b8f4' stroke-width='2'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 14px center;
 }
 
 select:focus-visible {
