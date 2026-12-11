@@ -502,7 +502,7 @@ height: 150px;
   </div>
 
   <p class="banner-subtitle">AIO Calculator</p>
-  <p>Choose a calculator to get started.</p>
+  <p id="menu-description">Choose a calculator to get started.</p>
 </header>
 
     <section class="panel" id="main-menu" aria-labelledby="menu-title">
@@ -788,12 +788,16 @@ height: 150px;
       aha: document.getElementById('aha-page')
     };
 
-    function showPage(page) {
-      menu.classList.toggle('hidden', page !== 'home');
-      Object.entries(pages).forEach(([key, element]) => {
-        element.classList.toggle('hidden', key !== page);
-      });
-    }
+  function showPage(page) {
+  menu.classList.toggle('hidden', page !== 'home');
+
+  document.getElementById('menu-description')
+    .classList.toggle('hidden', page !== 'home');
+
+  Object.entries(pages).forEach(([key, element]) => {
+    element.classList.toggle('hidden', key !== page);
+  });
+}
 
     document.querySelectorAll('[data-open]').forEach(button => {
       button.addEventListener('click', () => showPage(button.dataset.open));
