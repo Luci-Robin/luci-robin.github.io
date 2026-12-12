@@ -682,6 +682,19 @@ height: 150px;
   background: var(--panel);
   object-fit: cover;
 }
+
+/* Character information */
+.guide-header { display: grid; grid-template-columns: 150px minmax(0, 1fr); gap: 20px; align-items: center; }
+.guide-portrait { display: flex; flex-direction: column; align-items: center; gap: 12px; }
+.character-info { background: var(--panel-2); border: 1px solid var(--border); border-radius: 12px; padding: 14px 18px; }
+.character-info h3 { margin: 0 0 8px; color: #d9b8f4; font-size: 1rem; }
+.character-info dl { margin: 0; }
+.character-info dl div { display: flex; justify-content: space-between; gap: 12px; padding: 5px 0; border-bottom: 1px solid var(--border); font-size: .86rem; }
+.character-info dl div:last-child { border-bottom: 0; }
+.character-info dt { color: var(--muted); }
+.character-info dd { margin: 0; font-weight: 650; text-align: right; }
+@media (max-width: 480px) { .guide-header { grid-template-columns: 1fr; } }
+
 </style>
 </head>
 <body>
@@ -1083,6 +1096,7 @@ height: 150px;
   <!-- Character Header -->
 
   <div class="guide-header">
+    <div class="guide-portrait">
 
     <img src="Character_Acheron_Icon.png"
          class="guide-character-icon"
@@ -1090,6 +1104,20 @@ height: 150px;
 
     <h2>Acheron</h2>
 
+  </div>
+    <div class="character-info">
+      <h3>Character Information</h3>
+      <dl>
+        <div><dt>Path</dt><dd>Nihility</dd></div>
+        <div><dt>Element</dt><dd>Lightning</dd></div>
+        <div><dt>Base HP</dt><dd>1,125</dd></div>
+        <div><dt>Base ATK</dt><dd>699</dd></div>
+        <div><dt>Base DEF</dt><dd>437</dd></div>
+        <div><dt>Base SPD</dt><dd>101</dd></div>
+        <div><dt>Taunt</dt><dd>100</dd></div>
+        <div><dt>Max Energy</dt><dd>9</dd></div>
+      </dl>
+    </div>
   </div>
 
   <!-- Talent Priority -->
@@ -1263,8 +1291,23 @@ height: 150px;
     <h2>Build Guide</h2>
   </div>
   <div class="guide-header">
+    <div class="guide-portrait">
     <img src="Character_Evanescia_Icon.png" class="guide-character-icon evanescia-icon" alt="Evanescia">
     <h2>Evanescia</h2>
+  </div>
+    <div class="character-info">
+      <h3>Character Information</h3>
+      <dl>
+        <div><dt>Path</dt><dd>Elation</dd></div>
+        <div><dt>Element</dt><dd>Physical</dd></div>
+        <div><dt>Base HP</dt><dd>1,048</dd></div>
+        <div><dt>Base ATK</dt><dd>737</dd></div>
+        <div><dt>Base DEF</dt><dd>461</dd></div>
+        <div><dt>Base SPD</dt><dd>104</dd></div>
+        <div><dt>Taunt</dt><dd>100</dd></div>
+        <div><dt>Max Energy</dt><dd>480</dd></div>
+      </dl>
+    </div>
   </div>
   <div class="guide-section">
     <h3>Talent Priority</h3>
@@ -1311,8 +1354,23 @@ height: 150px;
     <h2>Build Guide</h2>
   </div>
   <div class="guide-header">
+    <div class="guide-portrait">
     <img src="Character_Tingyun_Icon.png" class="guide-character-icon tingyun-icon" alt="Tingyun">
     <h2>Tingyun</h2>
+  </div>
+    <div class="character-info">
+      <h3>Character Information</h3>
+      <dl>
+        <div><dt>Path</dt><dd>Harmony</dd></div>
+        <div><dt>Element</dt><dd>Lightning</dd></div>
+        <div><dt>Base HP</dt><dd>847</dd></div>
+        <div><dt>Base ATK</dt><dd>529</dd></div>
+        <div><dt>Base DEF</dt><dd>397</dd></div>
+        <div><dt>Base SPD</dt><dd>112</dd></div>
+        <div><dt>Taunt</dt><dd>100</dd></div>
+        <div><dt>Max Energy</dt><dd>130</dd></div>
+      </dl>
+    </div>
   </div>
   <div class="guide-section">
     <h3>Talent Priority</h3>
@@ -1351,8 +1409,23 @@ height: 150px;
     <h2>Build Guide</h2>
   </div>
   <div class="guide-header">
+    <div class="guide-portrait">
     <img src="Character_Rin_Tohsaka_Icon.png" class="guide-character-icon" alt="Rin">
     <h2>Rin</h2>
+  </div>
+    <div class="character-info">
+      <h3>Character Information</h3>
+      <dl>
+        <div><dt>Path</dt><dd>Erudition</dd></div>
+        <div><dt>Element</dt><dd>Quantum</dd></div>
+        <div><dt>Base HP</dt><dd>1,048</dd></div>
+        <div><dt>Base ATK</dt><dd>699</dd></div>
+        <div><dt>Base DEF</dt><dd>461</dd></div>
+        <div><dt>Base SPD</dt><dd>102</dd></div>
+        <div><dt>Taunt</dt><dd>75</dd></div>
+        <div><dt>Max Energy</dt><dd>160</dd></div>
+      </dl>
+    </div>
   </div>
   <div class="guide-section">
     <h3>Talent Priority</h3>
@@ -1403,8 +1476,23 @@ height: 150px;
     <h2>Build Guide</h2>
   </div>
   <div class="guide-header">
+    <div class="guide-portrait">
     <img src="Character_Evernight_Icon.png" class="guide-character-icon" alt="Evernight">
     <h2>Evernight</h2>
+  </div>
+    <div class="character-info">
+      <h3>Character Information</h3>
+      <dl>
+        <div><dt>Path</dt><dd>Remembrance</dd></div>
+        <div><dt>Element</dt><dd>Ice</dd></div>
+        <div><dt>Base HP</dt><dd>1,319</dd></div>
+        <div><dt>Base ATK</dt><dd>543</dd></div>
+        <div><dt>Base DEF</dt><dd>582</dd></div>
+        <div><dt>Base SPD</dt><dd>99</dd></div>
+        <div><dt>Taunt</dt><dd>100</dd></div>
+        <div><dt>Max Energy</dt><dd>240</dd></div>
+      </dl>
+    </div>
   </div>
   <div class="guide-section">
     <h3>Talent Priority</h3>
@@ -1452,8 +1540,23 @@ height: 150px;
     <h2>Build Guide</h2>
   </div>
   <div class="guide-header">
+    <div class="guide-portrait">
     <img src="Character_Yunli_Icon.PNG" class="guide-character-icon" alt="Yunli">
     <h2>Yunli</h2>
+  </div>
+    <div class="character-info">
+      <h3>Character Information</h3>
+      <dl>
+        <div><dt>Path</dt><dd>Destruction</dd></div>
+        <div><dt>Element</dt><dd>Physical</dd></div>
+        <div><dt>Base HP</dt><dd>1,358</dd></div>
+        <div><dt>Base ATK</dt><dd>679</dd></div>
+        <div><dt>Base DEF</dt><dd>461</dd></div>
+        <div><dt>Base SPD</dt><dd>94</dd></div>
+        <div><dt>Taunt</dt><dd>125</dd></div>
+        <div><dt>Max Energy</dt><dd>240</dd></div>
+      </dl>
+    </div>
   </div>
   <div class="guide-section">
     <h3>Talent Priority</h3>
