@@ -676,6 +676,11 @@ height: 150px;
   color: var(--muted);
   font-size: 0.85rem;
 }
+.evanescia-icon {
+  border: 4px solid #d9b8f4;
+  background: var(--panel);
+  object-fit: cover;
+}
 </style>
 </head>
 <body>
@@ -1024,6 +1029,12 @@ height: 150px;
 
     </button>
 
+    <!-- Evanescia -->
+    <button class="character-button" type="button" data-open="evanescia">
+      <img src="Character_Evanescia_Icon.png" class="guide-character-icon evanescia-icon" alt="Evanescia">
+      <span class="character-name">Evanescia</span>
+    </button>
+
     <!-- Future Character Buttons -->
 
   </div>
@@ -1223,6 +1234,54 @@ height: 150px;
   </div>
 
 </section>
+<!-- Evanescia Build Guide -->
+<section class="panel hidden" id="evanescia-page">
+  <div class="topline">
+    <button class="back" type="button" data-open="guides">← Guides</button>
+    <h2>Build Guide</h2>
+  </div>
+  <div class="guide-header">
+    <img src="Character_Evanescia_Icon.png" class="guide-character-icon evanescia-icon" alt="Evanescia">
+    <h2>Evanescia</h2>
+  </div>
+  <div class="guide-section">
+    <h3>Talent Priority</h3>
+    <p class="guide-priority">Ultimate &gt;= Talent &gt; Elation Skill &gt; Skill &gt; Basic Attack</p>
+  </div>
+  <div class="guide-section">
+    <h3>Target Substats</h3>
+    <p class="guide-priority">CD &gt;= CR &gt; ATK &gt; SPD</p>
+    <p><strong>Standard CR Target:</strong> 75%</p>
+    <p><strong>CR Target with S1 YG:</strong> 65%</p>
+    <p class="guide-note">Prioritise CR until the appropriate target has been reached.</p>
+  </div>
+  <div class="guide-section">
+    <h3>Main Stats</h3>
+    <p><strong>Body:</strong> CD</p>
+    <p><strong>Feet:</strong> ATK%</p>
+    <p><strong>Orb:</strong> ATK% = Physical DMG</p>
+    <p><strong>Rope:</strong> Energy Regeneration</p>
+  </div>
+  <div class="guide-section">
+    <h3>Relics</h3>
+    <p><strong>Relic Set:</strong> Magical Girl</p>
+    <p><strong>Planar Set:</strong> Punklorde</p>
+  </div>
+  <div class="guide-section">
+    <h3>Light Cones</h3>
+    <p class="guide-priority">Signature &gt; Mushroom &gt; ALGA</p>
+  </div>
+  <div class="guide-section">
+    <h3>Recommended Team</h3>
+    <ol><li>Eva, YG, Aha, Pearl</li></ol>
+  </div>
+  <div class="guide-section">
+    <h3>Investment Plan</h3>
+    <p class="guide-note">Assuming all characters in the above team are at E0S0.</p>
+    <p class="guide-priority">E1 Eva &gt; E1 YG &gt; E1 Aha &gt; E2 Aha &gt; S1 Eva &gt; E1 Pearl &gt; E2 Pearl &gt; E2 Eva &gt; S1 YG &gt; S1 Pearl &gt; S1 Aha</p>
+  </div>
+</section>
+
     <section class="panel hidden" id="changelog-page">
 
       <div class="topline">
@@ -1307,6 +1366,7 @@ height: 150px;
   aha: document.getElementById('aha-page'),
   guides: document.getElementById('guides-page'),
   acheron: document.getElementById('acheron-page'),
+  evanescia: document.getElementById('evanescia-page'),
   changelog: document.getElementById('changelog-page')
 };
   function showPage(page) {
