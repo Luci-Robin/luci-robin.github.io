@@ -695,6 +695,20 @@ height: 150px;
 .character-info dd { margin: 0; font-weight: 650; text-align: right; }
 @media (max-width: 480px) { .guide-header { grid-template-columns: 1fr; } }
 
+
+/* Light Cone cards */
+.lightcone-grid { display: flex; align-items: flex-start; gap: 10px; margin: 16px 0; overflow-x: auto; padding-bottom: 8px; }
+.lightcone-grid .lightcone-card { flex: 1 0 130px; }
+.lightcone-order { flex: 0 0 auto; width: 22px; height: 181.4px; display: flex; align-items: center; justify-content: center; color: var(--accent); font-size: 1.5rem; font-weight: 700; line-height: 1; }
+.lightcone-card { text-align: center; min-width: 0; line-height: 1.4; }
+.lightcone-card img { display: block; width: 100%; max-width: 130px; aspect-ratio: 903 / 1260; object-fit: contain; margin: 0 auto 8px; border-radius: 6px; }
+.lightcone-name { font-size: .85rem; font-weight: 700; overflow-wrap: anywhere; }
+.lightcone-stars { font-size: .9rem; letter-spacing: 1px; }
+.lightcone-stars.r5 { color: #D6A541; }
+.lightcone-stars.r4 { color: #B98AE8; }
+.lightcone-stars.r3 { color: #6495ED; }
+.lightcone-source { color: var(--muted); font-size: .75rem; }
+
 </style>
 </head>
 <body>
@@ -1207,10 +1221,28 @@ height: 150px;
   <div class="guide-section">
 
     <h3>Light Cones</h3>
-
-    <p class="guide-priority">
-      Signature &gt; Boundless Choreo &gt; GNSW
-    </p>
+    <div class="lightcone-grid">
+      <div class="lightcone-card">
+        <img src="images/lightcones/Along%20the%20Passing%20Shore.png" alt="Along the Passing Shore" loading="lazy">
+        <div class="lightcone-name">Along the Passing Shore</div>
+        <div class="lightcone-stars r5" aria-label="5 stars">★★★★★</div>
+        <div class="lightcone-source">Acheron Signature</div>
+      </div>
+      <span class="lightcone-order">&gt;</span>
+      <div class="lightcone-card">
+        <img src="images/lightcones/Boundless%20Choreo.png" alt="Boundless Choreo" loading="lazy">
+        <div class="lightcone-name">Boundless Choreo</div>
+        <div class="lightcone-stars r4" aria-label="4 stars">★★★★</div>
+        <div class="lightcone-source">Warp</div>
+      </div>
+      <span class="lightcone-order">&gt;</span>
+      <div class="lightcone-card">
+        <img src="images/lightcones/Good%20Night%20and%20Sleep%20Well.png" alt="Good Night and Sleep Well" loading="lazy">
+        <div class="lightcone-name">Good Night and Sleep Well</div>
+        <div class="lightcone-stars r4" aria-label="4 stars">★★★★</div>
+        <div class="lightcone-source">Warp</div>
+      </div>
+    </div>
 
     <p class="guide-note">
       Boundless Choreo changes the CR targets.
@@ -1334,7 +1366,28 @@ height: 150px;
   </div>
   <div class="guide-section">
     <h3>Light Cones</h3>
-    <p class="guide-priority">Signature &gt; Mushroom &gt; ALGA</p>
+    <div class="lightcone-grid">
+      <div class="lightcone-card">
+        <img src="images/lightcones/Until%20the%20Flowers%20Bloom%20Again.png" alt="Until the Flowers Bloom Again" loading="lazy">
+        <div class="lightcone-name">Until the Flowers Bloom Again</div>
+        <div class="lightcone-stars r5" aria-label="5 stars">★★★★★</div>
+        <div class="lightcone-source">Evanescia Signature</div>
+      </div>
+      <span class="lightcone-order">&gt;</span>
+      <div class="lightcone-card">
+        <img src="images/lightcones/Mushy%20Shroomy%27s%20Adventures.png" alt="Mushy Shroomy&#x27;s Adventures" loading="lazy">
+        <div class="lightcone-name">Mushy Shroomy&#x27;s Adventures</div>
+        <div class="lightcone-stars r4" aria-label="4 stars">★★★★</div>
+        <div class="lightcone-source">Warp</div>
+      </div>
+      <span class="lightcone-order">&gt;</span>
+      <div class="lightcone-card">
+        <img src="images/lightcones/A%20Little%20Getaway.png" alt="A Little Getaway" loading="lazy">
+        <div class="lightcone-name">A Little Getaway</div>
+        <div class="lightcone-stars r4" aria-label="4 stars">★★★★</div>
+        <div class="lightcone-source">Battle Pass</div>
+      </div>
+    </div>
   </div>
   <div class="guide-section">
     <h3>Recommended Team</h3>
@@ -1394,7 +1447,21 @@ height: 150px;
   </div>
   <div class="guide-section">
     <h3>Light Cones</h3>
-    <p class="guide-priority">DDD &gt; Meshing Cogs</p>
+    <div class="lightcone-grid">
+      <div class="lightcone-card">
+        <img src="images/lightcones/Dance%21%20Dance%21%20Dance%21.png" alt="Dance! Dance! Dance!" loading="lazy">
+        <div class="lightcone-name">Dance! Dance! Dance!</div>
+        <div class="lightcone-stars r4" aria-label="4 stars">★★★★</div>
+        <div class="lightcone-source">Warp</div>
+      </div>
+      <span class="lightcone-order">&gt;</span>
+      <div class="lightcone-card">
+        <img src="images/lightcones/Meshing%20Cogs.png" alt="Meshing Cogs" loading="lazy">
+        <div class="lightcone-name">Meshing Cogs</div>
+        <div class="lightcone-stars r3" aria-label="3 stars">★★★</div>
+        <div class="lightcone-source">Warp</div>
+      </div>
+    </div>
   </div>
   <div class="guide-section">
     <h3>Recommended Teams</h3>
@@ -1449,7 +1516,28 @@ height: 150px;
   </div>
   <div class="guide-section">
     <h3>Light Cones</h3>
-    <p class="guide-priority">Rin Signature &gt; Herta Signature &gt; Herta Store</p>
+    <div class="lightcone-grid">
+      <div class="lightcone-card">
+        <img src="images/lightcones/Flickering%20Stars.png" alt="Flickering Stars" loading="lazy">
+        <div class="lightcone-name">Flickering Stars</div>
+        <div class="lightcone-stars r5" aria-label="5 stars">★★★★★</div>
+        <div class="lightcone-source">Rin Signature</div>
+      </div>
+      <span class="lightcone-order">&gt;</span>
+      <div class="lightcone-card">
+        <img src="images/lightcones/Into%20the%20Unreachable%20Veil.png" alt="Into the Unreachable Veil" loading="lazy">
+        <div class="lightcone-name">Into the Unreachable Veil</div>
+        <div class="lightcone-stars r5" aria-label="5 stars">★★★★★</div>
+        <div class="lightcone-source">The Herta Signature</div>
+      </div>
+      <span class="lightcone-order">&gt;</span>
+      <div class="lightcone-card">
+        <img src="images/lightcones/Eternal%20Calculus.png" alt="Eternal Calculus" loading="lazy">
+        <div class="lightcone-name">Eternal Calculus</div>
+        <div class="lightcone-stars r5" aria-label="5 stars">★★★★★</div>
+        <div class="lightcone-source">Herta’s Store</div>
+      </div>
+    </div>
     <p class="guide-note">The choice between signatures can vary depending on investment and total DEF shred/ignore.</p>
   </div>
   <div class="guide-section">
@@ -1516,7 +1604,42 @@ height: 150px;
   </div>
   <div class="guide-section">
     <h3>Light Cones</h3>
-    <p class="guide-priority">Evernight Signature &gt; Castorice Signature &gt; New BP Rem &gt; Old BP Rem &gt; The Story&#x27;s Next Page</p>
+    <div class="lightcone-grid">
+      <div class="lightcone-card">
+        <img src="images/lightcones/To%20Evernight%27s%20Stars.png" alt="To Evernight&#x27;s Stars" loading="lazy">
+        <div class="lightcone-name">To Evernight&#x27;s Stars</div>
+        <div class="lightcone-stars r5" aria-label="5 stars">★★★★★</div>
+        <div class="lightcone-source">Evernight Signature</div>
+      </div>
+      <span class="lightcone-order">&gt;</span>
+      <div class="lightcone-card">
+        <img src="images/lightcones/Make%20Farewells%20More%20Beautiful.png" alt="Make Farewells More Beautiful" loading="lazy">
+        <div class="lightcone-name">Make Farewells More Beautiful</div>
+        <div class="lightcone-stars r5" aria-label="5 stars">★★★★★</div>
+        <div class="lightcone-source">Castorice Signature</div>
+      </div>
+      <span class="lightcone-order">&gt;</span>
+      <div class="lightcone-card">
+        <img src="images/lightcones/The%20Flower%20Remembers.png" alt="The Flower Remembers" loading="lazy">
+        <div class="lightcone-name">The Flower Remembers</div>
+        <div class="lightcone-stars r4" aria-label="4 stars">★★★★</div>
+        <div class="lightcone-source">Battle Pass</div>
+      </div>
+      <span class="lightcone-order">&gt;</span>
+      <div class="lightcone-card">
+        <img src="images/lightcones/Sweat%20Now%2C%20Cry%20Less.png" alt="Sweat Now, Cry Less" loading="lazy">
+        <div class="lightcone-name">Sweat Now, Cry Less</div>
+        <div class="lightcone-stars r4" aria-label="4 stars">★★★★</div>
+        <div class="lightcone-source">Battle Pass</div>
+      </div>
+      <span class="lightcone-order">&gt;</span>
+      <div class="lightcone-card">
+        <img src="images/lightcones/The%20Story%27s%20Next%20Page.png" alt="The Story&#x27;s Next Page" loading="lazy">
+        <div class="lightcone-name">The Story&#x27;s Next Page</div>
+        <div class="lightcone-stars r4" aria-label="4 stars">★★★★</div>
+        <div class="lightcone-source">Warp</div>
+      </div>
+    </div>
   </div>
   <div class="guide-section">
     <h3>Recommended Teams</h3>
@@ -1580,7 +1703,28 @@ height: 150px;
   </div>
   <div class="guide-section">
     <h3>Light Cones</h3>
-    <p class="guide-priority">Yunli Signature &gt; Clara Signature &gt;= On The Fall of an Aeon</p>
+    <div class="lightcone-grid">
+      <div class="lightcone-card">
+        <img src="images/lightcones/Dance%20at%20Sunset.png" alt="Dance at Sunset" loading="lazy">
+        <div class="lightcone-name">Dance at Sunset</div>
+        <div class="lightcone-stars r5" aria-label="5 stars">★★★★★</div>
+        <div class="lightcone-source">Yunli Signature</div>
+      </div>
+      <span class="lightcone-order">&gt;</span>
+      <div class="lightcone-card">
+        <img src="images/lightcones/Something%20Irreplaceable.png" alt="Something Irreplaceable" loading="lazy">
+        <div class="lightcone-name">Something Irreplaceable</div>
+        <div class="lightcone-stars r5" aria-label="5 stars">★★★★★</div>
+        <div class="lightcone-source">Clara Signature</div>
+      </div>
+      <span class="lightcone-order">&gt;=</span>
+      <div class="lightcone-card">
+        <img src="images/lightcones/On%20the%20Fall%20of%20an%20Aeon.png" alt="On the Fall of an Aeon" loading="lazy">
+        <div class="lightcone-name">On the Fall of an Aeon</div>
+        <div class="lightcone-stars r5" aria-label="5 stars">★★★★★</div>
+        <div class="lightcone-source">Herta’s Store</div>
+      </div>
+    </div>
   </div>
   <div class="guide-section">
     <h3>Recommended Teams</h3>
