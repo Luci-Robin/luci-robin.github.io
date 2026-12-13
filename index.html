@@ -815,7 +815,7 @@ height: 150px;
   <span class="arrow" aria-hidden="true">›</span>
 </button>
       </div>
-      <p class="version-number">Current Version: v1.4.4</p>
+      <p class="version-number">Current Version: v1.4.5</p>
     </section>
 
     <section class="panel hidden" id="effective-page" aria-labelledby="effective-title">
@@ -1070,6 +1070,25 @@ height: 150px;
         <div class="result-label">The speed of your Aha instants is</div>
         <div class="result-value" id="aha-value"></div>
       </div>
+      <section class="aa-reference" aria-labelledby="aha-effective-title">
+        <h3 id="aha-effective-title" style="text-align:center">Aha Effective Speed Calculator</h3>
+        <form id="aha-effective-form" novalidate>
+          <div class="fields">
+            <div><label for="aha-effective-av">Total AV to be used</label><input id="aha-effective-av" type="number" min="0" step="any" required></div>
+            <div><label for="aha-effective-actions">Total actions wanted</label><input id="aha-effective-actions" type="number" min="0" step="any" required></div>
+            <div><label for="aha-effective-aa">Total decimal value of Action Advance used</label><input id="aha-effective-aa" type="number" min="0" step="any" value="0" required></div>
+            <div><label for="aha-effective-ults">Number of Aha ultimates used</label><input id="aha-effective-ults" type="number" min="0" step="1" value="0" required></div>
+            <div><label for="aha-effective-e6">E6 Aha</label><select id="aha-effective-e6"><option value="0">No</option><option value="1">Yes</option></select></div>
+          </div>
+          <button class="calculate" type="submit">Calculate Aha Effective Speed</button>
+          <p class="error" id="aha-effective-error" role="alert"></p>
+        </form>
+        <div class="result" id="aha-effective-result" aria-live="polite">
+          <div class="result-label">The speed required is</div>
+          <div class="result-value" id="aha-effective-value"></div>
+          <div class="result-label" id="aha-effective-total-aa"></div>
+        </div>
+      </section>
      </section>
 <!-- =========================
      Build Guides Selection
@@ -1108,13 +1127,13 @@ height: 150px;
   </div></div>
   <div class="path-filter"><div class="filter-heading" id="element-heading">Filter by Element</div><div class="filter-buttons" role="group" aria-labelledby="element-heading" data-filter="element">
     <button type="button" class="filter-button" data-value="all" aria-pressed="true">All</button>
-    <button type="button" class="filter-button" data-value="Fire" aria-pressed="false" title="Fire"><img src="images/element/fire_element.png" alt=""><span>Fire</span></button>
-    <button type="button" class="filter-button" data-value="Ice" aria-pressed="false" title="Ice"><img src="images/element/ice_element.png" alt=""><span>Ice</span></button>
-    <button type="button" class="filter-button" data-value="Imaginary" aria-pressed="false" title="Imaginary"><img src="images/element/imaginary_element.png" alt=""><span>Imaginary</span></button>
-    <button type="button" class="filter-button" data-value="Lightning" aria-pressed="false" title="Lightning"><img src="images/element/lightning_element.png" alt=""><span>Lightning</span></button>
-    <button type="button" class="filter-button" data-value="Physical" aria-pressed="false" title="Physical"><img src="images/element/physical_element.png" alt=""><span>Physical</span></button>
-    <button type="button" class="filter-button" data-value="Quantum" aria-pressed="false" title="Quantum"><img src="images/element/quantum_element.png" alt=""><span>Quantum</span></button>
-    <button type="button" class="filter-button" data-value="Wind" aria-pressed="false" title="Wind"><img src="images/element/wind_element.png" alt=""><span>Wind</span></button>
+    <button type="button" class="filter-button" data-value="Fire" aria-pressed="false" title="Fire"><img src="images/Element/fire_element.png" alt=""><span>Fire</span></button>
+    <button type="button" class="filter-button" data-value="Ice" aria-pressed="false" title="Ice"><img src="images/Element/ice_element.png" alt=""><span>Ice</span></button>
+    <button type="button" class="filter-button" data-value="Imaginary" aria-pressed="false" title="Imaginary"><img src="images/Element/imaginary_element.png" alt=""><span>Imaginary</span></button>
+    <button type="button" class="filter-button" data-value="Lightning" aria-pressed="false" title="Lightning"><img src="images/Element/lightning_element.png" alt=""><span>Lightning</span></button>
+    <button type="button" class="filter-button" data-value="Physical" aria-pressed="false" title="Physical"><img src="images/Element/physical_element.png" alt=""><span>Physical</span></button>
+    <button type="button" class="filter-button" data-value="Quantum" aria-pressed="false" title="Quantum"><img src="images/Element/quantum_element.png" alt=""><span>Quantum</span></button>
+    <button type="button" class="filter-button" data-value="Wind" aria-pressed="false" title="Wind"><img src="images/Element/wind_element.png" alt=""><span>Wind</span></button>
   </div></div>
 </div>
   <p id="guide-filter-empty" class="guide-filter-empty" role="status" hidden>No character guides match these filters.</p>
@@ -2045,7 +2064,18 @@ height: 150px;
 
 
   <div class="changelog-entry">
-    <h3>v1.4.4 <span class="latest-version">Latest</span></h3>
+    <h3>v1.4.5 <span class="latest-version">Latest</span></h3>
+    <ul>
+      <li>Added an Aha Effective Speed Calculator beneath the Aha Instant Calculator.</li>
+      <li>Added a Number of Aha ultimates used input, providing 20% Action Advance per ultimate.</li>
+      <li>Added an E6 Aha dropdown, providing an additional 100% Action Advance when enabled.</li>
+      <li>Added a combined Action Advance result display.</li>
+      <li>Added input validation and prevented negative speed results.</li>
+      <li>Retained the original Effective Speed Calculator.</li>
+    </ul>
+  </div>
+  <div class="changelog-entry">
+    <h3>v1.4.4</h3>
     <ul>
       <li>Replaced Path and Element dropdowns with interactive icon buttons.</li>
       <li>Added artwork for all nine Paths and seven Elements.</li>
@@ -2147,7 +2177,7 @@ height: 150px;
   © HoYoverse. All rights reserved.<br>
   This is an unofficial fan-made website and is not
   affiliated with or endorsed by HoYoverse.<br><br>
-  Current Version: v1.4.4
+  Current Version: v1.4.5
 </footer>
   </main>
 
@@ -2299,6 +2329,23 @@ const baseSpeed = 80 + globalPassive + signature;
 
 const ahaSpeed = baseSpeed + (a1 / 5) + (a2 / 10) + (a3 / 20) + (a4 / 40);
       displayResult('aha-result', 'aha-value', ahaSpeed);
+    });
+    document.getElementById('aha-effective-form').addEventListener('submit', event => {
+      event.preventDefault();
+      const error = document.getElementById('aha-effective-error');
+      const result = document.getElementById('aha-effective-result');
+      error.textContent = '';
+      result.classList.remove('show');
+      const [av, actions, aa, ults] = readNumbers(['aha-effective-av', 'aha-effective-actions', 'aha-effective-aa', 'aha-effective-ults']);
+      if (![av, actions, aa, ults].every(Number.isFinite) || av <= 0 || actions < 0 || aa < 0 || ults < 0 || !Number.isInteger(ults)) {
+        error.textContent = 'Enter valid non-negative values, positive AV and a whole number of ultimates.';
+        return;
+      }
+      const e6 = Number(document.getElementById('aha-effective-e6').value);
+      const totalAA = aa + 0.2 * ults + e6;
+      const speed = Math.max(0, (actions - totalAA) * 10000 / av);
+      document.getElementById('aha-effective-total-aa').textContent = 'Total Action Advance: ' + Number(totalAA.toFixed(10));
+      displayResult('aha-effective-result', 'aha-effective-value', speed);
     });
   // Share Link Button
 let shareTimeout;
