@@ -751,6 +751,14 @@ height: 150px;
 .character-button[hidden] { display: none; }
 .aha-placeholder:not([hidden]) { display: inline-grid; place-items: center; }
 .lightcone-placeholder { height: 120px; display: grid; place-items: center; color: var(--muted); }
+
+.guide-filters { display: grid; grid-template-columns: 1fr; gap: 16px; max-width: none; }
+.filter-heading { text-align:center; color:var(--muted); font-weight:600; margin-bottom:8px; }
+.filter-buttons { display:flex; flex-wrap:wrap; justify-content:center; gap:6px; }
+.filter-button { display:flex; flex-direction:column; align-items:center; justify-content:center; gap:4px; min-width:58px; min-height:62px; padding:6px; background:var(--panel-2); color:var(--muted); border:1px solid var(--border); border-radius:10px; font-size:.66rem; }
+.filter-button img { width:30px; height:30px; object-fit:contain; }
+.filter-button[aria-pressed="true"] { border-color:#d9b8f4; color:var(--text); background:#49305f; box-shadow:0 0 7px rgba(185,138,232,.35); }
+.filter-button:hover { background:#49305f; }
 </style>
 </head>
 <body>
@@ -807,7 +815,7 @@ height: 150px;
   <span class="arrow" aria-hidden="true">›</span>
 </button>
       </div>
-      <p class="version-number">Current Version: v1.4.3</p>
+      <p class="version-number">Current Version: v1.4.4</p>
     </section>
 
     <section class="panel hidden" id="effective-page" aria-labelledby="effective-title">
@@ -1086,32 +1094,29 @@ height: 150px;
   </p>
 
   <div class="guide-filters">
-  <div class="path-filter">
-    <label for="guide-path-filter">Filter by Path</label>
-    <select id="guide-path-filter">
-      <option value="all">All Paths</option>
-      <option value="Destruction">Destruction</option>
-      <option value="Elation">Elation</option>
-      <option value="Erudition">Erudition</option>
-      <option value="Harmony">Harmony</option>
-      <option value="Nihility">Nihility</option>
-      <option value="Remembrance">Remembrance</option>
-    </select>
-  </div>
-  <div class="path-filter">
-    <label for="guide-element-filter">Filter by Element</label>
-    <select id="guide-element-filter">
-      <option value="all">All Elements</option>
-      <option value="Fire">Fire</option>
-      <option value="Ice">Ice</option>
-      <option value="Imaginary">Imaginary</option>
-      <option value="Lightning">Lightning</option>
-      <option value="Physical">Physical</option>
-      <option value="Quantum">Quantum</option>
-      <option value="Wind">Wind</option>
-    </select>
-  </div>
-  </div>
+  <div class="path-filter"><div class="filter-heading" id="path-heading">Filter by Path</div><div class="filter-buttons" role="group" aria-labelledby="path-heading" data-filter="path">
+    <button type="button" class="filter-button" data-value="all" aria-pressed="true">All</button>
+    <button type="button" class="filter-button" data-value="Abundance" aria-pressed="false" title="Abundance"><img src="images/Path/Abundance_Path.png" alt=""><span>Abundance</span></button>
+    <button type="button" class="filter-button" data-value="Destruction" aria-pressed="false" title="Destruction"><img src="images/Path/Destruction_Path.png" alt=""><span>Destruction</span></button>
+    <button type="button" class="filter-button" data-value="Elation" aria-pressed="false" title="Elation"><img src="images/Path/Elation_Path.png" alt=""><span>Elation</span></button>
+    <button type="button" class="filter-button" data-value="Erudition" aria-pressed="false" title="Erudition"><img src="images/Path/Erudition_Path.png" alt=""><span>Erudition</span></button>
+    <button type="button" class="filter-button" data-value="Harmony" aria-pressed="false" title="Harmony"><img src="images/Path/Harmony_Path.png" alt=""><span>Harmony</span></button>
+    <button type="button" class="filter-button" data-value="Hunt" aria-pressed="false" title="Hunt"><img src="images/Path/Hunt_Path.png" alt=""><span>Hunt</span></button>
+    <button type="button" class="filter-button" data-value="Nihility" aria-pressed="false" title="Nihility"><img src="images/Path/Nihility_Path.png" alt=""><span>Nihility</span></button>
+    <button type="button" class="filter-button" data-value="Preservation" aria-pressed="false" title="Preservation"><img src="images/Path/Preservation_Path.png" alt=""><span>Preservation</span></button>
+    <button type="button" class="filter-button" data-value="Remembrance" aria-pressed="false" title="Remembrance"><img src="images/Path/Remembrance_Path.png" alt=""><span>Remembrance</span></button>
+  </div></div>
+  <div class="path-filter"><div class="filter-heading" id="element-heading">Filter by Element</div><div class="filter-buttons" role="group" aria-labelledby="element-heading" data-filter="element">
+    <button type="button" class="filter-button" data-value="all" aria-pressed="true">All</button>
+    <button type="button" class="filter-button" data-value="Fire" aria-pressed="false" title="Fire"><img src="images/Element/fire_element.png" alt=""><span>Fire</span></button>
+    <button type="button" class="filter-button" data-value="Ice" aria-pressed="false" title="Ice"><img src="images/Element/ice_element.png" alt=""><span>Ice</span></button>
+    <button type="button" class="filter-button" data-value="Imaginary" aria-pressed="false" title="Imaginary"><img src="images/Element/imaginary_element.png" alt=""><span>Imaginary</span></button>
+    <button type="button" class="filter-button" data-value="Lightning" aria-pressed="false" title="Lightning"><img src="images/Element/lightning_element.png" alt=""><span>Lightning</span></button>
+    <button type="button" class="filter-button" data-value="Physical" aria-pressed="false" title="Physical"><img src="images/Element/physical_element.png" alt=""><span>Physical</span></button>
+    <button type="button" class="filter-button" data-value="Quantum" aria-pressed="false" title="Quantum"><img src="images/Element/quantum_element.png" alt=""><span>Quantum</span></button>
+    <button type="button" class="filter-button" data-value="Wind" aria-pressed="false" title="Wind"><img src="images/Element/wind_element.png" alt=""><span>Wind</span></button>
+  </div></div>
+</div>
   <p id="guide-filter-empty" class="guide-filter-empty" role="status" hidden>No character guides match these filters.</p>
   <div class="character-grid">
 
@@ -2040,7 +2045,18 @@ height: 150px;
 
 
   <div class="changelog-entry">
-    <h3>v1.4.3 <span class="latest-version">Latest</span></h3>
+    <h3>v1.4.4 <span class="latest-version">Latest</span></h3>
+    <ul>
+      <li>Replaced Path and Element dropdowns with interactive icon buttons.</li>
+      <li>Added artwork for all nine Paths and seven Elements.</li>
+      <li>Added highlighted borders for active filters.</li>
+      <li>Added individual filter reset buttons.</li>
+      <li>Retained combined filtering and filter selections when returning from character guides.</li>
+      <li>Updated RobinSP to Robin • Summeretto and MBlade to Mortenax Blade.</li>
+    </ul>
+  </div>
+  <div class="changelog-entry">
+    <h3>v1.4.3</h3>
     <ul>
       <li>Added relic artwork and set-effect descriptions.</li>
       <li>Added dedicated Notes sections to build guides.</li>
@@ -2131,7 +2147,7 @@ height: 150px;
   © HoYoverse. All rights reserved.<br>
   This is an unofficial fan-made website and is not
   affiliated with or endorsed by HoYoverse.<br><br>
-  Current Version: v1.4.3
+  Current Version: v1.4.4
 </footer>
   </main>
 
@@ -2302,20 +2318,26 @@ document.getElementById('share-button').addEventListener('click', async () => {
 
 
 // Build guide Path and Element filters
-const guidePathFilter = document.getElementById('guide-path-filter');
-const guideElementFilter = document.getElementById('guide-element-filter');
+const guideFilters = { path: 'all', element: 'all' };
 function filterGuides() {
   let visible = 0;
   document.querySelectorAll('#guides-page .character-button').forEach(button => {
-    const pathMatches = guidePathFilter.value === 'all' || button.dataset.path === guidePathFilter.value;
-    const elementMatches = guideElementFilter.value === 'all' || button.dataset.element === guideElementFilter.value;
+    const pathMatches = guideFilters.path === 'all' || button.dataset.path === guideFilters.path;
+    const elementMatches = guideFilters.element === 'all' || button.dataset.element === guideFilters.element;
     button.hidden = !(pathMatches && elementMatches);
     if (!button.hidden) visible++;
   });
   document.getElementById('guide-filter-empty').hidden = visible !== 0;
 }
-guidePathFilter.addEventListener('change', filterGuides);
-guideElementFilter.addEventListener('change', filterGuides);
+document.querySelectorAll('.filter-buttons').forEach(group => {
+  group.querySelectorAll('.filter-button').forEach(button => {
+    button.addEventListener('click', () => {
+      guideFilters[group.dataset.filter] = button.dataset.value;
+      group.querySelectorAll('.filter-button').forEach(item => item.setAttribute('aria-pressed', String(item === button)));
+      filterGuides();
+    });
+  });
+});
 filterGuides();
 </script>
 </body>
