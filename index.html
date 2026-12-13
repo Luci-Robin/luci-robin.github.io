@@ -716,6 +716,20 @@ height: 150px;
 .relic-name { font-weight:700; margin:8px 0; }
 .relic-effect { font-size:.82rem; line-height:1.45; color:var(--muted); text-align:left; margin:6px 0; }
 .relic-effect strong { color:var(--accent); }
+
+/* Build guide notes */
+.guide-notes {
+  margin-top: 16px;
+  padding: 10px 14px;
+  border-left: 3px solid var(--accent);
+  background: var(--panel-2);
+  border-radius: 0 8px 8px 0;
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+.guide-notes h4 { margin: 0 0 6px; color: var(--accent); font-size: 0.9rem; }
+.guide-notes p { margin: 4px 0; }
+
 </style>
 </head>
 <body>
@@ -1174,11 +1188,10 @@ height: 150px;
     <p>
       <strong>E1+ CR Target:</strong> 70%
     </p>
-
-    <p class="guide-note">
-      Prioritise CR until the appropriate target
-      has been reached.
-    </p>
+    <div class="guide-notes">
+      <h4>Notes</h4>
+      <p>Prioritise CR until the appropriate target has been reached.</p>
+    </div>
 
   </div>
 
@@ -1273,26 +1286,30 @@ height: 150px;
 
       <li>
         Acheron,
-        MBlade (Required),
+        MBlade,
         Ashveil,
         Welt
       </li>
 
       <li>
         Acheron,
-        MBlade (Required),
+        MBlade,
         Tribbie,
         Ashveil
       </li>
 
       <li>
         Acheron,
-        MBlade (Required),
+        MBlade,
         RobinSP,
         Ashveil
       </li>
 
     </ol>
+    <div class="guide-notes">
+      <h4>Notes</h4>
+      <p>MBlade is required in all listed teams.</p>
+    </div>
 
   </div>
 
@@ -1358,7 +1375,11 @@ height: 150px;
     <p class="guide-priority">CD &gt;= CR &gt; ATK &gt; SPD</p>
     <p><strong>Standard CR Target:</strong> 75%</p>
     <p><strong>CR Target with S1 YG:</strong> 65%</p>
-    <p class="guide-note">Prioritise CR until the appropriate target has been reached.</p>
+    <div class="guide-notes">
+      <h4>Notes</h4>
+      <p>Prioritise CR until the appropriate target has been reached.</p>
+    </div>
+
   </div>
   <div class="guide-section">
     <h3>Main Stats</h3>
@@ -1476,7 +1497,11 @@ height: 150px;
   </div>
   <div class="guide-section">
     <h3>Recommended Teams</h3>
-    <p>No dedicated teams, as her use in current HSR primarily revolves around 0 AV and low-cost 0-cycle clears.</p>
+    <div class="guide-notes">
+      <h4>Notes</h4>
+      <p>No dedicated teams, as her use in current HSR primarily revolves around 0 AV and low-cost 0-cycle clears.</p>
+    </div>
+
   </div>
 </section>
 
@@ -1511,7 +1536,12 @@ height: 150px;
   </div>
   <div class="guide-section">
     <h3>Target Substats</h3>
-    <p class="guide-priority">CR (until 100%) &gt; CD &gt; ATK &gt; SPD</p>
+    <p class="guide-priority">CR &gt; CD &gt; ATK &gt; SPD</p>
+    <div class="guide-notes">
+      <h4>Notes</h4>
+      <p>CR target: 100%.</p>
+    </div>
+
   </div>
   <div class="guide-section">
     <h3>Main Stats</h3>
@@ -1522,10 +1552,16 @@ height: 150px;
   </div>
   <div class="guide-section">
     <h3>Relics</h3>
-    <p><strong>Relic Set:</strong> Genius or Scholar (depends on investment and overall DEF shred/ignore present)</p>
+    <p><strong>Relic Set:</strong> Genius or Scholar</p>
 <div class="relic-grid"><div class="relic-card"><img class="relic-icon" loading="lazy" src="images/relics/Genius%20of%20Brilliant%20Stars.png" alt="Genius of Brilliant Stars"><div class="relic-name">Genius of Brilliant Stars</div><div class="relic-effect"><strong>2pc:</strong> Quantum DMG +10%.</div><div class="relic-effect"><strong>4pc:</strong> Ignore 10% enemy DEF when dealing DMG, plus another 10% against Quantum-weak enemies.</div></div><div class="relic-card"><img class="relic-icon" loading="lazy" src="images/relics/Scholar%20Lost%20in%20Erudition.png" alt="Scholar Lost in Erudition"><div class="relic-name">Scholar Lost in Erudition</div><div class="relic-effect"><strong>2pc:</strong> CRIT Rate +8%.</div><div class="relic-effect"><strong>4pc:</strong> Skill and Ultimate DMG +20%; next Skill after Ultimate gains another 25% DMG.</div></div></div>
-    <p><strong>Planar Set:</strong> Tengoku or Rutilant (use whichever has better substats for your build)</p>
+    <p><strong>Planar Set:</strong> Tengoku or Rutilant</p>
 <div class="relic-grid"><div class="relic-card"><img class="relic-icon" loading="lazy" src="images/relics/Tengoku%40Livestream.png" alt="Tengoku@Livestream"><div class="relic-name">Tengoku@Livestream</div><div class="relic-effect"><strong>2pc:</strong> CRIT DMG +16%; spending at least 3 Skill Points in one turn grants another 32% CRIT DMG for 3 turns.</div></div><div class="relic-card"><img class="relic-icon" loading="lazy" src="images/relics/Rutilant%20Arena.png" alt="Rutilant Arena"><div class="relic-name">Rutilant Arena</div><div class="relic-effect"><strong>2pc:</strong> CRIT Rate +8%; at 70%+ CRIT Rate, Basic ATK and Skill DMG +20%.</div></div></div>
+    <div class="guide-notes">
+      <h4>Notes</h4>
+      <p>Relic Set: depends on investment and overall DEF shred/ignore present</p>
+      <p>Planar Set: use whichever has better substats for your build</p>
+    </div>
+
   </div>
   <div class="guide-section">
     <h3>Light Cones</h3>
@@ -1558,10 +1594,17 @@ height: 150px;
     <ol>
       <li>Rin, Sparkle, Cerydra, DHPT</li>
       <li>Rin, Sparkle, Cerydra, Tribbie</li>
-      <li>Rin, Sparkle, Cerydra, Cyrene (caps out on DEF shred at high investment with E6 Cyrene)</li>
-      <li>Rin, Sparkle, Cerydra, Cipher (caps out on DEF shred far easier than the others)</li>
-      <li>Rin, Archer, Sparkle, DHPT (Rin acts as a sub-DPS, primarily using basic attacks until high gem stacks, then using her skill for burst damage)</li>
+      <li>Rin, Sparkle, Cerydra, Cyrene</li>
+      <li>Rin, Sparkle, Cerydra, Cipher</li>
+      <li>Rin, Archer, Sparkle, DHPT</li>
     </ol>
+    <div class="guide-notes">
+      <h4>Notes</h4>
+      <p>Team 3: caps out on DEF shred at high investment with E6 Cyrene</p>
+      <p>Team 4: caps out on DEF shred far easier than the others</p>
+      <p>Team 5: Rin acts as a sub-DPS, primarily using basic attacks until high gem stacks, then using her skill for burst damage</p>
+    </div>
+
   </div>
   <div class="guide-section">
     <h3>Investment Plan</h3>
@@ -1601,7 +1644,13 @@ height: 150px;
   </div>
   <div class="guide-section">
     <h3>Target Substats</h3>
-    <p class="guide-priority">CR (until 65%, or 55% with Team 2) &gt; CD &gt;= HP &gt; SPD (can stop safely at 106 SPD out of combat)</p>
+    <p class="guide-priority">CR &gt; CD &gt;= HP &gt; SPD</p>
+    <div class="guide-notes">
+      <h4>Notes</h4>
+      <p>CR target: 65%, or 55% with Team 2.</p>
+      <p>SPD can stop safely at 106 out of combat.</p>
+    </div>
+
   </div>
   <div class="guide-section">
     <h3>Main Stats</h3>
@@ -1661,8 +1710,13 @@ height: 150px;
     <ol>
       <li>Evernight, RobinSP, Hyacine, Cyrene</li>
       <li>Evernight, RMC, Hyacine, Cyrene</li>
-      <li>Evernight, Castorice, Hyacine, Cyrene (Evernight acts as a sub-DPS and prefers an HP% orb)</li>
+      <li>Evernight, Castorice, Hyacine, Cyrene</li>
     </ol>
+    <div class="guide-notes">
+      <h4>Notes</h4>
+      <p>Team 3: Evernight acts as a sub-DPS and prefers an HP% orb</p>
+    </div>
+
   </div>
   <div class="guide-section">
     <h3>Investment Plan</h3>
@@ -1702,7 +1756,13 @@ height: 150px;
   </div>
   <div class="guide-section">
     <h3>Target Substats</h3>
-    <p class="guide-priority">CR (until 100%) &gt; CD &gt; ATK &gt; SPD (ignore SPD when using Poet)</p>
+    <p class="guide-priority">CR &gt; CD &gt; ATK &gt; SPD</p>
+    <div class="guide-notes">
+      <h4>Notes</h4>
+      <p>CR target: 100%.</p>
+      <p>Ignore SPD when using Poet.</p>
+    </div>
+
   </div>
   <div class="guide-section">
     <h3>Main Stats</h3>
@@ -1713,10 +1773,15 @@ height: 150px;
   </div>
   <div class="guide-section">
     <h3>Relics</h3>
-    <p><strong>Relic Set:</strong> Poet or Valorous (choose more CR or extra damage from enhanced FuA from ultimates)</p>
+    <p><strong>Relic Set:</strong> Poet or Valorous</p>
 <div class="relic-grid"><div class="relic-card"><img class="relic-icon" loading="lazy" src="images/relics/Poet%20of%20Mourning%20Collapse.png" alt="Poet of Mourning Collapse"><div class="relic-name">Poet of Mourning Collapse</div><div class="relic-effect"><strong>2pc:</strong> Quantum DMG +10%.</div><div class="relic-effect"><strong>4pc:</strong> SPD −8%; pre-battle SPD below 110/95 grants 20%/32% CRIT Rate, also applied to memosprite.</div></div><div class="relic-card"><img class="relic-icon" loading="lazy" src="images/relics/The%20Wind-Soaring%20Valorous.png" alt="The Wind-Soaring Valorous"><div class="relic-name">The Wind-Soaring Valorous</div><div class="relic-effect"><strong>2pc:</strong> ATK +12%.</div><div class="relic-effect"><strong>4pc:</strong> CRIT Rate +6%; after follow-up attack, Ultimate DMG +36% for 1 turn.</div></div></div>
     <p><strong>Planar Set:</strong> Duran</p>
 <div class="relic-grid"><div class="relic-card"><img class="relic-icon" loading="lazy" src="images/relics/Duran%2C%20Dynasty%20of%20Running%20Wolves.png" alt="Duran, Dynasty of Running Wolves"><div class="relic-name">Duran, Dynasty of Running Wolves</div><div class="relic-effect"><strong>2pc:</strong> Allied follow-up attacks grant Merit (max 5); each stack gives 5% follow-up DMG. At 5 stacks, gain 25% CRIT DMG.</div></div></div>
+    <div class="guide-notes">
+      <h4>Notes</h4>
+      <p>Selection of Planar Ornament is based on whether you want more Crit Rate, allowing for more ATK% and Crit Damage substats, or more damage from the enhanced FuA during her Ultimate state.</p>
+    </div>
+
   </div>
   <div class="guide-section">
     <h3>Light Cones</h3>
