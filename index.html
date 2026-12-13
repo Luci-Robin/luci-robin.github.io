@@ -1076,7 +1076,6 @@ height: 150px;
           <div class="fields">
             <div><label for="aha-effective-av">Total AV to be used</label><input id="aha-effective-av" type="number" min="0" step="any" required></div>
             <div><label for="aha-effective-actions">Total actions wanted</label><input id="aha-effective-actions" type="number" min="0" step="any" required></div>
-            <div><label for="aha-effective-aa">Total decimal value of Action Advance used</label><input id="aha-effective-aa" type="number" min="0" step="any" value="0" required></div>
             <div><label for="aha-effective-ults">Number of Aha ultimates used</label><input id="aha-effective-ults" type="number" min="0" step="1" value="0" required></div>
             <div><label for="aha-effective-e6">E6 Aha</label><select id="aha-effective-e6"><option value="0">No</option><option value="1">Yes</option></select></div>
           </div>
@@ -2336,13 +2335,13 @@ const ahaSpeed = baseSpeed + (a1 / 5) + (a2 / 10) + (a3 / 20) + (a4 / 40);
       const result = document.getElementById('aha-effective-result');
       error.textContent = '';
       result.classList.remove('show');
-      const [av, actions, aa, ults] = readNumbers(['aha-effective-av', 'aha-effective-actions', 'aha-effective-aa', 'aha-effective-ults']);
-      if (![av, actions, aa, ults].every(Number.isFinite) || av <= 0 || actions < 0 || aa < 0 || ults < 0 || !Number.isInteger(ults)) {
+      const [av, actions, ults] = readNumbers(['aha-effective-av', 'aha-effective-actions', 'aha-effective-ults']);
+      if (![av, actions, ults].every(Number.isFinite) || av <= 0 || actions < 0 || ults < 0 || !Number.isInteger(ults)) {
         error.textContent = 'Enter valid non-negative values, positive AV and a whole number of ultimates.';
         return;
       }
       const e6 = Number(document.getElementById('aha-effective-e6').value);
-      const totalAA = aa + 0.2 * ults + e6;
+      const totalAA = 0.2 * ults + e6;
       const speed = Math.max(0, (actions - totalAA) * 10000 / av);
       document.getElementById('aha-effective-total-aa').textContent = 'Total Action Advance: ' + Number(totalAA.toFixed(10));
       displayResult('aha-effective-result', 'aha-effective-value', speed);
