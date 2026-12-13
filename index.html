@@ -742,6 +742,13 @@ height: 150px;
 .investment-level { color:#d9b8f4; font-size:.95rem; font-weight:700; margin-top:4px; }
 .investment-order { flex:0 0 20px; height:94px; display:flex; align-items:center; justify-content:center; color:var(--accent); font-weight:700; font-size:1.25rem; }
 
+
+.guide-filters { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; max-width: 460px; margin: 20px auto 0; }
+.path-filter { min-width: 0; }
+.guide-filter-empty { text-align: center; color: var(--muted); margin-top: 16px; }
+.path-filter label { display: block; text-align: center; color: var(--muted); margin-bottom: 8px; font-weight: 600; }
+.path-filter select { width: 100%; }
+.character-button[hidden] { display: none; }
 </style>
 </head>
 <body>
@@ -1076,13 +1083,41 @@ height: 150px;
     Standard banner units are not covered, as they cannot be specifically acquired outside of using Golden Companion Spirit.
   </p>
 
+  <div class="guide-filters">
+  <div class="path-filter">
+    <label for="guide-path-filter">Filter by Path</label>
+    <select id="guide-path-filter">
+      <option value="all">All Paths</option>
+      <option value="Destruction">Destruction</option>
+      <option value="Elation">Elation</option>
+      <option value="Erudition">Erudition</option>
+      <option value="Harmony">Harmony</option>
+      <option value="Nihility">Nihility</option>
+      <option value="Remembrance">Remembrance</option>
+    </select>
+  </div>
+  <div class="path-filter">
+    <label for="guide-element-filter">Filter by Element</label>
+    <select id="guide-element-filter">
+      <option value="all">All Elements</option>
+      <option value="Fire">Fire</option>
+      <option value="Ice">Ice</option>
+      <option value="Imaginary">Imaginary</option>
+      <option value="Lightning">Lightning</option>
+      <option value="Physical">Physical</option>
+      <option value="Quantum">Quantum</option>
+      <option value="Wind">Wind</option>
+    </select>
+  </div>
+  </div>
+  <p id="guide-filter-empty" class="guide-filter-empty" role="status" hidden>No character guides match these filters.</p>
   <div class="character-grid">
 
     <!-- Acheron -->
 
     <button class="character-button"
             type="button"
-            data-open="acheron">
+            data-open="acheron" data-path="Nihility" data-element="Lightning">
 
       <img src="images/characters/Character_Acheron_Icon.png"
            class="guide-character-icon"
@@ -1095,28 +1130,28 @@ height: 150px;
     </button>
 
     <!-- Evanescia -->
-    <button class="character-button" type="button" data-open="evanescia">
+    <button class="character-button" type="button" data-open="evanescia" data-path="Elation" data-element="Physical">
       <img src="images/characters/Character_Evanescia_Icon.png" class="guide-character-icon evanescia-icon" alt="Evanescia">
       <span class="character-name">Evanescia</span>
     </button>
 
-    <!-- Tingyun -->
-    <button class="character-button" type="button" data-open="tingyun">
-      <img src="images/characters/Character_Tingyun_Icon.png" class="guide-character-icon tingyun-icon" alt="Tingyun">
-      <span class="character-name">Tingyun</span>
-    </button>
-
-    <button class="character-button" type="button" data-open="rin">
-      <img src="images/characters/Character_Rin_Tohsaka_Icon.png" class="guide-character-icon" alt="Rin">
-      <span class="character-name">Rin</span>
-    </button>
-
-    <button class="character-button" type="button" data-open="evernight">
+    <button class="character-button" type="button" data-open="evernight" data-path="Remembrance" data-element="Ice">
       <img src="images/characters/Character_Evernight_Icon.png" class="guide-character-icon" alt="Evernight">
       <span class="character-name">Evernight</span>
     </button>
 
-    <button class="character-button" type="button" data-open="yunli">
+    <button class="character-button" type="button" data-open="rin" data-path="Erudition" data-element="Quantum">
+      <img src="images/characters/Character_Rin_Tohsaka_Icon.png" class="guide-character-icon" alt="Rin">
+      <span class="character-name">Rin</span>
+    </button>
+
+    <!-- Tingyun -->
+    <button class="character-button" type="button" data-open="tingyun" data-path="Harmony" data-element="Lightning">
+      <img src="images/characters/Character_Tingyun_Icon.png" class="guide-character-icon tingyun-icon" alt="Tingyun">
+      <span class="character-name">Tingyun</span>
+    </button>
+
+    <button class="character-button" type="button" data-open="yunli" data-path="Destruction" data-element="Physical">
       <img src="images/characters/Character_Yunli_Icon.PNG" class="guide-character-icon" alt="Yunli">
       <span class="character-name">Yunli</span>
     </button>
@@ -1178,7 +1213,7 @@ height: 150px;
     <h3>Talent Priority</h3>
 
     <div class="investment-track" aria-label="Acheron talent priority">
-<div class="investment-card"><div class="investment-art"><img src="images/traces/Acheron_Ultimate..png" alt=""></div><div class="investment-name">Ultimate</div></div>
+<div class="investment-card"><div class="investment-art"><img src="images/traces/Acheron_Ultimate.png" alt=""></div><div class="investment-name">Ultimate</div></div>
 <span class="investment-order">&gt;</span>
 <div class="investment-card"><div class="investment-art"><img src="images/traces/Acheron_Talent.png" alt=""></div><div class="investment-name">Talent</div></div>
 <span class="investment-order">&gt;</span>
@@ -2237,6 +2272,23 @@ document.getElementById('share-button').addEventListener('click', async () => {
   }, 2000);
 });
 
+
+// Build guide Path and Element filters
+const guidePathFilter = document.getElementById('guide-path-filter');
+const guideElementFilter = document.getElementById('guide-element-filter');
+function filterGuides() {
+  let visible = 0;
+  document.querySelectorAll('#guides-page .character-button').forEach(button => {
+    const pathMatches = guidePathFilter.value === 'all' || button.dataset.path === guidePathFilter.value;
+    const elementMatches = guideElementFilter.value === 'all' || button.dataset.element === guideElementFilter.value;
+    button.hidden = !(pathMatches && elementMatches);
+    if (!button.hidden) visible++;
+  });
+  document.getElementById('guide-filter-empty').hidden = visible !== 0;
+}
+guidePathFilter.addEventListener('change', filterGuides);
+guideElementFilter.addEventListener('change', filterGuides);
+filterGuides();
 </script>
 </body>
 </html>
