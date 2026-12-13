@@ -1946,7 +1946,7 @@ height: 150px;
   yunli: document.getElementById('yunli-page'),
   changelog: document.getElementById('changelog-page')
 };
-  function showPage(page) {
+  function renderPage(page) {
   menu.classList.toggle('hidden', page !== 'home');
 
   document.getElementById('menu-description')
@@ -1956,6 +1956,27 @@ height: 150px;
     element.classList.toggle('hidden', key !== page);
   });
 }
+
+    function loadPageFromURL() {
+      const hash = window.location.hash.slice(1);
+      const page = hash === 'AhaIC' ? 'aha' : hash === 'aha' ? 'home' : hash;
+      renderPage(Object.prototype.hasOwnProperty.call(pages, page) ? page : 'home');
+    }
+
+    function showPage(page) {
+      if (page !== 'home' && !Object.prototype.hasOwnProperty.call(pages, page)) return;
+      const url = new URL(window.location.href);
+      url.hash = page === 'home' ? '' : page === 'aha' ? 'AhaIC' : page;
+      if (url.href !== window.location.href) {
+        window.history.pushState(null, '', url);
+      }
+      renderPage(page);
+      window.scrollTo(0, 0);
+    }
+
+    window.addEventListener('hashchange', loadPageFromURL);
+    window.addEventListener('popstate', loadPageFromURL);
+    loadPageFromURL();
 
     document.querySelectorAll('[data-open]').forEach(button => {
       button.addEventListener('click', () => showPage(button.dataset.open));
@@ -2051,7 +2072,7 @@ document.getElementById('share-button').addEventListener('click', async () => {
   const shareText = document.getElementById('share-text');
   clearTimeout(shareTimeout);
   try {
-    await navigator.clipboard.writeText('https://luci-robin.github.io/');
+    await navigator.clipboard.writeText(window.location.href);
     shareText.textContent = 'Link Copied!';
   } catch (error) {
     shareText.textContent = 'Copy Failed';
