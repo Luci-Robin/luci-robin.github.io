@@ -764,6 +764,28 @@ height: 150px;
 .relic-pair { position:relative; width:120px; height:120px; margin:0 auto; }
 .relic-pair .relic-icon { position:absolute; width:82px; height:82px; top:0; left:0; }
 .relic-pair .relic-icon + .relic-icon { top:auto; left:auto; right:0; bottom:0; }
+
+/* Wider desktop menus and character guides */
+@media (min-width: 769px) {
+  .app { width: min(100%, 1200px); min-width: 0; }
+  .app:has(#guides-page:not(.hidden)),
+  .app:has(.guide-header):has(.panel:not(.hidden) > .guide-header) {
+    width: min(100%, 1400px);
+  }
+  .app:has(#effective-page:not(.hidden)) {
+    width: min(100%, 1800px);
+  }
+}
+
+/* Compact character guide headers */
+.guide-header { grid-template-columns: minmax(0, 1fr) minmax(0, 300px); max-width: 760px; margin-inline: auto; gap: 24px; }
+.guide-identity { display: flex; align-items: center; justify-content: center; gap: 14px; flex-wrap: wrap; }
+.guide-classification { display: grid; gap: 10px; }
+.guide-classification span { display: flex; align-items: center; gap: 8px; color: var(--text); font-size: .9rem; font-weight: 600; }
+.guide-classification img { width: 32px; height: 32px; object-fit: contain; }
+.character-info { width: 100%; max-width: 300px; box-sizing: border-box; padding: 10px 14px; justify-self: center; }
+.character-info dl div { padding: 3px 0; }
+@media (max-width: 600px) { .guide-header { grid-template-columns: 1fr; gap: 16px; } }
 </style>
 </head>
 <body>
@@ -820,7 +842,7 @@ height: 150px;
   <span class="arrow" aria-hidden="true">›</span>
 </button>
       </div>
-      <p class="version-number">Current Version: v1.4.6</p>
+      <p class="version-number">Current Version: v1.5.0</p>
     </section>
 
     <section class="panel hidden" id="effective-page" aria-labelledby="effective-title">
@@ -1218,20 +1240,18 @@ height: 150px;
   <!-- Character Header -->
 
   <div class="guide-header">
-    <div class="guide-portrait">
+    <div class="guide-portrait"><div class="guide-identity">
 
     <img src="images/characters/Character_Acheron_Icon.png"
          class="guide-character-icon"
          alt="Acheron">
 
-    <h2>Acheron</h2>
+    <div class="guide-classification"><span><img src="images/Path/Nihility_Path.png" alt="">Nihility</span><span><img src="images/element/lightning_element.png" alt="">Lightning</span></div></div><h2>Acheron</h2>
 
   </div>
     <div class="character-info">
       <h3>Character Information</h3>
       <dl>
-        <div><dt>Path</dt><dd>Nihility</dd></div>
-        <div><dt>Element</dt><dd>Lightning</dd></div>
         <div><dt>Base HP</dt><dd>1,125</dd></div>
         <div><dt>Base ATK</dt><dd>699</dd></div>
         <div><dt>Base DEF</dt><dd>437</dd></div>
@@ -1436,7 +1456,7 @@ height: 150px;
   </div>
 
 </section>
-<section class="panel hidden" id="cyrene-page"><div class="topline"><button class="back" type="button" data-open="guides">← Guides</button><h2>Build Guide</h2></div><div class="guide-header"><div class="guide-portrait"><img src="images/characters/Character_Cyrene_Icon.png" class="guide-character-icon" alt="Cyrene" onerror="this.hidden=true;this.nextElementSibling.hidden=false"><span class="guide-character-icon aha-placeholder" hidden>Cyrene</span><h2>Cyrene</h2></div><div class="character-info"><h3>Character Information</h3><dl><div><dt>Path</dt><dd>Remembrance</dd></div><div><dt>Element</dt><dd>Ice</dd></div><div><dt>Base HP</dt><dd>1,397</dd></div><div><dt>Base ATK</dt><dd>446</dd></div><div><dt>Base DEF</dt><dd>582</dd></div><div><dt>Base SPD</dt><dd>101</dd></div><div><dt>Taunt</dt><dd>100</dd></div><div><dt>Max Energy</dt><dd>24</dd></div></dl></div></div>
+<section class="panel hidden" id="cyrene-page"><div class="topline"><button class="back" type="button" data-open="guides">← Guides</button><h2>Build Guide</h2></div><div class="guide-header"><div class="guide-portrait"><div class="guide-identity"><img src="images/characters/Character_Cyrene_Icon.png" class="guide-character-icon" alt="Cyrene" onerror="this.hidden=true;this.nextElementSibling.hidden=false"><span class="guide-character-icon aha-placeholder" hidden>Cyrene</span><div class="guide-classification"><span><img src="images/Path/Remembrance_Path.png" alt="">Remembrance</span><span><img src="images/element/ice_element.png" alt="">Ice</span></div></div><h2>Cyrene</h2></div><div class="character-info"><h3>Character Information</h3><dl><div><dt>Base HP</dt><dd>1,397</dd></div><div><dt>Base ATK</dt><dd>446</dd></div><div><dt>Base DEF</dt><dd>582</dd></div><div><dt>Base SPD</dt><dd>101</dd></div><div><dt>Taunt</dt><dd>100</dd></div><div><dt>Max Energy</dt><dd>24</dd></div></dl></div></div>
 <div class="guide-section"><h3>Talent Priority</h3><div class="investment-track" tabindex="0"><div class="investment-card"><div class="investment-art"><img src="images/traces/Cyrene_Skill.png" alt="Skill" onerror="this.hidden=true;this.nextElementSibling.hidden=false"><span class="investment-placeholder" hidden>Skill</span></div><div class="investment-name">Skill</div></div><span class="investment-order">=</span><div class="investment-card"><div class="investment-art"><img src="images/traces/Cyrene_MSkill.png" alt="Memosprite Skill" onerror="this.hidden=true;this.nextElementSibling.hidden=false"><span class="investment-placeholder" hidden>Memosprite Skill</span></div><div class="investment-name">Memosprite Skill</div></div><span class="investment-order">&gt;</span><div class="investment-card"><div class="investment-art"><img src="images/traces/Cyrene_Talent.png" alt="Talent" onerror="this.hidden=true;this.nextElementSibling.hidden=false"><span class="investment-placeholder" hidden>Talent</span></div><div class="investment-name">Talent</div></div><span class="investment-order">&gt;</span><div class="investment-card"><div class="investment-art"><img src="images/traces/Cyrene_Ultimate.png" alt="Ultimate" onerror="this.hidden=true;this.nextElementSibling.hidden=false"><span class="investment-placeholder" hidden>Ultimate</span></div><div class="investment-name">Ultimate</div></div><span class="investment-order">&gt;=</span><div class="investment-card"><div class="investment-art"><img src="images/traces/Cyrene_MTalent.png" alt="Memosprite Talent" onerror="this.hidden=true;this.nextElementSibling.hidden=false"><span class="investment-placeholder" hidden>Memosprite Talent</span></div><div class="investment-name">Memosprite Talent</div></div><span class="investment-order">=</span><div class="investment-card"><div class="investment-art"><img src="images/traces/Cyrene_BA.png" alt="Basic Attack" onerror="this.hidden=true;this.nextElementSibling.hidden=false"><span class="investment-placeholder" hidden>Basic Attack</span></div><div class="investment-name">Basic Attack</div></div></div></div>
 <div class="guide-section"><h3>Target Substats</h3><p class="guide-priority">SPD &gt; CR &gt; CD &gt;= HP</p><p><strong>CR Target:</strong> 50% (45% at E3+)</p><div class="guide-notes"><h4>Notes</h4><p>Reach at least 180 SPD out of combat to activate her A3 Trace for the ally damage buff and her personal Ice RES PEN buff.</p></div></div>
 <div class="guide-section"><h3>Main Stats</h3><p><strong>Body:</strong> CD &gt; CR</p><p><strong>Feet:</strong> SPD</p><p><strong>Orb:</strong> Ice DMG &gt; HP%</p><p><strong>Rope:</strong> HP%</p><div class="guide-notes"><h4>Notes</h4><p>HP% orb is typically used with Castorice to generate more Newbud.</p></div></div>
@@ -1445,7 +1465,7 @@ height: 150px;
 <div class="guide-section"><h3>Recommended Teams</h3><ol><li>Evernight, Castorice, Cyrene, Hyacine</li><li>Evernight, Robin • Summeretto, Cyrene, Hyacine</li><li>Phainon, Cerydra, Cyrene, RMC</li><li>Phainon, Cerydra, Cyrene, Dan Heng • Permansor Terrae</li><li>Anaxa, Cerydra, Cyrene, Dan Heng • Permansor Terrae</li><li>Mydei, Cerydra, Cyrene, Hyacine</li></ol></div>
 <div class="guide-section"><h3>Investment Plan</h3><p><strong>Using Team 1</strong></p><div class="investment-track" tabindex="0"><div class="investment-card"><div class="investment-art"><img src="images/eidolons/Evernight_E1.png" alt="Evernight" onerror="this.hidden=true;this.nextElementSibling.hidden=false"><span class="investment-placeholder" hidden>E1</span></div><div class="investment-name">Evernight</div><div class="investment-level">E1</div></div><span class="investment-order">&gt;</span><div class="investment-card"><div class="investment-art signature"><img src="images/lightcones/Long%20May%20Rainbows%20Adorn%20the%20Sky.png" alt="Hyacine" onerror="this.hidden=true;this.nextElementSibling.hidden=false"><span class="investment-placeholder" hidden>S1</span></div><div class="investment-name">Hyacine</div><div class="investment-level">S1</div></div><span class="investment-order">&gt;</span><div class="investment-card"><div class="investment-art"><img src="images/eidolons/Cyrene_E1.png" alt="Cyrene" onerror="this.hidden=true;this.nextElementSibling.hidden=false"><span class="investment-placeholder" hidden>E1</span></div><div class="investment-name">Cyrene</div><div class="investment-level">E1</div></div><span class="investment-order">&gt;</span><div class="investment-card"><div class="investment-art"><img src="images/eidolons/Cyrene_E2.png" alt="Cyrene" onerror="this.hidden=true;this.nextElementSibling.hidden=false"><span class="investment-placeholder" hidden>E2</span></div><div class="investment-name">Cyrene</div><div class="investment-level">E2</div></div><span class="investment-order">&gt;</span><div class="investment-card"><div class="investment-art"><img src="images/eidolons/Castorice_E1.png" alt="Castorice E1"></div><div class="investment-name">Castorice</div><div class="investment-level">E1</div></div><span class="investment-order">&gt;</span><div class="investment-card"><div class="investment-art"><img src="images/eidolons/Castorice_E2.png" alt="Castorice E2"></div><div class="investment-name">Castorice</div><div class="investment-level">E2</div></div><span class="investment-order">&gt;</span><div class="investment-card"><div class="investment-art signature"><img src="images/lightcones/Make%20Farewells%20More%20Beautiful.png" alt="Castorice" onerror="this.hidden=true;this.nextElementSibling.hidden=false"><span class="investment-placeholder" hidden>S1</span></div><div class="investment-name">Castorice</div><div class="investment-level">S1</div></div><span class="investment-order">&gt;</span><div class="investment-card"><div class="investment-art signature"><img src="images/lightcones/To%20Evernight%27s%20Stars.png" alt="Evernight" onerror="this.hidden=true;this.nextElementSibling.hidden=false"><span class="investment-placeholder" hidden>S1</span></div><div class="investment-name">Evernight</div><div class="investment-level">S1</div></div><span class="investment-order">&gt;</span><div class="investment-card"><div class="investment-art"><img src="images/eidolons/Hyacine_E1.png" alt="Hyacine" onerror="this.hidden=true;this.nextElementSibling.hidden=false"><span class="investment-placeholder" hidden>E1</span></div><div class="investment-name">Hyacine</div><div class="investment-level">E1</div></div><span class="investment-order">&gt;</span><div class="investment-card"><div class="investment-art signature"><img src="images/lightcones/This%20Love%2C%20Forever.png" alt="Cyrene S1" onerror="this.hidden=true;this.nextElementSibling.hidden=false"><span class="investment-placeholder" hidden>S1</span></div><div class="investment-name">Cyrene</div><div class="investment-level">S1</div></div><span class="investment-order">&gt;</span><div class="investment-card"><div class="investment-art"><img src="images/eidolons/Evernight_E2.png" alt="Evernight" onerror="this.hidden=true;this.nextElementSibling.hidden=false"><span class="investment-placeholder" hidden>E2</span></div><div class="investment-name">Evernight</div><div class="investment-level">E2</div></div></div></div>
 </section>
-<section class="panel hidden" id="aha-guide-page"><div class="topline"><button class="back" type="button" data-open="guides">← Guides</button><h2>Build Guide</h2></div><div class="guide-header"><div class="guide-portrait"><img src="images/characters/Character_Aeon_★_Aha_Icon.png" class="guide-character-icon" alt="Aeon ★ Aha" onerror="this.hidden=true;this.nextElementSibling.hidden=false"><span class="guide-character-icon aha-placeholder" hidden>Aeon ★ Aha</span><h2>Aeon ★ Aha</h2></div><div class="character-info"><h3>Character Information</h3><dl><div><dt>Path</dt><dd>Elation</dd></div><div><dt>Element</dt><dd>Quantum</dd></div><div><dt>Base HP</dt><dd>1,048</dd></div><div><dt>Base ATK</dt><dd>679</dd></div><div><dt>Base DEF</dt><dd>509</dd></div><div><dt>Base SPD</dt><dd>94</dd></div><div><dt>Taunt</dt><dd>100</dd></div><div><dt>Max Energy</dt><dd>8</dd></div></dl></div></div>
+<section class="panel hidden" id="aha-guide-page"><div class="topline"><button class="back" type="button" data-open="guides">← Guides</button><h2>Build Guide</h2></div><div class="guide-header"><div class="guide-portrait"><div class="guide-identity"><img src="images/characters/Character_Aeon_★_Aha_Icon.png" class="guide-character-icon" alt="Aeon ★ Aha" onerror="this.hidden=true;this.nextElementSibling.hidden=false"><span class="guide-character-icon aha-placeholder" hidden>Aeon ★ Aha</span><div class="guide-classification"><span><img src="images/Path/Elation_Path.png" alt="">Elation</span><span><img src="images/element/quantum_element.png" alt="">Quantum</span></div></div><h2>Aeon ★ Aha</h2></div><div class="character-info"><h3>Character Information</h3><dl><div><dt>Base HP</dt><dd>1,048</dd></div><div><dt>Base ATK</dt><dd>679</dd></div><div><dt>Base DEF</dt><dd>509</dd></div><div><dt>Base SPD</dt><dd>94</dd></div><div><dt>Taunt</dt><dd>100</dd></div><div><dt>Max Energy</dt><dd>8</dd></div></dl></div></div>
 <div class="guide-section"><h3>Talent Priority</h3><div class="investment-track" tabindex="0"><div class="investment-card"><div class="investment-art"><img src="images/traces/Aha_Talent.png" alt="Talent"></div><div class="investment-name">Talent</div></div><span class="investment-order">=</span><div class="investment-card"><div class="investment-art"><img src="images/traces/Aha_ESkill.png" alt="Elation Skill"></div><div class="investment-name">Elation Skill</div></div><span class="investment-order">&gt;</span><div class="investment-card"><div class="investment-art"><img src="images/traces/Aha_Skill.png" alt="Skill"></div><div class="investment-name">Skill</div></div><span class="investment-order">&gt;=</span><div class="investment-card"><div class="investment-art"><img src="images/traces/Aha_Ultimate.png" alt="Ultimate"></div><div class="investment-name">Ultimate</div></div><span class="investment-order">&gt;</span><div class="investment-card"><div class="investment-art"><img src="images/traces/Aha_BA.png" alt="Basic Attack"></div><div class="investment-name">Basic Attack</div></div></div></div>
 <div class="guide-section"><h3>Target Substats</h3><p class="guide-priority">SPD &gt; CR &gt; CD</p><p><strong>Standard CR Target:</strong> 80%</p><p><strong>CR Target with YG Signature:</strong> 70%</p></div>
 <div class="guide-section"><h3>Main Stats</h3><p><strong>Body:</strong> CD = CR (whichever gets you closer to the CR goal)</p><p><strong>Feet:</strong> SPD</p><p><strong>Orb:</strong> HP% / DEF%</p><p><strong>Rope:</strong> HP% / DEF%</p><div class="guide-notes"><h4>Notes</h4><p>Orb and rope main stats do not necessarily matter, but survivability is preferable, as the other main stats have no effect on her overall play due to her damage scaling only with Elation%.</p></div></div>
@@ -1462,15 +1482,13 @@ height: 150px;
     <h2>Build Guide</h2>
   </div>
   <div class="guide-header">
-    <div class="guide-portrait">
+    <div class="guide-portrait"><div class="guide-identity">
     <img src="images/characters/Character_Evanescia_Icon.png" class="guide-character-icon evanescia-icon" alt="Evanescia">
-    <h2>Evanescia</h2>
+    <div class="guide-classification"><span><img src="images/Path/Elation_Path.png" alt="">Elation</span><span><img src="images/element/physical_element.png" alt="">Physical</span></div></div><h2>Evanescia</h2>
   </div>
     <div class="character-info">
       <h3>Character Information</h3>
       <dl>
-        <div><dt>Path</dt><dd>Elation</dd></div>
-        <div><dt>Element</dt><dd>Physical</dd></div>
         <div><dt>Base HP</dt><dd>1,048</dd></div>
         <div><dt>Base ATK</dt><dd>737</dd></div>
         <div><dt>Base DEF</dt><dd>461</dd></div>
@@ -1583,15 +1601,13 @@ height: 150px;
     <h2>Build Guide</h2>
   </div>
   <div class="guide-header">
-    <div class="guide-portrait">
+    <div class="guide-portrait"><div class="guide-identity">
     <img src="images/characters/Character_Tingyun_Icon.png" class="guide-character-icon tingyun-icon" alt="Tingyun">
-    <h2>Tingyun</h2>
+    <div class="guide-classification"><span><img src="images/Path/Harmony_Path.png" alt="">Harmony</span><span><img src="images/element/lightning_element.png" alt="">Lightning</span></div></div><h2>Tingyun</h2>
   </div>
     <div class="character-info">
       <h3>Character Information</h3>
       <dl>
-        <div><dt>Path</dt><dd>Harmony</dd></div>
-        <div><dt>Element</dt><dd>Lightning</dd></div>
         <div><dt>Base HP</dt><dd>847</dd></div>
         <div><dt>Base ATK</dt><dd>529</dd></div>
         <div><dt>Base DEF</dt><dd>397</dd></div>
@@ -1666,15 +1682,13 @@ height: 150px;
     <h2>Build Guide</h2>
   </div>
   <div class="guide-header">
-    <div class="guide-portrait">
+    <div class="guide-portrait"><div class="guide-identity">
     <img src="images/characters/Character_Rin_Tohsaka_Icon.png" class="guide-character-icon" alt="Rin Tohsaka">
-    <h2>Rin Tohsaka</h2>
+    <div class="guide-classification"><span><img src="images/Path/Erudition_Path.png" alt="">Erudition</span><span><img src="images/element/quantum_element.png" alt="">Quantum</span></div></div><h2>Rin Tohsaka</h2>
   </div>
     <div class="character-info">
       <h3>Character Information</h3>
       <dl>
-        <div><dt>Path</dt><dd>Erudition</dd></div>
-        <div><dt>Element</dt><dd>Quantum</dd></div>
         <div><dt>Base HP</dt><dd>1,048</dd></div>
         <div><dt>Base ATK</dt><dd>699</dd></div>
         <div><dt>Base DEF</dt><dd>461</dd></div>
@@ -1796,15 +1810,13 @@ height: 150px;
     <h2>Build Guide</h2>
   </div>
   <div class="guide-header">
-    <div class="guide-portrait">
+    <div class="guide-portrait"><div class="guide-identity">
     <img src="images/characters/Character_Evernight_Icon.png" class="guide-character-icon" alt="Evernight">
-    <h2>Evernight</h2>
+    <div class="guide-classification"><span><img src="images/Path/Remembrance_Path.png" alt="">Remembrance</span><span><img src="images/element/ice_element.png" alt="">Ice</span></div></div><h2>Evernight</h2>
   </div>
     <div class="character-info">
       <h3>Character Information</h3>
       <dl>
-        <div><dt>Path</dt><dd>Remembrance</dd></div>
-        <div><dt>Element</dt><dd>Ice</dd></div>
         <div><dt>Base HP</dt><dd>1,319</dd></div>
         <div><dt>Base ATK</dt><dd>543</dd></div>
         <div><dt>Base DEF</dt><dd>582</dd></div>
@@ -1940,15 +1952,13 @@ height: 150px;
     <h2>Build Guide</h2>
   </div>
   <div class="guide-header">
-    <div class="guide-portrait">
+    <div class="guide-portrait"><div class="guide-identity">
     <img src="images/characters/Character_Yunli_Icon.PNG" class="guide-character-icon" alt="Yunli">
-    <h2>Yunli</h2>
+    <div class="guide-classification"><span><img src="images/Path/Destruction_Path.png" alt="">Destruction</span><span><img src="images/element/physical_element.png" alt="">Physical</span></div></div><h2>Yunli</h2>
   </div>
     <div class="character-info">
       <h3>Character Information</h3>
       <dl>
-        <div><dt>Path</dt><dd>Destruction</dd></div>
-        <div><dt>Element</dt><dd>Physical</dd></div>
         <div><dt>Base HP</dt><dd>1,358</dd></div>
         <div><dt>Base ATK</dt><dd>679</dd></div>
         <div><dt>Base DEF</dt><dd>461</dd></div>
@@ -2058,7 +2068,7 @@ height: 150px;
   </div>
 </section>
 
-    <section class="panel hidden" id="saber-page"><div class="topline"><button class="back" type="button" data-open="guides">← Guides</button><h2>Build Guide</h2></div><div class="guide-header"><div class="guide-portrait"><img src="images/characters/Character_Saber_Icon.png" class="guide-character-icon" alt="Saber" onerror="this.hidden=true;this.nextElementSibling.hidden=false"><span class="guide-character-icon aha-placeholder" hidden>Saber</span><h2>Saber</h2></div><div class="character-info"><h3>Character Information</h3><dl><div><dt>Path</dt><dd>Destruction</dd></div><div><dt>Element</dt><dd>Wind</dd></div><div><dt>Base HP</dt><dd>1,242</dd></div><div><dt>Base ATK</dt><dd>602</dd></div><div><dt>Base DEF</dt><dd>655</dd></div><div><dt>Base SPD</dt><dd>101</dd></div><div><dt>Taunt</dt><dd>125</dd></div><div><dt>Max Energy</dt><dd>360</dd></div></dl></div></div>
+    <section class="panel hidden" id="saber-page"><div class="topline"><button class="back" type="button" data-open="guides">← Guides</button><h2>Build Guide</h2></div><div class="guide-header"><div class="guide-portrait"><div class="guide-identity"><img src="images/characters/Character_Saber_Icon.png" class="guide-character-icon" alt="Saber" onerror="this.hidden=true;this.nextElementSibling.hidden=false"><span class="guide-character-icon aha-placeholder" hidden>Saber</span><div class="guide-classification"><span><img src="images/Path/Destruction_Path.png" alt="">Destruction</span><span><img src="images/element/wind_element.png" alt="">Wind</span></div></div><h2>Saber</h2></div><div class="character-info"><h3>Character Information</h3><dl><div><dt>Base HP</dt><dd>1,242</dd></div><div><dt>Base ATK</dt><dd>602</dd></div><div><dt>Base DEF</dt><dd>655</dd></div><div><dt>Base SPD</dt><dd>101</dd></div><div><dt>Taunt</dt><dd>125</dd></div><div><dt>Max Energy</dt><dd>360</dd></div></dl></div></div>
 <div class="guide-section"><h3>Talent Priority</h3><div class="investment-track" tabindex="0"><div class="investment-card"><div class="investment-art"><img src="images/traces/Saber_Ultimate.png" alt="Ultimate" onerror="this.hidden=true;this.nextElementSibling.hidden=false"><span class="investment-placeholder" hidden>Ultimate</span></div><div class="investment-name">Ultimate</div></div><span class="investment-order">&gt;=</span><div class="investment-card"><div class="investment-art"><img src="images/traces/Saber_Skill.png" alt="Skill" onerror="this.hidden=true;this.nextElementSibling.hidden=false"><span class="investment-placeholder" hidden>Skill</span></div><div class="investment-name">Skill</div></div><span class="investment-order">&gt;</span><div class="investment-card"><div class="investment-art"><img src="images/traces/Saber_BA.png" alt="Basic Attack" onerror="this.hidden=true;this.nextElementSibling.hidden=false"><span class="investment-placeholder" hidden>Basic Attack</span></div><div class="investment-name">Basic Attack</div></div><span class="investment-order">&gt;</span><div class="investment-card"><div class="investment-art"><img src="images/traces/Saber_Talent.png" alt="Talent" onerror="this.hidden=true;this.nextElementSibling.hidden=false"><span class="investment-placeholder" hidden>Talent</span></div><div class="investment-name">Talent</div></div></div></div>
 <div class="guide-section"><h3>Target Substats</h3><p class="guide-priority">CR &gt; CD &gt; ATK &gt; SPD</p><div class="guide-notes"><h4>Notes</h4><p>CR target: 80%, or 70% in Team 2.</p></div></div>
 <div class="guide-section"><h3>Main Stats</h3><p><strong>Body:</strong> CD = CR (whatever gets you close to the CR goal)</p><p><strong>Feet:</strong> ATK%</p><p><strong>Orb:</strong> Wind DMG &gt; ATK%</p><p><strong>Rope:</strong> ATK% = ER</p><div class="guide-notes"><h4>Notes</h4><p>When using an Energy Regeneration Rope, it becomes quite easy to overcap on energy gains.</p></div></div>
@@ -2067,7 +2077,7 @@ height: 150px;
 <div class="guide-section"><h3>Recommended Teams</h3><ol><li>Saber, Gilgamesh, Robin • Summeretto, Huo Huo</li><li>Saber, RMC, Cyrene, Hyacine or Huo Huo</li></ol></div>
 <div class="guide-section"><h3>Investment Plan</h3><p><strong>Using Team 1</strong></p><div class="investment-track" tabindex="0"><div class="investment-card"><div class="investment-art"><img src="images/eidolons/Gilgamesh_E1.png" alt="E1" onerror="this.hidden=true;this.nextElementSibling.hidden=false"><span class="investment-placeholder" hidden>E1</span></div><div class="investment-name">Gilgamesh</div><div class="investment-level">E1</div></div><span class="investment-order">&gt;</span><div class="investment-card"><div class="investment-art"><img src="images/eidolons/RobinSP_E1.png" alt="E1" onerror="this.hidden=true;this.nextElementSibling.hidden=false"><span class="investment-placeholder" hidden>E1</span></div><div class="investment-name">Robin • Summeretto</div><div class="investment-level">E1</div></div><span class="investment-order">,</span><div class="investment-card"><div class="investment-art signature"><img src="images/lightcones/A%20Thankless%20Coronation.png" alt="S1" onerror="this.hidden=true;this.nextElementSibling.hidden=false"><span class="investment-placeholder" hidden>S1</span></div><div class="investment-name">Saber</div><div class="investment-level">S1</div></div><span class="investment-order">&gt;</span><div class="investment-card"><div class="investment-art"><img src="images/eidolons/RobinSP_E2.png" alt="E2" onerror="this.hidden=true;this.nextElementSibling.hidden=false"><span class="investment-placeholder" hidden>E2</span></div><div class="investment-name">Robin • Summeretto</div><div class="investment-level">E2</div></div><span class="investment-order">&gt;</span><div class="investment-card"><div class="investment-art"><img src="images/eidolons/Saber_E1.png" alt="E1" onerror="this.hidden=true;this.nextElementSibling.hidden=false"><span class="investment-placeholder" hidden>E1</span></div><div class="investment-name">Saber</div><div class="investment-level">E1</div></div><span class="investment-order">&gt;</span><div class="investment-card"><div class="investment-art"><img src="images/eidolons/Saber_E2.png" alt="E2" onerror="this.hidden=true;this.nextElementSibling.hidden=false"><span class="investment-placeholder" hidden>E2</span></div><div class="investment-name">Saber</div><div class="investment-level">E2</div></div><span class="investment-order">&gt;</span><div class="investment-card"><div class="investment-art signature"><img src="images/lightcones/I%20Am%20As%20You%20Behold.png" alt="S1" onerror="this.hidden=true;this.nextElementSibling.hidden=false"><span class="investment-placeholder" hidden>S1</span></div><div class="investment-name">Gilgamesh</div><div class="investment-level">S1</div></div><span class="investment-order">&gt;</span><div class="investment-card"><div class="investment-art"><img src="images/eidolons/Gilgamesh_E2.png" alt="E2" onerror="this.hidden=true;this.nextElementSibling.hidden=false"><span class="investment-placeholder" hidden>E2</span></div><div class="investment-name">Gilgamesh</div><div class="investment-level">E2</div></div></div><div class="guide-notes"><h4>Notes</h4><p>E6 Saber is often used as a high-investment benchmark due to her lower damage floor at release. Beyond E2 Saber, E6 Saber and further Gilgamesh upgrades represent different team setups; Gilgamesh provides substantial support at lower investment.</p></div></div>
 </section>
-<section class="panel hidden" id="hyacine-page"><div class="topline"><button class="back" type="button" data-open="guides">← Guides</button><h2>Build Guide</h2></div><div class="guide-header"><div class="guide-portrait"><img src="images/characters/Character_Hyacine_Icon.png" class="guide-character-icon" alt="Hyacine" onerror="this.hidden=true;this.nextElementSibling.hidden=false"><span class="guide-character-icon aha-placeholder" hidden>Hyacine</span><h2>Hyacine</h2></div><div class="character-info"><h3>Character Information</h3><dl><div><dt>Path</dt><dd>Remembrance</dd></div><div><dt>Element</dt><dd>Wind</dd></div><div><dt>Base HP</dt><dd>1,087</dd></div><div><dt>Base ATK</dt><dd>388</dd></div><div><dt>Base DEF</dt><dd>631</dd></div><div><dt>Base SPD</dt><dd>110</dd></div><div><dt>Taunt</dt><dd>100</dd></div><div><dt>Max Energy</dt><dd>140</dd></div></dl></div></div>
+<section class="panel hidden" id="hyacine-page"><div class="topline"><button class="back" type="button" data-open="guides">← Guides</button><h2>Build Guide</h2></div><div class="guide-header"><div class="guide-portrait"><div class="guide-identity"><img src="images/characters/Character_Hyacine_Icon.png" class="guide-character-icon" alt="Hyacine" onerror="this.hidden=true;this.nextElementSibling.hidden=false"><span class="guide-character-icon aha-placeholder" hidden>Hyacine</span><div class="guide-classification"><span><img src="images/Path/Remembrance_Path.png" alt="">Remembrance</span><span><img src="images/element/wind_element.png" alt="">Wind</span></div></div><h2>Hyacine</h2></div><div class="character-info"><h3>Character Information</h3><dl><div><dt>Base HP</dt><dd>1,087</dd></div><div><dt>Base ATK</dt><dd>388</dd></div><div><dt>Base DEF</dt><dd>631</dd></div><div><dt>Base SPD</dt><dd>110</dd></div><div><dt>Taunt</dt><dd>100</dd></div><div><dt>Max Energy</dt><dd>140</dd></div></dl></div></div>
 <div class="guide-section"><h3>Talent Priority</h3><div class="investment-track" tabindex="0"><div class="investment-card"><div class="investment-art"><img src="images/traces/Hyacine_Ultimate.png" alt="Ultimate" onerror="this.hidden=true;this.nextElementSibling.hidden=false"><span class="investment-placeholder" hidden>Ultimate</span></div><div class="investment-name">Ultimate</div></div><span class="investment-order">=</span><div class="investment-card"><div class="investment-art"><img src="images/traces/Hyacine_MTalent.png" alt="Memosprite Talent" onerror="this.hidden=true;this.nextElementSibling.hidden=false"><span class="investment-placeholder" hidden>Memosprite Talent</span></div><div class="investment-name">Memosprite Talent</div></div><span class="investment-order">&gt;</span><div class="investment-card"><div class="investment-art"><img src="images/traces/Hyacine_Skill.png" alt="Skill" onerror="this.hidden=true;this.nextElementSibling.hidden=false"><span class="investment-placeholder" hidden>Skill</span></div><div class="investment-name">Skill</div></div><span class="investment-order">&gt;</span><div class="investment-card"><div class="investment-art"><img src="images/traces/Hyacine_Talent.png" alt="Talent" onerror="this.hidden=true;this.nextElementSibling.hidden=false"><span class="investment-placeholder" hidden>Talent</span></div><div class="investment-name">Talent</div></div><span class="investment-order">&gt;</span><div class="investment-card"><div class="investment-art"><img src="images/traces/Hyacine_MSkill.png" alt="Memosprite Skill" onerror="this.hidden=true;this.nextElementSibling.hidden=false"><span class="investment-placeholder" hidden>Memosprite Skill</span></div><div class="investment-name">Memosprite Skill</div></div><span class="investment-order">&gt;</span><div class="investment-card"><div class="investment-art"><img src="images/traces/Hyacine_BA.png" alt="Basic Attack" onerror="this.hidden=true;this.nextElementSibling.hidden=false"><span class="investment-placeholder" hidden>Basic Attack</span></div><div class="investment-name">Basic Attack</div></div></div></div>
 <div class="guide-section"><h3>Target Substats</h3><p class="guide-priority">SPD (until 200 min goal) &gt; HP% &gt; CD</p></div>
 <div class="guide-section"><h3>Main Stats</h3><p><strong>Body:</strong> Outgoing Healing Boost</p><p><strong>Feet:</strong> SPD</p><p><strong>Orb:</strong> HP%</p><p><strong>Rope:</strong> ER &gt; HP%</p></div>
@@ -2075,7 +2085,7 @@ height: 150px;
 <div class="guide-section"><h3>Light Cones</h3><div class="lightcone-grid"><div class="lightcone-card"><img class="" src="images/lightcones/Long%20May%20Rainbows%20Adorn%20the%20Sky.png" alt="Long May Rainbows Adorn the Sky" loading="lazy"><div class="lightcone-name">Long May Rainbows Adorn the Sky</div><div class="lightcone-stars r5">★★★★★</div><div class="lightcone-source">Hyacine Signature</div></div><span class="lightcone-order">&gt;</span><div class="lightcone-card"><img class="" src="images/lightcones/Memory%27s%20Curtain%20Never%20Falls.png" alt="Memory&#x27;s Curtain Never Falls" loading="lazy"><div class="lightcone-name">Memory&#x27;s Curtain Never Falls</div><div class="lightcone-stars r5">★★★★★</div><div class="lightcone-source">Herta Store</div></div><span class="lightcone-order">&gt;</span><div class="lightcone-card"><img class="" src="images/lightcones/The%20Story%27s%20Next%20Page.png" alt="The Story&#x27;s Next Page" loading="lazy"><div class="lightcone-name">The Story&#x27;s Next Page</div><div class="lightcone-stars r4">★★★★</div><div class="lightcone-source">Gacha</div></div></div></div>
 <div class="guide-section"><h3>Recommended Teams</h3><p>Hyacine has a wide range of teams and is considered the best sustain as of 4.7 in this guide. Her primary teams include HP-based teams such as Evernight or Castorice MonoRem, Main DPS with Mortenax Blade, or a Hyacine + Tribbie Wheelchair setup. See the corresponding DPS pages for team recommendations.</p></div>
 </section>
-<section class="panel hidden" id="sparkle-page"><div class="topline"><button class="back" type="button" data-open="guides">← Guides</button><h2>Build Guide</h2></div><div class="guide-header"><div class="guide-portrait"><img src="images/characters/Character_Sparkle_Icon.png" class="guide-character-icon" alt="Sparkle" onerror="this.hidden=true;this.nextElementSibling.hidden=false"><span class="guide-character-icon aha-placeholder" hidden>Sparkle</span><h2>Sparkle</h2></div><div class="character-info"><h3>Character Information</h3><dl><div><dt>Path</dt><dd>Harmony</dd></div><div><dt>Element</dt><dd>Quantum</dd></div><div><dt>Base HP</dt><dd>1,397</dd></div><div><dt>Base ATK</dt><dd>524</dd></div><div><dt>Base DEF</dt><dd>485</dd></div><div><dt>Base SPD</dt><dd>101</dd></div><div><dt>Taunt</dt><dd>100</dd></div><div><dt>Max Energy</dt><dd>110</dd></div></dl></div></div>
+<section class="panel hidden" id="sparkle-page"><div class="topline"><button class="back" type="button" data-open="guides">← Guides</button><h2>Build Guide</h2></div><div class="guide-header"><div class="guide-portrait"><div class="guide-identity"><img src="images/characters/Character_Sparkle_Icon.png" class="guide-character-icon" alt="Sparkle" onerror="this.hidden=true;this.nextElementSibling.hidden=false"><span class="guide-character-icon aha-placeholder" hidden>Sparkle</span><div class="guide-classification"><span><img src="images/Path/Harmony_Path.png" alt="">Harmony</span><span><img src="images/element/quantum_element.png" alt="">Quantum</span></div></div><h2>Sparkle</h2></div><div class="character-info"><h3>Character Information</h3><dl><div><dt>Base HP</dt><dd>1,397</dd></div><div><dt>Base ATK</dt><dd>524</dd></div><div><dt>Base DEF</dt><dd>485</dd></div><div><dt>Base SPD</dt><dd>101</dd></div><div><dt>Taunt</dt><dd>100</dd></div><div><dt>Max Energy</dt><dd>110</dd></div></dl></div></div>
 <div class="guide-section"><h3>Talent Priority</h3><div class="investment-track" tabindex="0"><div class="investment-card"><div class="investment-art"><img src="images/traces/Sparkle_Skill.png" alt="Skill" onerror="this.hidden=true;this.nextElementSibling.hidden=false"><span class="investment-placeholder" hidden>Skill</span></div><div class="investment-name">Skill</div></div><span class="investment-order">&gt;</span><div class="investment-card"><div class="investment-art"><img src="images/traces/Sparkle_Ultimate.png" alt="Ultimate" onerror="this.hidden=true;this.nextElementSibling.hidden=false"><span class="investment-placeholder" hidden>Ultimate</span></div><div class="investment-name">Ultimate</div></div><span class="investment-order">=</span><div class="investment-card"><div class="investment-art"><img src="images/traces/Sparkle_Talent.png" alt="Talent" onerror="this.hidden=true;this.nextElementSibling.hidden=false"><span class="investment-placeholder" hidden>Talent</span></div><div class="investment-name">Talent</div></div><span class="investment-order">&gt;</span><div class="investment-card"><div class="investment-art"><img src="images/traces/Sparkle_BA.png" alt="Basic Attack" onerror="this.hidden=true;this.nextElementSibling.hidden=false"><span class="investment-placeholder" hidden>Basic Attack</span></div><div class="investment-name">Basic Attack</div></div></div></div>
 <div class="guide-section"><h3>Target Substats</h3><p class="guide-priority">SPD &gt; CD</p><div class="guide-notes"><h4>Notes</h4><p>Sparkle&#x27;s speed takes priority in most scenarios. Aim for 154 baseline, as it covers most speed tuning setups without speed buffs when using Vonwacq. At E1, this also covers speed tuning without Vonwacq when activating two DDD ultimates to achieve 200 effective speed.</p></div></div>
 <div class="guide-section"><h3>Main Stats</h3><p><strong>Body:</strong> CD &gt; HP/DEF%</p><p><strong>Feet:</strong> SPD</p><p><strong>Orb:</strong> HP/DEF%</p><p><strong>Rope:</strong> ER</p><div class="guide-notes"><h4>Notes</h4><p>You may opt for an HP/DEF main stat chest piece for additional survivability, but you will lose up to 64.8% CD.</p></div></div>
@@ -2096,7 +2106,19 @@ height: 150px;
 
 
   <div class="changelog-entry">
-    <h3>v1.4.6 <span class="latest-version">Latest</span></h3>
+    <h3>v1.5.0 <span class="latest-version">Latest</span></h3>
+    <ul>
+      <li>Added Sparkle’s build guide, bringing the total to 11 characters.</li>
+      <li>Widened menus, calculators and character guides for improved desktop viewing.</li>
+      <li>Redesigned character guide headers with more compact Character Information boxes.</li>
+      <li>Moved Path and Element information beside character portraits, including their corresponding symbols.</li>
+      <li>Renamed DHPT to Dan Heng • Permansor Terrae and DHIL to Dan Heng • Imbibitor Lunae while preserving artwork paths.</li>
+      <li>Added Penacony and Lushaka relic set effects.</li>
+      <li>Retained mobile responsiveness.</li>
+    </ul>
+  </div>
+  <div class="changelog-entry">
+    <h3>v1.4.6</h3>
     <ul>
       <li>Added Saber and Hyacine build guides, bringing the total to 10 characters.</li>
       <li>Renamed Rin to Rin Tohsaka while retaining existing artwork paths.</li>
@@ -2221,7 +2243,7 @@ height: 150px;
   © HoYoverse. All rights reserved.<br>
   This is an unofficial fan-made website and is not
   affiliated with or endorsed by HoYoverse.<br><br>
-  Current Version: v1.4.6
+  Current Version: v1.5.0
 </footer>
   </main>
 
