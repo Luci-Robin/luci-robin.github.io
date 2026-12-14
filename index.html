@@ -786,6 +786,16 @@ height: 150px;
 .character-info { width: 100%; max-width: 300px; box-sizing: border-box; padding: 10px 14px; justify-self: center; }
 .character-info dl div { padding: 3px 0; }
 @media (max-width: 600px) { .guide-header { grid-template-columns: 1fr; gap: 16px; } }
+
+/* Combined recommended stats */
+.recommended-stats-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
+.recommended-stats-column { min-width: 0; }
+.recommended-stats-column > h4 { margin: 0 0 12px; color: var(--accent); font-size: 1rem; }
+.recommended-stats-column + .recommended-stats-column { border-left: 1px solid var(--border); padding-left: 24px; }
+@media (max-width: 768px) {
+  .recommended-stats-grid { grid-template-columns: 1fr; gap: 16px; }
+  .recommended-stats-column + .recommended-stats-column { border-left: 0; padding-left: 0; border-top: 1px solid var(--border); padding-top: 16px; }
+}
 </style>
 </head>
 <body>
@@ -1282,9 +1292,10 @@ height: 150px;
 
   <!-- Target Substats -->
 
-  <div class="guide-section">
-
-    <h3>Target Substats</h3>
+  <div class="guide-section recommended-stats">
+    <h3>Recommended Stats</h3>
+    <div class="recommended-stats-grid">
+      <div class="recommended-stats-column"><h4>Target Substats</h4>
 
     <p class="guide-priority">
       CR &gt; CD &gt; ATK &gt; SPD
@@ -1303,12 +1314,7 @@ height: 150px;
     </div>
 
   </div>
-
-  <!-- Main Stats -->
-
-  <div class="guide-section">
-
-    <h3>Main Stats</h3>
+      <div class="recommended-stats-column"><h4>Main Stats</h4>
 
     <p>
       <strong>Body:</strong> CD = CR
@@ -1331,6 +1337,8 @@ height: 150px;
       <strong>Rope:</strong> ATK%
     </p>
 
+  </div>
+    </div>
   </div>
 
   <!-- Relics -->
@@ -1458,8 +1466,13 @@ height: 150px;
 </section>
 <section class="panel hidden" id="cyrene-page"><div class="topline"><button class="back" type="button" data-open="guides">← Guides</button><h2>Build Guide</h2></div><div class="guide-header"><div class="guide-portrait"><div class="guide-identity"><img src="images/characters/Character_Cyrene_Icon.png" class="guide-character-icon" alt="Cyrene" onerror="this.hidden=true;this.nextElementSibling.hidden=false"><span class="guide-character-icon aha-placeholder" hidden>Cyrene</span><div class="guide-classification"><span><img src="images/Path/Remembrance_Path.png" alt="">Remembrance</span><span><img src="images/element/ice_element.png" alt="">Ice</span></div></div><h2>Cyrene</h2></div><div class="character-info"><h3>Character Information</h3><dl><div><dt>Base HP</dt><dd>1,397</dd></div><div><dt>Base ATK</dt><dd>446</dd></div><div><dt>Base DEF</dt><dd>582</dd></div><div><dt>Base SPD</dt><dd>101</dd></div><div><dt>Taunt</dt><dd>100</dd></div><div><dt>Max Energy</dt><dd>24</dd></div></dl></div></div>
 <div class="guide-section"><h3>Talent Priority</h3><div class="investment-track" tabindex="0"><div class="investment-card"><div class="investment-art"><img src="images/traces/Cyrene_Skill.png" alt="Skill" onerror="this.hidden=true;this.nextElementSibling.hidden=false"><span class="investment-placeholder" hidden>Skill</span></div><div class="investment-name">Skill</div></div><span class="investment-order">=</span><div class="investment-card"><div class="investment-art"><img src="images/traces/Cyrene_MSkill.png" alt="Memosprite Skill" onerror="this.hidden=true;this.nextElementSibling.hidden=false"><span class="investment-placeholder" hidden>Memosprite Skill</span></div><div class="investment-name">Memosprite Skill</div></div><span class="investment-order">&gt;</span><div class="investment-card"><div class="investment-art"><img src="images/traces/Cyrene_Talent.png" alt="Talent" onerror="this.hidden=true;this.nextElementSibling.hidden=false"><span class="investment-placeholder" hidden>Talent</span></div><div class="investment-name">Talent</div></div><span class="investment-order">&gt;</span><div class="investment-card"><div class="investment-art"><img src="images/traces/Cyrene_Ultimate.png" alt="Ultimate" onerror="this.hidden=true;this.nextElementSibling.hidden=false"><span class="investment-placeholder" hidden>Ultimate</span></div><div class="investment-name">Ultimate</div></div><span class="investment-order">&gt;=</span><div class="investment-card"><div class="investment-art"><img src="images/traces/Cyrene_MTalent.png" alt="Memosprite Talent" onerror="this.hidden=true;this.nextElementSibling.hidden=false"><span class="investment-placeholder" hidden>Memosprite Talent</span></div><div class="investment-name">Memosprite Talent</div></div><span class="investment-order">=</span><div class="investment-card"><div class="investment-art"><img src="images/traces/Cyrene_BA.png" alt="Basic Attack" onerror="this.hidden=true;this.nextElementSibling.hidden=false"><span class="investment-placeholder" hidden>Basic Attack</span></div><div class="investment-name">Basic Attack</div></div></div></div>
-<div class="guide-section"><h3>Target Substats</h3><p class="guide-priority">SPD &gt; CR &gt; CD &gt;= HP</p><p><strong>CR Target:</strong> 50% (45% at E3+)</p><div class="guide-notes"><h4>Notes</h4><p>Reach at least 180 SPD out of combat to activate her A3 Trace for the ally damage buff and her personal Ice RES PEN buff.</p></div></div>
-<div class="guide-section"><h3>Main Stats</h3><p><strong>Body:</strong> CD &gt; CR</p><p><strong>Feet:</strong> SPD</p><p><strong>Orb:</strong> Ice DMG &gt; HP%</p><p><strong>Rope:</strong> HP%</p><div class="guide-notes"><h4>Notes</h4><p>HP% orb is typically used with Castorice to generate more Newbud.</p></div></div>
+<div class="guide-section recommended-stats">
+    <h3>Recommended Stats</h3>
+    <div class="recommended-stats-grid">
+      <div class="recommended-stats-column"><h4>Target Substats</h4><p class="guide-priority">SPD &gt; CR &gt; CD &gt;= HP</p><p><strong>CR Target:</strong> 50% (45% at E3+)</p><div class="guide-notes"><h4>Notes</h4><p>Reach at least 180 SPD out of combat to activate her A3 Trace for the ally damage buff and her personal Ice RES PEN buff.</p></div></div>
+      <div class="recommended-stats-column"><h4>Main Stats</h4><p><strong>Body:</strong> CD &gt; CR</p><p><strong>Feet:</strong> SPD</p><p><strong>Orb:</strong> Ice DMG &gt; HP%</p><p><strong>Rope:</strong> HP%</p><div class="guide-notes"><h4>Notes</h4><p>HP% orb is typically used with Castorice to generate more Newbud.</p></div></div>
+    </div>
+  </div>
 <div class="guide-section"><h3>Relics</h3><p><strong>Relic Set:</strong> Deliverer</p><div class="relic-grid"><div class="relic-card"><img class="relic-icon" loading="lazy" src="images/relics/World-Remaking%20Deliverer.png" alt="World-Remaking Deliverer"><div class="relic-name">World-Remaking Deliverer</div><div class="relic-effect"><strong>2pc:</strong> CRIT Rate +8%.</div><div class="relic-effect"><strong>4pc:</strong> After Basic ATK or Skill with memosprite present, wearer and memosprite gain 24% Max HP and allies gain 15% DMG until after next Basic ATK or Skill.</div></div></div><p><strong>Planar Set:</strong> Amphoreus, The Eternal Land</p><div class="relic-grid"><div class="relic-card"><img class="relic-icon" loading="lazy" src="images/relics/Amphoreus,%20The%20Eternal%20Land.png" alt="Amphoreus, The Eternal Land"><div class="relic-name">Amphoreus, The Eternal Land</div><div class="relic-effect"><strong>2pc:</strong> CRIT Rate +8%. All allies gain 8% SPD while the wearer’s memosprite is on the field. This bonus cannot stack.</div></div></div></div>
 <div class="guide-section"><h3>Light Cones</h3><div class="lightcone-grid"><div class="lightcone-card"><img src="images/lightcones/This%20Love%2C%20Forever.png" alt="This Love, Forever" loading="lazy"><div class="lightcone-name">This Love, Forever</div><div class="lightcone-stars r5">★★★★★</div><div class="lightcone-source">Cyrene Signature</div></div><span class="lightcone-order">&gt;=</span><div class="lightcone-card"><img src="images/lightcones/Long%20May%20Rainbows%20Adorn%20the%20Sky.png" alt="Long May Rainbows Adorn the Sky" loading="lazy"><div class="lightcone-name">Long May Rainbows Adorn the Sky</div><div class="lightcone-stars r5">★★★★★</div><div class="lightcone-source">Hyacine Signature</div></div><span class="lightcone-order">&gt;</span><div class="lightcone-card"><img src="images/lightcones/Memory%27s%20Curtain%20Never%20Falls.png" alt="Memory's Curtain Never Falls" loading="lazy"><div class="lightcone-name">Memory’s Curtain Never Falls</div><div class="lightcone-stars r5">★★★★★</div><div class="lightcone-source">Herta Store</div></div></div><div class="guide-notes"><h4>Notes</h4><p>Hyacine’s signature can be preferred in some scenarios, such as sustainless setups.</p></div></div>
 <div class="guide-section"><h3>Recommended Teams</h3><ol><li>Evernight, Castorice, Cyrene, Hyacine</li><li>Evernight, Robin • Summeretto, Cyrene, Hyacine</li><li>Phainon, Cerydra, Cyrene, RMC</li><li>Phainon, Cerydra, Cyrene, Dan Heng • Permansor Terrae</li><li>Anaxa, Cerydra, Cyrene, Dan Heng • Permansor Terrae</li><li>Mydei, Cerydra, Cyrene, Hyacine</li></ol></div>
@@ -1467,8 +1480,13 @@ height: 150px;
 </section>
 <section class="panel hidden" id="aha-guide-page"><div class="topline"><button class="back" type="button" data-open="guides">← Guides</button><h2>Build Guide</h2></div><div class="guide-header"><div class="guide-portrait"><div class="guide-identity"><img src="images/characters/Character_Aeon_★_Aha_Icon.png" class="guide-character-icon" alt="Aeon ★ Aha" onerror="this.hidden=true;this.nextElementSibling.hidden=false"><span class="guide-character-icon aha-placeholder" hidden>Aeon ★ Aha</span><div class="guide-classification"><span><img src="images/Path/Elation_Path.png" alt="">Elation</span><span><img src="images/element/quantum_element.png" alt="">Quantum</span></div></div><h2>Aeon ★ Aha</h2></div><div class="character-info"><h3>Character Information</h3><dl><div><dt>Base HP</dt><dd>1,048</dd></div><div><dt>Base ATK</dt><dd>679</dd></div><div><dt>Base DEF</dt><dd>509</dd></div><div><dt>Base SPD</dt><dd>94</dd></div><div><dt>Taunt</dt><dd>100</dd></div><div><dt>Max Energy</dt><dd>8</dd></div></dl></div></div>
 <div class="guide-section"><h3>Talent Priority</h3><div class="investment-track" tabindex="0"><div class="investment-card"><div class="investment-art"><img src="images/traces/Aha_Talent.png" alt="Talent"></div><div class="investment-name">Talent</div></div><span class="investment-order">=</span><div class="investment-card"><div class="investment-art"><img src="images/traces/Aha_ESkill.png" alt="Elation Skill"></div><div class="investment-name">Elation Skill</div></div><span class="investment-order">&gt;</span><div class="investment-card"><div class="investment-art"><img src="images/traces/Aha_Skill.png" alt="Skill"></div><div class="investment-name">Skill</div></div><span class="investment-order">&gt;=</span><div class="investment-card"><div class="investment-art"><img src="images/traces/Aha_Ultimate.png" alt="Ultimate"></div><div class="investment-name">Ultimate</div></div><span class="investment-order">&gt;</span><div class="investment-card"><div class="investment-art"><img src="images/traces/Aha_BA.png" alt="Basic Attack"></div><div class="investment-name">Basic Attack</div></div></div></div>
-<div class="guide-section"><h3>Target Substats</h3><p class="guide-priority">SPD &gt; CR &gt; CD</p><p><strong>Standard CR Target:</strong> 80%</p><p><strong>CR Target with YG Signature:</strong> 70%</p></div>
-<div class="guide-section"><h3>Main Stats</h3><p><strong>Body:</strong> CD = CR (whichever gets you closer to the CR goal)</p><p><strong>Feet:</strong> SPD</p><p><strong>Orb:</strong> HP% / DEF%</p><p><strong>Rope:</strong> HP% / DEF%</p><div class="guide-notes"><h4>Notes</h4><p>Orb and rope main stats do not necessarily matter, but survivability is preferable, as the other main stats have no effect on her overall play due to her damage scaling only with Elation%.</p></div></div>
+<div class="guide-section recommended-stats">
+    <h3>Recommended Stats</h3>
+    <div class="recommended-stats-grid">
+      <div class="recommended-stats-column"><h4>Target Substats</h4><p class="guide-priority">SPD &gt; CR &gt; CD</p><p><strong>Standard CR Target:</strong> 80%</p><p><strong>CR Target with YG Signature:</strong> 70%</p></div>
+      <div class="recommended-stats-column"><h4>Main Stats</h4><p><strong>Body:</strong> CD = CR (whichever gets you closer to the CR goal)</p><p><strong>Feet:</strong> SPD</p><p><strong>Orb:</strong> HP% / DEF%</p><p><strong>Rope:</strong> HP% / DEF%</p><div class="guide-notes"><h4>Notes</h4><p>Orb and rope main stats do not necessarily matter, but survivability is preferable, as the other main stats have no effect on her overall play due to her damage scaling only with Elation%.</p></div></div>
+    </div>
+  </div>
 <div class="guide-section"><h3>Relics</h3><p><strong>Relic Set:</strong></p><div class="relic-grid"><div class="relic-card"><img class="relic-icon" src="images/relics/Dreamlit%20Actor.png" alt="Dreamlit Actor"><div class="relic-name">Dreamlit Actor</div><div class="relic-effect"><strong>2pc:</strong> SPD +6%.</div><div class="relic-effect"><strong>4pc:</strong> Using Skill or Ultimate on another ally grants that target 16% Elation for 3 turns. With at least 10 Certified Banger points, all allies also gain 12% CRIT DMG for 3 turns.</div></div></div><p><strong>Planar Set:</strong></p><div class="relic-grid"><div class="relic-card"><img class="relic-icon" src="images/relics/God%27s%20Moment%20of%20Joy.png" alt="God&#x27;s Moment of Joy"><div class="relic-name">God&#x27;s Moment of Joy</div><div class="relic-effect"><strong>2pc:</strong> SPD +6%. At 40% or higher Elation, the wearer receives 40% Action Advance upon entering combat.</div></div></div></div>
 <div class="guide-section"><h3>Light Cones</h3><div class="lightcone-grid"><div class="lightcone-card"><img src="images/lightcones/Upon%20the%20First%20Echo%20of%20Aha.png" alt="Upon the First Echo of &quot;Aha&quot;" loading="lazy"><div class="lightcone-name">Upon the First Echo of &quot;Aha&quot;</div><div class="lightcone-stars r5">★★★★★</div><div class="lightcone-source">Aha Signature</div></div><span class="lightcone-order">&gt;</span><div class="lightcone-card"><img src="images/lightcones/Until%20the%20Flowers%20Bloom%20Again.png" alt="Until the Flowers Bloom Again" loading="lazy"><div class="lightcone-name">Until the Flowers Bloom Again</div><div class="lightcone-stars r5">★★★★★</div><div class="lightcone-source">Evanescia Signature</div></div><span class="lightcone-order">&gt;</span><div class="lightcone-card"><img src="images/lightcones/Welcome to the Cosmic City.png" alt="Welcome to the Cosmic City" loading="lazy"><div class="lightcone-name">Welcome to the Cosmic City</div><div class="lightcone-stars r5">★★★★★</div><div class="lightcone-source">Silver Wolf LV.999 Signature</div></div><span class="lightcone-order">&gt;</span><div class="lightcone-card"><img src="images/lightcones/Dazzled%20by%20a%20Flowery%20World.png" alt="Dazzled by a Flowery World" loading="lazy"><div class="lightcone-name">Dazzled by a Flowery World</div><div class="lightcone-stars r5">★★★★★</div><div class="lightcone-source">Sparxie Signature</div></div><span class="lightcone-order">&gt;</span><div class="lightcone-card"><img src="images/lightcones/Mushy%20Shroomy%27s%20Adventures.png" alt="Mushy Shroomy&#x27;s Adventures" loading="lazy"><div class="lightcone-name">Mushy Shroomy&#x27;s Adventures</div><div class="lightcone-stars r4">★★★★</div><div class="lightcone-source">Light Cone Manifest</div></div></div></div>
 <div class="guide-section"><h3>Recommended Teams</h3><ol><li>Evanescia, Yao Guang, Aha, Pearl</li><li>EMC, Yao Guang, Aha, Pearl</li><li>Silver Wolf LV.999, Sparxie, Aha, Pearl</li><li>Aventurine • Waveflair, Mortenax Blade, Aha, Hyacine</li><li>Sparxie, Yao Guang, Aha, Pearl</li></ol></div>
@@ -1512,8 +1530,10 @@ height: 150px;
 <div class="investment-card"><div class="investment-art"><img src="images/traces/Eva_BA.png" alt=""></div><div class="investment-name">Basic Attack</div></div>
 </div>
   </div>
-  <div class="guide-section">
-    <h3>Target Substats</h3>
+  <div class="guide-section recommended-stats">
+    <h3>Recommended Stats</h3>
+    <div class="recommended-stats-grid">
+      <div class="recommended-stats-column"><h4>Target Substats</h4>
     <p class="guide-priority">CD &gt;= CR &gt; ATK &gt; SPD</p>
     <p><strong>Standard CR Target:</strong> 75%</p>
     <p><strong>CR Target with S1 YG:</strong> 65%</p>
@@ -1523,12 +1543,13 @@ height: 150px;
     </div>
 
   </div>
-  <div class="guide-section">
-    <h3>Main Stats</h3>
+      <div class="recommended-stats-column"><h4>Main Stats</h4>
     <p><strong>Body:</strong> CD</p>
     <p><strong>Feet:</strong> ATK%</p>
     <p><strong>Orb:</strong> ATK% = Physical DMG</p>
     <p><strong>Rope:</strong> Energy Regeneration</p>
+  </div>
+    </div>
   </div>
   <div class="guide-section">
     <h3>Relics</h3>
@@ -1629,16 +1650,19 @@ height: 150px;
 <div class="investment-card"><div class="investment-art"><img src="images/traces/TY_BA.png" alt=""></div><div class="investment-name">Basic Attack</div></div>
 </div>
   </div>
-  <div class="guide-section">
-    <h3>Target Substats</h3>
+  <div class="guide-section recommended-stats">
+    <h3>Recommended Stats</h3>
+    <div class="recommended-stats-grid">
+      <div class="recommended-stats-column"><h4>Target Substats</h4>
     <p class="guide-priority">SPD &gt; ATK &gt; HP = DEF</p>
   </div>
-  <div class="guide-section">
-    <h3>Main Stats</h3>
+      <div class="recommended-stats-column"><h4>Main Stats</h4>
     <p><strong>Body:</strong> ATK%</p>
     <p><strong>Feet:</strong> SPD</p>
     <p><strong>Orb:</strong> HP% / DEF% = ATK%</p>
     <p><strong>Rope:</strong> Energy Regeneration</p>
+  </div>
+    </div>
   </div>
   <div class="guide-section">
     <h3>Relics</h3>
@@ -1710,8 +1734,10 @@ height: 150px;
 <div class="investment-card"><div class="investment-art"><img src="images/traces/Rin_BA.png" alt=""></div><div class="investment-name">Basic Attack</div></div>
 </div>
   </div>
-  <div class="guide-section">
-    <h3>Target Substats</h3>
+  <div class="guide-section recommended-stats">
+    <h3>Recommended Stats</h3>
+    <div class="recommended-stats-grid">
+      <div class="recommended-stats-column"><h4>Target Substats</h4>
     <p class="guide-priority">CR &gt; CD &gt; ATK &gt; SPD</p>
     <div class="guide-notes">
       <h4>Notes</h4>
@@ -1719,12 +1745,13 @@ height: 150px;
     </div>
 
   </div>
-  <div class="guide-section">
-    <h3>Main Stats</h3>
+      <div class="recommended-stats-column"><h4>Main Stats</h4>
     <p><strong>Body:</strong> CD = CR (whatever gets you to the CR goal)</p>
     <p><strong>Feet:</strong> ATK%</p>
     <p><strong>Orb:</strong> Quantum DMG &gt; ATK%</p>
     <p><strong>Rope:</strong> ATK%</p>
+  </div>
+    </div>
   </div>
   <div class="guide-section">
     <h3>Relics</h3>
@@ -1842,8 +1869,10 @@ height: 150px;
 <div class="investment-card"><div class="investment-art"><img src="images/traces/Evernight_BA.png" alt=""></div><div class="investment-name">Basic Attack</div></div>
 </div>
   </div>
-  <div class="guide-section">
-    <h3>Target Substats</h3>
+  <div class="guide-section recommended-stats">
+    <h3>Recommended Stats</h3>
+    <div class="recommended-stats-grid">
+      <div class="recommended-stats-column"><h4>Target Substats</h4>
     <p class="guide-priority">CR &gt; CD &gt;= HP &gt; SPD</p>
     <div class="guide-notes">
       <h4>Notes</h4>
@@ -1852,12 +1881,13 @@ height: 150px;
     </div>
 
   </div>
-  <div class="guide-section">
-    <h3>Main Stats</h3>
+      <div class="recommended-stats-column"><h4>Main Stats</h4>
     <p><strong>Body:</strong> CD = CR (whatever gets you close to the CR goal)</p>
     <p><strong>Feet:</strong> HP%</p>
     <p><strong>Orb:</strong> Ice DMG &gt; HP%</p>
     <p><strong>Rope:</strong> ER &gt; HP%</p>
+  </div>
+    </div>
   </div>
   <div class="guide-section">
     <h3>Relics</h3>
@@ -1980,8 +2010,10 @@ height: 150px;
 <div class="investment-card"><div class="investment-art"><img src="images/traces/Yunli_BA.png" alt=""></div><div class="investment-name">Basic Attack</div></div>
 </div>
   </div>
-  <div class="guide-section">
-    <h3>Target Substats</h3>
+  <div class="guide-section recommended-stats">
+    <h3>Recommended Stats</h3>
+    <div class="recommended-stats-grid">
+      <div class="recommended-stats-column"><h4>Target Substats</h4>
     <p class="guide-priority">CR &gt; CD &gt; ATK &gt; SPD</p>
     <div class="guide-notes">
       <h4>Notes</h4>
@@ -1990,12 +2022,13 @@ height: 150px;
     </div>
 
   </div>
-  <div class="guide-section">
-    <h3>Main Stats</h3>
+      <div class="recommended-stats-column"><h4>Main Stats</h4>
     <p><strong>Body:</strong> CD = CR (whatever gets you close to the CR goal)</p>
     <p><strong>Feet:</strong> ATK%</p>
     <p><strong>Orb:</strong> Physical DMG &gt; ATK%</p>
     <p><strong>Rope:</strong> ATK%</p>
+  </div>
+    </div>
   </div>
   <div class="guide-section">
     <h3>Relics</h3>
@@ -2070,8 +2103,13 @@ height: 150px;
 
     <section class="panel hidden" id="saber-page"><div class="topline"><button class="back" type="button" data-open="guides">← Guides</button><h2>Build Guide</h2></div><div class="guide-header"><div class="guide-portrait"><div class="guide-identity"><img src="images/characters/Character_Saber_Icon.png" class="guide-character-icon" alt="Saber" onerror="this.hidden=true;this.nextElementSibling.hidden=false"><span class="guide-character-icon aha-placeholder" hidden>Saber</span><div class="guide-classification"><span><img src="images/Path/Destruction_Path.png" alt="">Destruction</span><span><img src="images/element/wind_element.png" alt="">Wind</span></div></div><h2>Saber</h2></div><div class="character-info"><h3>Character Information</h3><dl><div><dt>Base HP</dt><dd>1,242</dd></div><div><dt>Base ATK</dt><dd>602</dd></div><div><dt>Base DEF</dt><dd>655</dd></div><div><dt>Base SPD</dt><dd>101</dd></div><div><dt>Taunt</dt><dd>125</dd></div><div><dt>Max Energy</dt><dd>360</dd></div></dl></div></div>
 <div class="guide-section"><h3>Talent Priority</h3><div class="investment-track" tabindex="0"><div class="investment-card"><div class="investment-art"><img src="images/traces/Saber_Ultimate.png" alt="Ultimate" onerror="this.hidden=true;this.nextElementSibling.hidden=false"><span class="investment-placeholder" hidden>Ultimate</span></div><div class="investment-name">Ultimate</div></div><span class="investment-order">&gt;=</span><div class="investment-card"><div class="investment-art"><img src="images/traces/Saber_Skill.png" alt="Skill" onerror="this.hidden=true;this.nextElementSibling.hidden=false"><span class="investment-placeholder" hidden>Skill</span></div><div class="investment-name">Skill</div></div><span class="investment-order">&gt;</span><div class="investment-card"><div class="investment-art"><img src="images/traces/Saber_BA.png" alt="Basic Attack" onerror="this.hidden=true;this.nextElementSibling.hidden=false"><span class="investment-placeholder" hidden>Basic Attack</span></div><div class="investment-name">Basic Attack</div></div><span class="investment-order">&gt;</span><div class="investment-card"><div class="investment-art"><img src="images/traces/Saber_Talent.png" alt="Talent" onerror="this.hidden=true;this.nextElementSibling.hidden=false"><span class="investment-placeholder" hidden>Talent</span></div><div class="investment-name">Talent</div></div></div></div>
-<div class="guide-section"><h3>Target Substats</h3><p class="guide-priority">CR &gt; CD &gt; ATK &gt; SPD</p><div class="guide-notes"><h4>Notes</h4><p>CR target: 80%, or 70% in Team 2.</p></div></div>
-<div class="guide-section"><h3>Main Stats</h3><p><strong>Body:</strong> CD = CR (whatever gets you close to the CR goal)</p><p><strong>Feet:</strong> ATK%</p><p><strong>Orb:</strong> Wind DMG &gt; ATK%</p><p><strong>Rope:</strong> ATK% = ER</p><div class="guide-notes"><h4>Notes</h4><p>When using an Energy Regeneration Rope, it becomes quite easy to overcap on energy gains.</p></div></div>
+<div class="guide-section recommended-stats">
+    <h3>Recommended Stats</h3>
+    <div class="recommended-stats-grid">
+      <div class="recommended-stats-column"><h4>Target Substats</h4><p class="guide-priority">CR &gt; CD &gt; ATK &gt; SPD</p><div class="guide-notes"><h4>Notes</h4><p>CR target: 80%, or 70% in Team 2.</p></div></div>
+      <div class="recommended-stats-column"><h4>Main Stats</h4><p><strong>Body:</strong> CD = CR (whatever gets you close to the CR goal)</p><p><strong>Feet:</strong> ATK%</p><p><strong>Orb:</strong> Wind DMG &gt; ATK%</p><p><strong>Rope:</strong> ATK% = ER</p><div class="guide-notes"><h4>Notes</h4><p>When using an Energy Regeneration Rope, it becomes quite easy to overcap on energy gains.</p></div></div>
+    </div>
+  </div>
 <div class="guide-section"><h3>Relics</h3><p><strong>Relic Set:</strong> Eagle or Genius or Scholar</p><div class="relic-grid"><div class="relic-card"><img class="relic-icon" loading="lazy" src="images/relics/Eagle%20of%20Twilight%20Line.png" alt="Eagle of Twilight Line"><div class="relic-name">Eagle of Twilight Line</div><div class="relic-effect"><strong>2pc:</strong> Wind DMG +10%.</div><div class="relic-effect"><strong>4pc:</strong> After Ultimate, advance own action by 25%.</div></div><div class="relic-card"><img class="relic-icon" loading="lazy" src="images/relics/Genius%20of%20Brilliant%20Stars.png" alt="Genius of Brilliant Stars"><div class="relic-name">Genius of Brilliant Stars</div><div class="relic-effect"><strong>2pc:</strong> Quantum DMG +10%.</div><div class="relic-effect"><strong>4pc:</strong> Ignore 10% enemy DEF when dealing DMG, plus another 10% against Quantum-weak enemies.</div></div><div class="relic-card"><img class="relic-icon" loading="lazy" src="images/relics/Scholar%20Lost%20in%20Erudition.png" alt="Scholar Lost in Erudition"><div class="relic-name">Scholar Lost in Erudition</div><div class="relic-effect"><strong>2pc:</strong> CRIT Rate +8%.</div><div class="relic-effect"><strong>4pc:</strong> Skill and Ultimate DMG +20%; next Skill after Ultimate gains another 25% DMG.</div></div></div><p><strong>Planar Set:</strong> Cosmic Life Sciences Institute</p><div class="relic-grid"><div class="relic-card"><img class="relic-icon" src="images/relics/Cosmic%20Life%20Sciences%20Institute.png" alt="Cosmic Life Sciences Institute"><div class="relic-name">Cosmic Life Sciences Institute</div><div class="relic-effect"><strong>2pc:</strong> When entering combat, if the wearer's Max Energy is greater than or equal to 200, for every 1 excess point, increases the wearer's DMG dealt by 0.2%, up to a max increase of 32%.</div></div></div><div class="guide-notes"><h4>Notes</h4><p>Eagle can help you return to your enhanced Basic Attack faster when overcapping on energy, allowing more rotations. Genius provides DEF ignore. Scholar is an option if it has better substats.</p></div></div>
 <div class="guide-section"><h3>Light Cones</h3><div class="lightcone-grid"><div class="lightcone-card"><img src="images/lightcones/A%20Thankless%20Coronation.png" alt="A Thankless Coronation" onerror="this.hidden=true;this.nextElementSibling.hidden=false"><span class="investment-placeholder" hidden>A Thankless Coronation</span><div class="lightcone-name">A Thankless Coronation</div><div class="lightcone-stars r5">★★★★★</div><div class="lightcone-source">Saber Signature</div></div><span class="lightcone-order">&gt;</span><div class="lightcone-card"><img src="images/lightcones/I%20Am%20As%20You%20Behold.png" alt="Gilgamesh Signature" onerror="this.hidden=true;this.nextElementSibling.hidden=false"><span class="investment-placeholder" hidden>Gilgamesh Signature</span><div class="lightcone-name">Gilgamesh Signature</div><div class="lightcone-stars r5">★★★★★</div><div class="lightcone-source">Signature</div></div><span class="lightcone-order">&gt;</span><div class="lightcone-card"><img src="images/lightcones/A%20Trail%20of%20Bygone%20Blood.png" alt="A Trail of Bygone Blood" onerror="this.hidden=true;this.nextElementSibling.hidden=false"><span class="investment-placeholder" hidden>A Trail of Bygone Blood</span><div class="lightcone-name">A Trail of Bygone Blood</div><div class="lightcone-stars r4">★★★★</div><div class="lightcone-source">Battle Pass</div></div><span class="lightcone-order">&gt;=</span><div class="lightcone-card"><img src="images/lightcones/On%20the%20Fall%20of%20an%20Aeon.png" alt="On the Fall of an Aeon" onerror="this.hidden=true;this.nextElementSibling.hidden=false"><span class="investment-placeholder" hidden>On the Fall of an Aeon</span><div class="lightcone-name">On the Fall of an Aeon</div><div class="lightcone-stars r5">★★★★★</div><div class="lightcone-source">Herta Store</div></div></div></div>
 <div class="guide-section"><h3>Recommended Teams</h3><ol><li>Saber, Gilgamesh, Robin • Summeretto, Huo Huo</li><li>Saber, RMC, Cyrene, Hyacine or Huo Huo</li></ol></div>
@@ -2079,16 +2117,26 @@ height: 150px;
 </section>
 <section class="panel hidden" id="hyacine-page"><div class="topline"><button class="back" type="button" data-open="guides">← Guides</button><h2>Build Guide</h2></div><div class="guide-header"><div class="guide-portrait"><div class="guide-identity"><img src="images/characters/Character_Hyacine_Icon.png" class="guide-character-icon" alt="Hyacine" onerror="this.hidden=true;this.nextElementSibling.hidden=false"><span class="guide-character-icon aha-placeholder" hidden>Hyacine</span><div class="guide-classification"><span><img src="images/Path/Remembrance_Path.png" alt="">Remembrance</span><span><img src="images/element/wind_element.png" alt="">Wind</span></div></div><h2>Hyacine</h2></div><div class="character-info"><h3>Character Information</h3><dl><div><dt>Base HP</dt><dd>1,087</dd></div><div><dt>Base ATK</dt><dd>388</dd></div><div><dt>Base DEF</dt><dd>631</dd></div><div><dt>Base SPD</dt><dd>110</dd></div><div><dt>Taunt</dt><dd>100</dd></div><div><dt>Max Energy</dt><dd>140</dd></div></dl></div></div>
 <div class="guide-section"><h3>Talent Priority</h3><div class="investment-track" tabindex="0"><div class="investment-card"><div class="investment-art"><img src="images/traces/Hyacine_Ultimate.png" alt="Ultimate" onerror="this.hidden=true;this.nextElementSibling.hidden=false"><span class="investment-placeholder" hidden>Ultimate</span></div><div class="investment-name">Ultimate</div></div><span class="investment-order">=</span><div class="investment-card"><div class="investment-art"><img src="images/traces/Hyacine_MTalent.png" alt="Memosprite Talent" onerror="this.hidden=true;this.nextElementSibling.hidden=false"><span class="investment-placeholder" hidden>Memosprite Talent</span></div><div class="investment-name">Memosprite Talent</div></div><span class="investment-order">&gt;</span><div class="investment-card"><div class="investment-art"><img src="images/traces/Hyacine_Skill.png" alt="Skill" onerror="this.hidden=true;this.nextElementSibling.hidden=false"><span class="investment-placeholder" hidden>Skill</span></div><div class="investment-name">Skill</div></div><span class="investment-order">&gt;</span><div class="investment-card"><div class="investment-art"><img src="images/traces/Hyacine_Talent.png" alt="Talent" onerror="this.hidden=true;this.nextElementSibling.hidden=false"><span class="investment-placeholder" hidden>Talent</span></div><div class="investment-name">Talent</div></div><span class="investment-order">&gt;</span><div class="investment-card"><div class="investment-art"><img src="images/traces/Hyacine_MSkill.png" alt="Memosprite Skill" onerror="this.hidden=true;this.nextElementSibling.hidden=false"><span class="investment-placeholder" hidden>Memosprite Skill</span></div><div class="investment-name">Memosprite Skill</div></div><span class="investment-order">&gt;</span><div class="investment-card"><div class="investment-art"><img src="images/traces/Hyacine_BA.png" alt="Basic Attack" onerror="this.hidden=true;this.nextElementSibling.hidden=false"><span class="investment-placeholder" hidden>Basic Attack</span></div><div class="investment-name">Basic Attack</div></div></div></div>
-<div class="guide-section"><h3>Target Substats</h3><p class="guide-priority">SPD (until 200 min goal) &gt; HP% &gt; CD</p></div>
-<div class="guide-section"><h3>Main Stats</h3><p><strong>Body:</strong> Outgoing Healing Boost</p><p><strong>Feet:</strong> SPD</p><p><strong>Orb:</strong> HP%</p><p><strong>Rope:</strong> ER &gt; HP%</p></div>
+<div class="guide-section recommended-stats">
+    <h3>Recommended Stats</h3>
+    <div class="recommended-stats-grid">
+      <div class="recommended-stats-column"><h4>Target Substats</h4><p class="guide-priority">SPD (until 200 min goal) &gt; HP% &gt; CD</p></div>
+      <div class="recommended-stats-column"><h4>Main Stats</h4><p><strong>Body:</strong> Outgoing Healing Boost</p><p><strong>Feet:</strong> SPD</p><p><strong>Orb:</strong> HP%</p><p><strong>Rope:</strong> ER &gt; HP%</p></div>
+    </div>
+  </div>
 <div class="guide-section"><h3>Relics</h3><p><strong>Relic Set:</strong></p><div class="relic-grid"><div class="relic-card"><img class="relic-icon" src="images/relics/Warrior%20Goddess%20of%20Sun%20and%20Thunder.png" alt="Warrior Goddess of Sun and Thunder" loading="lazy"><div class="relic-name">Warrior Goddess of Sun and Thunder</div><div class="relic-effect"><strong>2pc:</strong> Increases SPD by 6%.</div><div class="relic-effect"><strong>4pc:</strong> When the wearer or their memosprite provides healing to ally targets other than themselves, the wearer gains &quot;Gentle Rain,&quot; which lasts for 2 turn(s) and can only trigger once per turn. While the wearer has &quot;Gentle Rain,&quot; SPD increases by 6% and all allies' CRIT DMG increases by 15%. This effect cannot stack.</div></div><div class="relic-card"><div class="relic-pair"><img class="relic-icon" src="images/relics/Warrior%20Goddess%20of%20Sun%20and%20Thunder.png" alt="Warrior Goddess of Sun and Thunder" loading="lazy"><img class="relic-icon" src="images/relics/Sacerdos%27%20Relived%20Ordeal.png" alt="Sacerdos&#x27; Relived Ordeal" loading="lazy"></div><div class="relic-name">2×2pc SPD Sets</div><div class="relic-effect">Warrior Goddess of Sun and Thunder + Sacerdos&#x27; Relived Ordeal</div><div class="relic-effect"><strong>2pc + 2pc:</strong> SPD +12%.</div></div></div><p><strong>Planar Set:</strong></p><div class="relic-grid"><div class="relic-card"><img class="relic-icon" src="images/relics/Giant%20Tree%20of%20Rapt%20Brooding.png" alt="Giant Tree of Rapt Brooding" loading="lazy"><div class="relic-name">Giant Tree of Rapt Brooding</div><div class="relic-effect"><strong>2pc:</strong> Increases the wearer's SPD by 6%. When the wearer's SPD is 135/180 or higher, the wearer and their memosprite's Outgoing Healing increases by 12%/20%.</div></div></div><div class="guide-notes"><h4>Notes</h4><p>You may opt for the 2×2pc SPD sets due to the high speed requirement for activating her A3 trace.</p></div></div>
 <div class="guide-section"><h3>Light Cones</h3><div class="lightcone-grid"><div class="lightcone-card"><img class="" src="images/lightcones/Long%20May%20Rainbows%20Adorn%20the%20Sky.png" alt="Long May Rainbows Adorn the Sky" loading="lazy"><div class="lightcone-name">Long May Rainbows Adorn the Sky</div><div class="lightcone-stars r5">★★★★★</div><div class="lightcone-source">Hyacine Signature</div></div><span class="lightcone-order">&gt;</span><div class="lightcone-card"><img class="" src="images/lightcones/Memory%27s%20Curtain%20Never%20Falls.png" alt="Memory&#x27;s Curtain Never Falls" loading="lazy"><div class="lightcone-name">Memory&#x27;s Curtain Never Falls</div><div class="lightcone-stars r5">★★★★★</div><div class="lightcone-source">Herta Store</div></div><span class="lightcone-order">&gt;</span><div class="lightcone-card"><img class="" src="images/lightcones/The%20Story%27s%20Next%20Page.png" alt="The Story&#x27;s Next Page" loading="lazy"><div class="lightcone-name">The Story&#x27;s Next Page</div><div class="lightcone-stars r4">★★★★</div><div class="lightcone-source">Gacha</div></div></div></div>
 <div class="guide-section"><h3>Recommended Teams</h3><p>Hyacine has a wide range of teams and is considered the best sustain as of 4.7 in this guide. Her primary teams include HP-based teams such as Evernight or Castorice MonoRem, Main DPS with Mortenax Blade, or a Hyacine + Tribbie Wheelchair setup. See the corresponding DPS pages for team recommendations.</p></div>
 </section>
 <section class="panel hidden" id="sparkle-page"><div class="topline"><button class="back" type="button" data-open="guides">← Guides</button><h2>Build Guide</h2></div><div class="guide-header"><div class="guide-portrait"><div class="guide-identity"><img src="images/characters/Character_Sparkle_Icon.png" class="guide-character-icon" alt="Sparkle" onerror="this.hidden=true;this.nextElementSibling.hidden=false"><span class="guide-character-icon aha-placeholder" hidden>Sparkle</span><div class="guide-classification"><span><img src="images/Path/Harmony_Path.png" alt="">Harmony</span><span><img src="images/element/quantum_element.png" alt="">Quantum</span></div></div><h2>Sparkle</h2></div><div class="character-info"><h3>Character Information</h3><dl><div><dt>Base HP</dt><dd>1,397</dd></div><div><dt>Base ATK</dt><dd>524</dd></div><div><dt>Base DEF</dt><dd>485</dd></div><div><dt>Base SPD</dt><dd>101</dd></div><div><dt>Taunt</dt><dd>100</dd></div><div><dt>Max Energy</dt><dd>110</dd></div></dl></div></div>
 <div class="guide-section"><h3>Talent Priority</h3><div class="investment-track" tabindex="0"><div class="investment-card"><div class="investment-art"><img src="images/traces/Sparkle_Skill.png" alt="Skill" onerror="this.hidden=true;this.nextElementSibling.hidden=false"><span class="investment-placeholder" hidden>Skill</span></div><div class="investment-name">Skill</div></div><span class="investment-order">&gt;</span><div class="investment-card"><div class="investment-art"><img src="images/traces/Sparkle_Ultimate.png" alt="Ultimate" onerror="this.hidden=true;this.nextElementSibling.hidden=false"><span class="investment-placeholder" hidden>Ultimate</span></div><div class="investment-name">Ultimate</div></div><span class="investment-order">=</span><div class="investment-card"><div class="investment-art"><img src="images/traces/Sparkle_Talent.png" alt="Talent" onerror="this.hidden=true;this.nextElementSibling.hidden=false"><span class="investment-placeholder" hidden>Talent</span></div><div class="investment-name">Talent</div></div><span class="investment-order">&gt;</span><div class="investment-card"><div class="investment-art"><img src="images/traces/Sparkle_BA.png" alt="Basic Attack" onerror="this.hidden=true;this.nextElementSibling.hidden=false"><span class="investment-placeholder" hidden>Basic Attack</span></div><div class="investment-name">Basic Attack</div></div></div></div>
-<div class="guide-section"><h3>Target Substats</h3><p class="guide-priority">SPD &gt; CD</p><div class="guide-notes"><h4>Notes</h4><p>Sparkle&#x27;s speed takes priority in most scenarios. Aim for 154 baseline, as it covers most speed tuning setups without speed buffs when using Vonwacq. At E1, this also covers speed tuning without Vonwacq when activating two DDD ultimates to achieve 200 effective speed.</p></div></div>
-<div class="guide-section"><h3>Main Stats</h3><p><strong>Body:</strong> CD &gt; HP/DEF%</p><p><strong>Feet:</strong> SPD</p><p><strong>Orb:</strong> HP/DEF%</p><p><strong>Rope:</strong> ER</p><div class="guide-notes"><h4>Notes</h4><p>You may opt for an HP/DEF main stat chest piece for additional survivability, but you will lose up to 64.8% CD.</p></div></div>
+<div class="guide-section recommended-stats">
+    <h3>Recommended Stats</h3>
+    <div class="recommended-stats-grid">
+      <div class="recommended-stats-column"><h4>Target Substats</h4><p class="guide-priority">SPD &gt; CD</p><div class="guide-notes"><h4>Notes</h4><p>Sparkle&#x27;s speed takes priority in most scenarios. Aim for 154 baseline, as it covers most speed tuning setups without speed buffs when using Vonwacq. At E1, this also covers speed tuning without Vonwacq when activating two DDD ultimates to achieve 200 effective speed.</p></div></div>
+      <div class="recommended-stats-column"><h4>Main Stats</h4><p><strong>Body:</strong> CD &gt; HP/DEF%</p><p><strong>Feet:</strong> SPD</p><p><strong>Orb:</strong> HP/DEF%</p><p><strong>Rope:</strong> ER</p><div class="guide-notes"><h4>Notes</h4><p>You may opt for an HP/DEF main stat chest piece for additional survivability, but you will lose up to 64.8% CD.</p></div></div>
+    </div>
+  </div>
 <div class="guide-section"><h3>Relics</h3><p><strong>Relic Set:</strong> Eagle or Sacerdos or 2×2pc SPD</p><div class="relic-grid"><div class="relic-card"><img class="relic-icon" loading="lazy" src="images/relics/Eagle%20of%20Twilight%20Line.png" alt="Eagle of Twilight Line"><div class="relic-name">Eagle of Twilight Line</div><div class="relic-effect"><strong>2pc:</strong> Wind DMG +10%.</div><div class="relic-effect"><strong>4pc:</strong> After Ultimate, advance own action by 25%.</div></div><div class="relic-card"><img class="relic-icon" loading="lazy" src="images/relics/Sacerdos%27%20Relived%20Ordeal.png" alt="Sacerdos&#x27; Relived Ordeal"><div class="relic-name">Sacerdos&#x27; Relived Ordeal</div><div class="relic-effect"><strong>2pc:</strong> SPD +6%.</div><div class="relic-effect"><strong>4pc:</strong> Skill or Ultimate targeting one ally grants that target 18% CRIT DMG for 2 turns, up to 2 stacks.</div></div><div class="relic-card"><div class="relic-pair"><img class="relic-icon" src="images/relics/Warrior%20Goddess%20of%20Sun%20and%20Thunder.png" alt="Warrior Goddess of Sun and Thunder" loading="lazy"><img class="relic-icon" src="images/relics/Sacerdos%27%20Relived%20Ordeal.png" alt="Sacerdos&#x27; Relived Ordeal" loading="lazy"></div><div class="relic-name">2×2pc SPD Sets</div><div class="relic-effect">Warrior Goddess of Sun and Thunder + Sacerdos&#x27; Relived Ordeal</div><div class="relic-effect"><strong>2pc + 2pc:</strong> SPD +12%.</div></div></div><p><strong>Planar Set:</strong> Vonwacq or Lushaka or Penacony</p><div class="relic-grid"><div class="relic-card"><img class="relic-icon" loading="lazy" src="images/relics/Sprightly%20Vonwacq.png" alt="Sprightly Vonwacq"><div class="relic-name">Sprightly Vonwacq</div><div class="relic-effect"><strong>2pc:</strong> Energy Regeneration Rate +5%; at 120+ SPD, advance action 40% at battle start.</div></div><div class="relic-card"><img class="relic-icon" loading="lazy" src="images/relics/Lushaka%2C%20the%20Sunken%20Seas.png" alt="Lushaka, the Sunken Seas"><div class="relic-name">Lushaka, the Sunken Seas</div><div class="relic-effect"><strong>2pc:</strong> Increases the wearer&#x27;s Energy Regeneration Rate by 5%. If the wearer is not the first character in the team lineup, then increases the ATK of the first character in the team lineup by 12%.</div></div><div class="relic-card"><img class="relic-icon" loading="lazy" src="images/relics/Penacony%2C%20Land%20of%20the%20Dreams.png" alt="Penacony, Land of the Dreams"><div class="relic-name">Penacony, Land of the Dreams</div><div class="relic-effect"><strong>2pc:</strong> Increases wearer&#x27;s Energy Regeneration Rate by 5%. Increases DMG by 10% for all other allies that are of the same Type as the wearer.</div></div></div></div>
 <div class="guide-section"><h3>Light Cones</h3><div class="lightcone-grid"><div class="lightcone-card"><img src="images/lightcones/Dance%21%20Dance%21%20Dance%21.png" alt="Dance! Dance! Dance!" loading="lazy"><div class="lightcone-name">Dance! Dance! Dance!</div><div class="lightcone-stars r4">★★★★</div><div class="lightcone-source">Warp</div></div><span class="lightcone-order">&gt;</span><div class="lightcone-card"><img src="images/lightcones/Earthly%20Escapade.png" alt="Earthly Escapade" loading="lazy"><div class="lightcone-name">Earthly Escapade</div><div class="lightcone-stars r5">★★★★★</div><div class="lightcone-source">Sparkle Signature</div></div><span class="lightcone-order">&gt;</span><div class="lightcone-card"><img src="images/lightcones/Meshing%20Cogs.png" alt="Meshing Cogs" loading="lazy"><div class="lightcone-name">Meshing Cogs</div><div class="lightcone-stars r3">★★★</div><div class="lightcone-source">Warp</div></div></div><div class="guide-notes"><h4>Notes</h4><p>Meshing Cogs has very specific use cases, mainly in teams that require a lot of SP at specific moments, such as Archer.</p></div></div>
 <div class="guide-section"><h3>Recommended Teams</h3><ol><li>Archer, Rin Tohsaka, Sparkle, Dan Heng • Permansor Terrae</li><li>Seele, Sparkle, Cerydra, Dan Heng • Permansor Terrae</li><li>Dan Heng • Imbibitor Lunae, Sparkle, Tribbie, Dan Heng • Permansor Terrae</li><li>Rin Tohsaka, Sparkle, Cerydra, Dan Heng • Permansor Terrae</li></ol></div>
