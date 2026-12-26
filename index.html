@@ -997,7 +997,7 @@ html.update-dialog-open { overflow: hidden; }
           <span class="arrow" aria-hidden="true">›</span>
         </button>
       </div>
-      <p class="version-number">Current Version: v2.0.6</p>
+      <p class="version-number">Current Version: v2.0.7</p>
     </section>
 
     <section class="panel hidden" id="effective-page" aria-labelledby="effective-title">
@@ -1296,7 +1296,11 @@ html.update-dialog-open { overflow: hidden; }
         <div id="damage-eva-a2-wrap" hidden><label for="damage-eva-a2">A2 extra Ultimate bounces</label><select id="damage-eva-a2"><option value="yes">Enabled</option><option value="no">Disabled</option></select></div>
         <div id="damage-eva-bounces-wrap" hidden><label for="damage-eva-bounces">Ultimate bounces hitting selected enemy</label><input id="damage-eva-bounces" type="number" value="9" min="0" max="9" step="1" required><small id="damage-eva-bounce-help"></small></div>
       </div>
-      <p id="damage-ability-help" class="damage-team-help" aria-live="polite">Choose an ability to select its damage formula. Evanescia has automatic base multipliers; other units use the editable multiplier.</p>
+      <p id="damage-ability-status" class="damage-team-help" aria-live="polite"></p>
+<button id="damage-ability-retry" type="button" class="back" hidden>Retry ability data</button>
+<div id="damage-ability-variant-wrap" hidden><label for="damage-ability-variant">Character data variant</label><select id="damage-ability-variant"></select></div>
+<div id="damage-ability-data-options" class="damage-fields" hidden><div><label for="damage-ability-level">Trace level</label><select id="damage-ability-level"><option value="auto">Automatic</option></select></div><div><label for="damage-ability-component">Damage component</label><select id="damage-ability-component"><option value="">Manual</option></select></div></div>
+<p id="damage-ability-help" class="damage-team-help" aria-live="polite">Choose an ability or enter a custom multiplier.</p>
     </fieldset>
     <div class="damage-layout"><fieldset class="damage-group"><legend>Unit stats &amp; damage scaling</legend><div class="damage-fields"><div data-damage-modes="direct dot"><label for="damage-scaling">Scaling attribute</label><select id="damage-scaling"><option>ATK</option><option>Max HP</option><option>DEF</option><option>Other</option></select><small>Choose the stat listed in the attack description.</small></div>
 <div data-damage-modes="direct dot"><label for="damage-stat">Starting scaling stat</label><input id="damage-stat" type="number" value="3000" min="0" step="any" required><small>Include existing bonuses only if they are not also entered as an extra effect.</small></div>
@@ -2521,7 +2525,7 @@ html.update-dialog-open { overflow: hidden; }
 
 
   <div class="changelog-entry">
-    <h3>v2.0.6 <span class="latest-version">Latest</span></h3><ul><li>Added the Evanescia, Yao Guang, Pearl and Aeon ★ Aha team preset with Evanescia as DPS.</li><li>Added Basic Attack, Skill, Ultimate and Elation Skill selections with automatic Evanescia trace multipliers.</li><li>Added Ultimate bounce and Skill target controls, including Eidolon trace-level increases.</li></ul></div><div class="changelog-entry"><h3>v2.0.5</h3><ul><li>Added state-dependent Eidolon calculations for HP loss, CRIT overflow, Speed scaling, Punchline, RES and DoT triggers.</li><li>Added separate damage components and additional hit estimates, plus reported resource and timing effects.</li><li>Updated the Buff and Debuff Compendium with the new calculation options.</li><li>Removed two unverified imported character entries.</li></ul></div><div class="changelog-entry"><h3>v2.0.4</h3><ul><li>Reviewed all six Eidolons across the 96-character v4.8 roster.</li><li>Expanded the searchable Compendium and calculator with 350 classified Eidolon modifier entries, linked to each character source.</li><li>Added SPD and action advance reporting, plus mode-specific Elation, True DMG and Break effect presets.</li><li>Documented variable and special-timing effects separately.</li></ul></div><div class="changelog-entry"><h3>v2.0.3</h3>
+    <h3>v2.0.7 <span class="latest-version">Latest</span></h3><ul><li>Added live character-specific ability lists and trace-level controls from Nanoka.</li><li>Added automatic supported damage component multipliers, including enhanced abilities, follow-up attacks and memosprites when available.</li><li>Retained manual inputs for conditional or unsupported damage mechanics.</li></ul></div><div class="changelog-entry"><h3>v2.0.6</h3><ul><li>Added the Evanescia, Yao Guang, Pearl and Aeon ★ Aha team preset with Evanescia as DPS.</li><li>Added Basic Attack, Skill, Ultimate and Elation Skill selections with automatic Evanescia trace multipliers.</li><li>Added Ultimate bounce and Skill target controls, including Eidolon trace-level increases.</li></ul></div><div class="changelog-entry"><h3>v2.0.5</h3><ul><li>Added state-dependent Eidolon calculations for HP loss, CRIT overflow, Speed scaling, Punchline, RES and DoT triggers.</li><li>Added separate damage components and additional hit estimates, plus reported resource and timing effects.</li><li>Updated the Buff and Debuff Compendium with the new calculation options.</li><li>Removed two unverified imported character entries.</li></ul></div><div class="changelog-entry"><h3>v2.0.4</h3><ul><li>Reviewed all six Eidolons across the 96-character v4.8 roster.</li><li>Expanded the searchable Compendium and calculator with 350 classified Eidolon modifier entries, linked to each character source.</li><li>Added SPD and action advance reporting, plus mode-specific Elation, True DMG and Break effect presets.</li><li>Documented variable and special-timing effects separately.</li></ul></div><div class="changelog-entry"><h3>v2.0.3</h3>
     <ul>
       <li>Added separate Direct, True, Elation, Weakness Break, Super Break, DoT and Break DoT damage formulas.</li>
       <li>Added formula-specific inputs, level scaling, toughness conversion, and damage breakdowns.</li>
@@ -2697,7 +2701,7 @@ html.update-dialog-open { overflow: hidden; }
   © HoYoverse. All rights reserved.<br>
   This is an unofficial fan-made website and is not
   affiliated with or endorsed by HoYoverse.<br><br>
-  <span id="footer-version">Current Version: v2.0.6</span>
+  <span id="footer-version">Current Version: v2.0.7</span>
 </footer>
   </main>
 
@@ -2962,6 +2966,7 @@ html.update-dialog-open { overflow: hidden; }
     const damageTeamPreset = document.getElementById('damage-team-preset');
     const damageEvaTeam=['Evanescia','Yao Guang','Pearl','Aeon ★ Aha'];
     const damageAbility=document.getElementById('damage-ability');
+    let abilityEntries=new Map();
     const damageTeamSummary = document.getElementById('damage-team-summary');
     const damageOption = (value,label) => new Option(label,value);
     const damageUnitNames = [...damageRoster.keys()].sort((a,b)=>a.localeCompare(b));
@@ -3053,7 +3058,7 @@ html.update-dialog-open { overflow: hidden; }
       damageGearKeys.forEach(key=>selects[key].addEventListener('change',()=>{
         damageGearSecond(i);
         damageStoreGear(i);
-        if(i===0&&key==='eidolon'&&damageUnitSelects[0].value==='Evanescia'&&damageAbility.value!=='manual')damageAbilityUI(false);
+        if(i===0&&key==='eidolon'&&damageAbility.value!=='manual'){if(damageUnitSelects[0].value!=='Evanescia')abilityById('level').value='auto';damageAbilityUI(false);}
         damageRefreshEffectSources();
         damageResult.classList.remove('show');
       }));
@@ -3100,7 +3105,7 @@ html.update-dialog-open { overflow: hidden; }
       }
       damageTeamPreset.value='';
       damageUpdateOptions();
-      if(i===0){if(damageAbility.value!=='manual')document.getElementById('damage-skill').value='100';damageAbility.value='manual';damageAbilityUI(false);}
+      if(i===0){if(damageAbility.value!=='manual')document.getElementById('damage-skill').value='';abilityLoadUnit();}
       damageResult.classList.remove('show');
     }));
     damageTeamPreset.addEventListener('change',()=>{
@@ -3110,6 +3115,7 @@ html.update-dialog-open { overflow: hidden; }
         damageTeamPreset.value='evanescia-monoelation';
         damageUpdateOptions();
         monsterSyncAttacker();
+        abilityLoadUnit();
         damageAbility.value='skill';
         damageAbilityUI(true);
         damageResult.classList.remove('show');
@@ -3130,7 +3136,7 @@ html.update-dialog-open { overflow: hidden; }
       damageGearOwners.fill(null);
       damageRefreshPresets();
       damageUpdateOptions();
-      damageAbilityUI(false);
+      abilityLoadUnit();
       damageTeamSummary.hidden=true;
     }));
 
@@ -3259,7 +3265,7 @@ html.update-dialog-open { overflow: hidden; }
     Object.entries({'Mortenax Blade':'Nihility','Cerydra':'Harmony','Pearl':'Elation','Tribbie':'Harmony','Welt':'Nihility','Dan Heng • Permansor Terrae':'Preservation','RMC':'Remembrance','Sunday':'Harmony','Gilgamesh':'Destruction','Archer':'Hunt','Sparxie':'Elation','Silver Wolf LV.999':'Elation','Robin':'Harmony','Huo Huo':'Abundance','Feixiao':'Hunt','Cipher':'Nihility','Anaxa':'Erudition','Mydei':'Destruction','Phainon':'Destruction','Seele':'Hunt','Dan Heng • Imbibitor Lunae':'Destruction','March 7th (Hunt)':'Hunt','EMC':'Elation'}).forEach(([name,path])=>{if(!damagePaths.has(name))damagePaths.set(name,path);});
     Object.entries(damageEidolonRoster).forEach(([name,path])=>{if(!damagePaths.has(name))damagePaths.set(name,path);});
     function damagePresetApplicable(effect,i,scaling){
-      if(effect.abilities&&damageAbility.value!=='manual'&&!effect.abilities.includes(damageAbility.value))return false;
+      if(effect.abilities&&damageAbility.value!=='manual'&&!effect.abilities.includes(abilityEntries.get(damageAbility.value)?.cat||damageAbility.value))return false;
       if(effect.modes&&!effect.modes.includes(damageModeValue()))return false;
       if(effect.element&&effect.element!==document.getElementById('damage-element').value)return false;
       if(effect.path&&effect.path!==damagePaths.get(damageUnitSelects[0].value))return false;
@@ -3681,12 +3687,240 @@ html.update-dialog-open { overflow: hidden; }
       return null;
     }
     function damageEvaBounceCap(enemies,a2){return 5+(a2?(enemies===1?4:enemies===2?2:1):0);}
+
+    const abilityCatalogCache=new Map();
+    let abilityIndexPromise=null,abilitySelectionRequest=0,abilityDetails=null,abilityUnit='';
+    const abilityLabels={basic:'Basic Attack',skill:'Skill',ultimate:'Ultimate',elationSkill:'Elation Skill',talent:'Talent',enhancedBasic:'Enhanced Basic Attack',enhancedSkill:'Enhanced Skill',enhancedUltimate:'Enhanced Ultimate',followUp:'Follow-up Attack',memospriteSkill:'Memosprite Skill',memospriteTalent:'Memosprite Talent',other:'Special Ability'};
+    const abilityById=id=>document.getElementById('damage-ability-'+id);
+    const abilityClean=value=>String(value||'').replace(/<[^>]*>/g,'').replace(/\\n/g,' ').replace(/\s+/g,' ').trim();
+    const abilityNormalize=name=>abilityClean(name).normalize('NFKD').toLowerCase().replace(/[^a-z0-9]/g,'');
+    const abilityPathCodes={Warrior:'Destruction',Rogue:'Hunt',Mage:'Erudition',Shaman:'Harmony',Warlock:'Nihility',Knight:'Preservation',Priest:'Abundance',Memorialize:'Remembrance',Joy:'Elation',Elation:'Elation'};
+    const abilityNameAliases={'Aeon ★ Aha':['Aha','Aeon Aha'],'Huo Huo':['Huohuo'],'RMC':['Trailblazer (Remembrance)','Remembrance Trailblazer','Trailblazer'],'EMC':['Trailblazer (Elation)','Elation Trailblazer','Trailblazer'],'March 7th (Hunt)':['March 7th','March 7th (The Hunt)'],'Mortenax Blade':['Blade • Mortenax','Blade Mortenax'],'Topaz & Numby':['Topaz and Numby'],'Silver Wolf LV.999':['Silver Wolf Lv.999','Silver Wolf (LV.999)'],'Robin • Summeretto':['Robin Summeretto'],'Himeko • Nova':['Himeko Nova']};
+    function abilityFindCharacters(index,unit,path){
+      const names=[unit,...(abilityNameAliases[unit]||[])];
+      if(/^Trailblazer \(/.test(unit))names.push('Trailblazer');
+      const keys=new Set(names.map(abilityNormalize));
+      return Object.entries(index).filter(([id,x])=>{
+        if(!/^\d+$/.test(id)||!x||!keys.has(abilityNormalize(x.en)))return false;
+        const dataPath=abilityPathCodes[x.baseType]||x.baseType;
+        return !path||!dataPath||path===dataPath||(!Object.values(abilityPathCodes).includes(dataPath));
+      });
+    }
+    function abilityCategory(skill,context=''){
+      const tag=abilityClean(skill.type_name||skill.type),type=String(skill.type||'');
+      const all=tag+' '+type+' '+context;
+      if(/technique|maze/i.test(tag)||/^Maze/i.test(type))return null;
+      if(/memosprite|memo(?:sprite)?skill|servant/i.test(all)){
+        return /talent|passive/i.test(tag+' '+type)?'memospriteTalent':'memospriteSkill';
+      }
+      if(/elation\s*skill|elationSkill|joyskill/i.test(all)||/^(Elation|Joy)$/i.test(type))return 'elationSkill';
+      const enhanced=/enhanc/i.test(all);
+      if(/basic|normal/i.test(tag)||type==='Normal')return enhanced?'enhancedBasic':'basic';
+      if(/ultimate|ultra/i.test(tag)||type==='Ultra')return enhanced?'enhancedUltimate':'ultimate';
+      if(/follow.?up/i.test(tag))return 'followUp';
+      if(/talent|passive/i.test(tag)||type==='Talent')return /follow.?up/i.test(abilityClean(skill.desc))?'followUp':'talent';
+      if(/skill/i.test(tag)||type==='BPSkill')return enhanced?'enhancedSkill':'skill';
+      return 'other';
+    }
+    function abilityCollect(detail){
+      const out=[],seen=new Set();
+      function walk(node,context='',depth=0){
+        if(!node||typeof node!=='object'||depth>9)return;
+        if(typeof node.name==='string'&&typeof node.desc==='string'&&node.level&&typeof node.level==='object'){
+          const cat=abilityCategory(node,context);
+          if(!cat)return;
+          const id=String(node.id||node.name)+'|'+cat+'|'+node.name;
+          if(!seen.has(id)){seen.add(id);out.push({key:'data-'+out.length,cat,skill:node});}
+          return;
+        }
+        Object.entries(node).forEach(([key,value])=>{
+          if(value&&typeof value==='object')walk(value,context+' '+key,depth+1);
+        });
+      }
+      walk(detail.skills);
+      walk(detail.enhanced,'enhanced');
+      walk(detail.memosprite,'memosprite');
+      walk(detail.unique,'special');
+      return out;
+    }
+    function abilityTraceType(cat){
+      return ({enhancedBasic:'basic',enhancedSkill:'skill',enhancedUltimate:'ultimate',followUp:'talent'})[cat]||cat;
+    }
+    function abilityTraceLevel(entry,detail,rank){
+      const type=abilityTraceType(entry.cat),levels=Object.keys(entry.skill.level).map(Number).filter(x=>Number.isInteger(x)&&x>0).sort((a,b)=>a-b);
+      if(!levels.length)return {levels:[],level:0,uncertain:true};
+      const base=['basic','memospriteSkill','memospriteTalent'].includes(type)?6:10;
+      const patterns={basic:'Basic\\s*(?:ATK|Attack)',skill:'Skill',ultimate:'Ultimate',talent:'Talent',elationSkill:'Elation\\s*Skill',memospriteSkill:'Memosprite\\s*Skill',memospriteTalent:'Memosprite\\s*Talent'};
+      let bonus=0,uncertain=false;
+      for(let i=1;i<=rank;i++){
+        const eidolon=detail.ranks?.[i];if(!eidolon){uncertain=true;continue;}
+        const desc=abilityClean(eidolon.desc);
+        const upgrades=[...desc.matchAll(/(Memosprite\s*(?:Skill|Talent)|Elation\s*Skill|Basic\s*(?:ATK|Attack)|Skill|Ultimate|Talent)\s*(?:Lv\.?|Level)\s*\+\s*(\d+)/gi)];
+        if(patterns[type])bonus+=upgrades.filter(match=>new RegExp('^'+patterns[type]+'$','i').test(match[1])).reduce((sum,m)=>sum+Number(m[2]),0);
+        if((i===3||i===5)&&!upgrades.length)uncertain=true;
+      }
+      if(type==='other')uncertain=true;
+      const target=base+bonus;
+      const level=levels.filter(x=>x<=target).at(-1)||levels[0];
+      return {levels,level,uncertain};
+    }
+    function abilityComponents(entry,level){
+      const skill=entry.skill,params=skill.level?.[level]?.param_list;
+      if(!Array.isArray(params))return [];
+      const desc=abilityClean(skill.desc);
+      const results=[];
+      // A component is recognized only when the percentage is explicitly tied to damage,
+      // not to a buff, bonus, toughness, healing, probability or a duration.
+      const pattern=/(?:deal(?:s|ing|t)?|inflict(?:s|ing)?|receiv(?:e|es|ing))\s+([^.;!]{0,145}?)\b(?:DMG|Damage)\s+(?:equal to|of)\s+((?:#\d+\[[if]\d*\]|\d+(?:\.\d+)?))\s*%\s*(?:of\s+([^.;!,\n]{0,100}))?/gi;
+      for(const clause of desc.split(/\s+(?=(?:and\s+)?(?:deal(?:s|ing)?|inflict(?:s|ing)?)\s+)/i))for(const match of clause.matchAll(pattern)){
+        const prefix=match[1].trim(),scale=match[3]||'',p=match[2];
+        let amount=p.startsWith('#')?Number(params[Number(p.match(/\d+/)[0])-1])*100:Number(p);
+        if(!Number.isFinite(amount)||amount<=0)continue;
+        let mode='direct',stat='';
+        if(/elation/i.test(prefix))mode='elation';
+        else if(/true/i.test(prefix)){if(!/original|source|damage dealt|DMG dealt/i.test(scale))continue;mode='true';}
+        else if(/super\s*break|break\s*$/i.test(prefix))continue;
+        else if(/DoT|damage over time|wind shear|shock|burn|bleed/i.test(prefix))mode='dot';
+        if(mode==='direct'||mode==='dot'){
+          if(/\b(?:enemy|target)(?:'s|’s)\s+max\s*hp/i.test(scale))continue;
+          if(/\b(?:ATK|Attack)\b/i.test(scale))stat='ATK';
+          else if(/\b(?:Max\s*HP|HP\s*Max)\b/i.test(scale))stat='Max HP';
+          else if(/\b(?:DEF|Defense|Defence)\b/i.test(scale))stat='DEF';
+          else continue;
+        }
+        if(mode==='elation'&&scale&&!/elation|punchline/i.test(scale))continue;
+        if(mode==='dot'&&!stat)continue;
+        const target=/adjacent/i.test(prefix+' '+scale)?'Adjacent target':/all enemies/i.test(prefix+' '+scale)?'All enemies (per target)':/bounce|random enemy/i.test(prefix+' '+scale)?'Per bounce / hit':'Selected target / hit';
+        results.push({mode,stat,amount:Number(amount.toFixed(6)),label:target+' · '+mode.replace('dot','DoT')+' · '+Number(amount.toFixed(4))+'%'+(stat?' '+stat:'')});
+      }
+      return results;
+    }
+    function abilityFallback(unit){
+      const path=damagePaths.get(unit);
+      const list=['basic','skill','ultimate','talent'];
+      if(path==='Elation')list.push('elationSkill');
+      if(path==='Remembrance')list.push('memospriteSkill','memospriteTalent');
+      list.push('enhancedBasic','enhancedSkill','enhancedUltimate','followUp');
+      return list;
+    }
+    function abilitySetOptions(unit,entries=null){
+      const old=damageAbility.value;
+      damageAbility.replaceChildren(new Option('Custom / manual','manual'));
+      if(unit==='Evanescia'){
+        ['basic','skill','ultimate','elationSkill'].forEach(cat=>damageAbility.add(new Option(abilityLabels[cat],cat)));
+      }else if(entries?.length){
+        entries.forEach(entry=>damageAbility.add(new Option(abilityLabels[entry.cat]+' · '+abilityClean(entry.skill.name),entry.key)));
+      }else if(unit){
+        abilityFallback(unit).forEach(cat=>damageAbility.add(new Option(abilityLabels[cat]+' (manual)',cat)));
+      }
+      if(Array.from(damageAbility.options).some(o=>o.value===old))damageAbility.value=old;
+    }
+    async function abilityLoadIndex(){
+      if(!abilityIndexPromise)abilityIndexPromise=(async()=>{
+        const manifest=await monsterFetch('/manifest.json'),version=manifest?.hsr?.live;
+        if(typeof version!=='string'||!/^\d+(\.\d+)+$/.test(version))throw Error('Invalid data version');
+        const index=await monsterFetch('/hsr/'+version+'/character.json');
+        if(!index||!Object.keys(index).length)throw Error('Empty character index');
+        return {version,index};
+      })().catch(error=>{abilityIndexPromise=null;throw error;});
+      return abilityIndexPromise;
+    }
+    async function abilityLoadUnit(){
+      const unit=damageUnitSelects[0].value,request=++abilitySelectionRequest;
+      abilityUnit=unit;abilityDetails=null;abilityEntries=new Map();
+      abilitySetOptions(unit);
+      damageAbility.value='manual';
+      abilityById('status').textContent='';
+      abilityById('retry').hidden=true;
+      abilityById('variant-wrap').hidden=true;
+      abilityById('variant').replaceChildren();
+      damageAbilityUI(false);
+      if(!unit||unit==='Other unit'||unit==='Evanescia')return;
+      abilityById('status').textContent='Loading character abilities…';
+      try{
+        const {version,index}=await abilityLoadIndex();
+        if(request!==abilitySelectionRequest)return;
+        const matches=abilityFindCharacters(index,unit,damagePaths.get(unit));
+        if(!matches.length)throw Error('No matching character');
+        const selector=abilityById('variant');
+        matches.forEach(([id,x])=>selector.add(new Option(abilityClean(x.en)+' · '+(abilityPathCodes[x.baseType]||x.baseType||'')+' · #'+id,id)));
+        abilityById('variant-wrap').hidden=matches.length<2;
+        await abilityLoadDetail(version,matches[0][0],request);
+      }catch(error){
+        if(request!==abilitySelectionRequest)return;
+        abilityById('status').textContent='Character data unavailable or unmatched. Manual ability selection is available.';
+        abilityById('retry').hidden=false;
+      }
+    }
+    async function abilityLoadDetail(version,id,request){
+      const key=version+'/'+id;
+      let detail=abilityCatalogCache.get(key);
+      if(!detail){detail=await monsterFetch('/hsr/'+version+'/en/character/'+id+'.json');abilityCatalogCache.set(key,detail);}
+      if(request!==abilitySelectionRequest)return;
+      const entries=abilityCollect(detail);
+      if(!entries.length)throw Error('No ability records');
+      abilityDetails=detail;abilityEntries=new Map(entries.map(x=>[x.key,x]));
+      abilitySetOptions(abilityUnit,entries);
+      damageAbility.value='manual';
+      abilityById('status').textContent=entries.length+' abilities · Live '+version+' · Nanoka';
+      abilityById('retry').hidden=true;
+      damageAbilityUI(false);
+    }
+    function abilityGenericUI(switchFormula=false,resetComponent=false){
+      const selected=damageAbility.value,entry=abilityEntries.get(selected),help=document.getElementById('damage-ability-help');
+      const group=abilityById('data-options'),component=abilityById('component'),levelSelector=abilityById('level');
+      group.hidden=!entry;
+      if(selected==='manual'){help.textContent='Choose an ability or enter a custom multiplier.';return;}
+      if(!entry){
+        if(switchFormula){document.getElementById('damage-mode').value=selected==='elationSkill'?'elation':'direct';document.getElementById('damage-skill').value='';}
+        help.textContent='Manual ability: enter the multiplier and select the relevant damage formula.';
+        return;
+      }
+      const rank=Number(damageGearSelects[0].eidolon.value)||0,trace=abilityTraceLevel(entry,abilityDetails,rank);
+      const oldLevel=resetComponent?'auto':levelSelector.value;
+      levelSelector.replaceChildren(new Option('Automatic · Lv. '+trace.level,'auto'));
+      trace.levels.forEach(l=>levelSelector.add(new Option('Lv. '+l,String(l))));
+      if(Array.from(levelSelector.options).some(o=>o.value===oldLevel))levelSelector.value=oldLevel;
+      const level=levelSelector.value==='auto'?trace.level:Number(levelSelector.value),items=abilityComponents(entry,level);
+      const prior=resetComponent?'':component.value;
+      component.replaceChildren(new Option('Manual / select damage component',''));
+      items.forEach((x,i)=>component.add(new Option(x.label,String(i))));
+      if(items.length===1&&resetComponent&&!trace.uncertain)component.value='0';
+      else if(prior!==''&&items[Number(prior)])component.value=prior;
+      else if(items.length===1&&!trace.uncertain&&!switchFormula)component.value='0';
+      const chosen=component.value===''?null:items[Number(component.value)];
+      const mode=document.getElementById('damage-mode');
+      if(chosen){
+        if(switchFormula)mode.value=chosen.mode;
+        if(mode.value===chosen.mode){
+          if(chosen.mode==='true')document.getElementById('damage-true-rate').value=String(chosen.amount);
+          else document.getElementById('damage-skill').value=String(chosen.amount);
+          if(chosen.stat)document.getElementById('damage-scaling').value=chosen.stat;
+          if(chosen.mode==='dot')document.getElementById('damage-dot-base').value='stat';
+        }
+      }else if(switchFormula){
+        mode.value=entry.cat==='elationSkill'?'elation':'direct';
+        document.getElementById('damage-skill').value='';
+      }
+      help.textContent=abilityClean(entry.skill.name)+' · Lv. '+level+(trace.uncertain?' (verify trace level)':'')+'. '+(chosen?'Selected base damage component only. Adjust hit count, target, conditional effects or multiplier manually if needed.':items.length?'Choose the applicable damage component.':'No unambiguous supported damage multiplier; use manual inputs for this ability.');
+    }
+    abilityById('retry').addEventListener('click',abilityLoadUnit);
+    abilityById('variant').addEventListener('change',async()=>{
+      const request=++abilitySelectionRequest;
+      abilityDetails=null;abilityEntries=new Map();abilitySetOptions(abilityUnit);damageAbility.value='manual';damageAbilityUI(false);
+      abilityById('status').textContent='Loading character variant…';
+      try{const {version}=await abilityLoadIndex();if(request===abilitySelectionRequest)await abilityLoadDetail(version,abilityById('variant').value,request);}
+      catch(error){if(request===abilitySelectionRequest){abilityById('status').textContent='Could not load this variant. Retry or use manual mode.';abilityById('retry').hidden=false;}}
+    });
+    abilityById('level').addEventListener('change',()=>damageAbilityUI(true,false));
+    abilityById('component').addEventListener('change',()=>damageAbilityUI(true,false));
+
     function damageAbilityUI(switchFormula=false,resetBounce=false){
       const ability=damageAbility.value,unit=damageUnitSelects[0].value;
       const eva=unit==='Evanescia',auto=eva&&ability!=='manual';
       const mode=document.getElementById('damage-mode');
       const wanted=ability==='elationSkill'?'elation':'direct';
-      if(switchFormula&&ability!=='manual')mode.value=wanted;
+      if(eva&&switchFormula&&ability!=='manual')mode.value=wanted;
       const relevant=auto&&mode.value===wanted;
       const opts=document.getElementById('damage-eva-ability-options');
       opts.hidden=!relevant||!['skill','ultimate'].includes(ability);
@@ -3703,13 +3937,14 @@ html.update-dialog-open { overflow: hidden; }
       else if(Number(bounce.value)>max)bounce.value=String(max);
       document.getElementById('damage-eva-bounce-help').textContent=max+' possible bounces across all enemies. Enter only how many land on the selected enemy.';
       const help=document.getElementById('damage-ability-help');
-      if(relevant){
+      if(!eva){abilityGenericUI(switchFormula,resetBounce);}
+      else if(relevant){
+        abilityById('data-options').hidden=true;
         const m=damageEvaMultiplier(ability,rank,document.getElementById('damage-eva-skill-target').value==='adjacent',Number(bounce.value));
         if(Number.isFinite(m))document.getElementById('damage-skill').value=String(m);
         if(wanted==='direct')document.getElementById('damage-scaling').value='ATK';
         help.textContent='Evanescia · '+(ability==='elationSkill'?'Elation Skill':ability==='basic'?'Basic Attack':ability==='skill'?'Skill':'Ultimate')+' · '+m+'% base multiplier at max trace level for E'+rank+'. Includes selected Ultimate bounces only; separate Talent/Elation damage is not included. Multiplier remains editable.';
-      }else if(ability!=='manual')help.textContent='Ability selected. Enter a verified multiplier for the selected unit or separate damage component.';
-      else help.textContent='Choose an ability to select its damage formula. Evanescia has automatic base multipliers; other units use the editable multiplier.';
+      }else{abilityById('data-options').hidden=true;help.textContent='Choose an ability or enter a custom multiplier.';}
       if(switchFormula)damageModeUI(true);else damageRefreshEffectSources();
       damageResult.classList.remove('show');
     }
@@ -3721,7 +3956,7 @@ html.update-dialog-open { overflow: hidden; }
     document.getElementById('damage-dot-base').addEventListener('change',()=>damageModeUI());
     damageForm.addEventListener('reset',()=>queueMicrotask(()=>damageModeUI(true)));
     damageModeUI();
-    damageAbilityUI(false);
+    abilityLoadUnit();
     damageForm.addEventListener('submit',updateDamageResult);
     damageForm.addEventListener('input',() => { damageResult.classList.remove('show'); damageError.textContent=''; });
     damageForm.addEventListener('reset',() => { damageResult.classList.remove('show'); damageError.textContent=''; });
