@@ -933,6 +933,7 @@ html.update-dialog-open { overflow: hidden; }
 
 #damage-page [hidden]{display:none!important}
 #damage-mode{width:100%}
+#damage-combined-custom label,#damage-combined-eva label:has(input[type=checkbox]){display:flex;align-items:center;gap:8px} #damage-combined-custom input[type=checkbox],#damage-combined-eva input[type=checkbox]{width:auto;flex:none;margin:0}
 </style>
 </head>
 <body>
@@ -997,7 +998,7 @@ html.update-dialog-open { overflow: hidden; }
           <span class="arrow" aria-hidden="true">›</span>
         </button>
       </div>
-      <p class="version-number">Current Version: v2.0.7</p>
+      <p class="version-number">Current Version: v2.0.8</p>
     </section>
 
     <section class="panel hidden" id="effective-page" aria-labelledby="effective-title">
@@ -1275,7 +1276,7 @@ html.update-dialog-open { overflow: hidden; }
   <div class="topline"><button class="back" type="button" data-home>← Menu</button><h2 id="damage-title">Damage Calculator</h2></div>
   <p class="description">Calculate a damage component against one enemy. Enter stats and percentages (50 means 50%). Exclude any effects you enter separately below.</p>
   <form id="damage-form" novalidate>
-    <fieldset class="damage-group"><legend>Damage type</legend><label for="damage-mode">Calculation formula</label><select id="damage-mode"><option value="direct">Direct Damage</option><option value="true">True Damage</option><option value="elation">Elation Damage</option><option value="superbreak">Super Break Damage</option><option value="break">Weakness Break Damage</option><option value="dot">Damage over Time (DoT)</option><option value="breakdot">Break DoT / delayed Break Damage</option></select><p id="damage-mode-help" class="damage-team-help" aria-live="polite"></p></fieldset>
+    <fieldset class="damage-group"><legend>Damage type</legend><label for="damage-mode">Calculation formula</label><select id="damage-mode"><option value="direct">Direct Damage</option><option value="combined">Combined Damage (multiple types)</option><option value="true">True Damage</option><option value="elation">Elation Damage</option><option value="superbreak">Super Break Damage</option><option value="break">Weakness Break Damage</option><option value="dot">Damage over Time (DoT)</option><option value="breakdot">Break DoT / delayed Break Damage</option></select><p id="damage-mode-help" class="damage-team-help" aria-live="polite"></p><div id="damage-combined-options" hidden><label for="damage-combined-recipe">Damage combination</label><select id="damage-combined-recipe"><option value="direct,elation">Direct + Elation</option><option value="direct,true">Direct + True</option><option value="direct,break,superbreak">Direct + Weakness Break + Super Break</option><option value="direct,break">Direct + Weakness Break</option><option value="direct,superbreak">Direct + Super Break</option><option value="elation,true">Elation + True</option><option value="custom">Custom combination</option></select><div id="damage-combined-custom" class="damage-fields" hidden><label><input type="checkbox" data-combined-part="direct" checked> Direct</label><label><input type="checkbox" data-combined-part="elation" checked> Elation</label><label><input type="checkbox" data-combined-part="true"> True</label><label><input type="checkbox" data-combined-part="break"> Weakness Break</label><label><input type="checkbox" data-combined-part="superbreak"> Super Break</label></div><p class="damage-team-help">Selected parts are for the same enemy. Include Break or Super Break only if the attack actually triggers them. True Damage is added once, using resolved damage as its source.</p></div></fieldset>
     <fieldset class="damage-group damage-team-builder">
       <legend>Unit &amp; Team</legend>
       <label for="damage-team-preset">Team setup</label>
@@ -1302,20 +1303,21 @@ html.update-dialog-open { overflow: hidden; }
 <div id="damage-ability-data-options" class="damage-fields" hidden><div><label for="damage-ability-level">Trace level</label><select id="damage-ability-level"><option value="auto">Automatic</option></select></div><div><label for="damage-ability-component">Damage component</label><select id="damage-ability-component"><option value="">Manual</option></select></div></div>
 <p id="damage-ability-help" class="damage-team-help" aria-live="polite">Choose an ability or enter a custom multiplier.</p>
     </fieldset>
-    <div class="damage-layout"><fieldset class="damage-group"><legend>Unit stats &amp; damage scaling</legend><div class="damage-fields"><div data-damage-modes="direct dot"><label for="damage-scaling">Scaling attribute</label><select id="damage-scaling"><option>ATK</option><option>Max HP</option><option>DEF</option><option>Other</option></select><small>Choose the stat listed in the attack description.</small></div>
+    <fieldset id="damage-combined-ability" class="damage-group" hidden><legend>Combined ability components</legend><div id="damage-combined-detected" class="damage-fields" hidden></div><div id="damage-combined-eva" class="damage-fields" hidden><div><label><input id="damage-combined-certified" type="checkbox" checked> Certified Banger active (Talent)</label><small>Includes Skill/Ultimate Elation damage if active; Ultimate uses at least 480 effective points.</small></div><div><label><input id="damage-combined-faces" type="checkbox"> Empowered Ultimate (Faces of Elation)</label><small>Enable only when the 75% multiplier increase is ready.</small></div><div><label for="damage-combined-bounce-procs">Ultimate extra Elation hits on selected enemy</label><input id="damage-combined-bounce-procs" type="number" min="0" max="9" step="1" value="1" required><small>Defaults to once if any bounce hits; editable if the actual hit behavior differs.</small></div></div><p class="damage-team-help" id="damage-combined-help">Set the total multiplier for each selected type. Use the detected component counts to calculate known ability damage, or enter totals manually.</p></fieldset>
+<div class="damage-layout"><fieldset class="damage-group"><legend>Unit stats &amp; damage scaling</legend><div class="damage-fields"><div data-damage-modes="direct dot"><label for="damage-scaling">Scaling attribute</label><select id="damage-scaling"><option>ATK</option><option>Max HP</option><option>DEF</option><option>Other</option></select><small>Choose the stat listed in the attack description.</small></div>
 <div data-damage-modes="direct dot"><label for="damage-stat">Starting scaling stat</label><input id="damage-stat" type="number" value="3000" min="0" step="any" required><small>Include existing bonuses only if they are not also entered as an extra effect.</small></div>
 <div data-damage-modes="direct dot"><label for="damage-base-stat">Base scaling stat (optional)</label><input id="damage-base-stat" type="number" value="0" min="0" step="any" required><small>Character + Light Cone base ATK, HP or DEF. Needed only for additional percentage scaling-stat bonuses.</small></div>
-<div data-damage-modes="direct dot elation"><label for="damage-skill">Skill multiplier (%)</label><input id="damage-skill" type="number" value="100" min="0" step="any" required><small>Use the total scaling for one hit or damage component.</small></div>
+<div data-damage-modes="direct dot elation"><label for="damage-skill" id="damage-skill-label">Skill multiplier (%)</label><input id="damage-skill" type="number" value="100" min="0" step="any" required><small>Use the total scaling for one hit or damage component.</small></div>
 <div data-damage-modes="direct dot"><label for="damage-extra">Extra base damage</label><input id="damage-extra" type="number" value="0" min="0" step="any" required><small>Additional raw damage before multipliers; also supports mixed scaling.</small></div>
 <div data-damage-modes="direct dot elation break superbreak breakdot"><label for="damage-level">Attacker level</label><input id="damage-level" type="number" value="80" min="1" max="100" step="1" required></div>
 <div data-damage-modes="direct elation"><label for="damage-crit-rate">CRIT Rate (%)</label><input id="damage-crit-rate" type="number" value="50" min="0" step="any" required><small>Effective CR is capped at 100%.</small></div>
 <div data-damage-modes="direct elation"><label for="damage-crit-dmg">CRIT DMG (%)</label><input id="damage-crit-dmg" type="number" value="100" min="0" step="any" required></div>
 <div data-damage-modes="direct dot"><label for="damage-bonus">Total DMG Bonus (%)</label><input id="damage-bonus" type="number" value="0" min="-100" step="any" required><small>Exclude bonuses added separately in the effect section.</small></div>
 <div data-damage-modes="true"><label for="damage-true-source">Source damage (final, after mitigation)</label><input id="damage-true-source" type="number" value="100000" min="0"  step="any" required></div>
-<div data-damage-modes="true"><label for="damage-true-rate">Manual True damage ratio (%) — exclude selected presets</label><input id="damage-true-rate" type="number" value="0" min="0"  step="any" required></div>
+<div data-combined-only="true" hidden><label for="damage-combined-true-source">True Damage source</label><select id="damage-combined-true-source"><option value="direct">Resolved Direct Damage</option><option value="elation">Resolved Elation Damage</option><option value="all">All selected non-True components</option><option value="manual">Manual resolved source</option></select><small>Choose only the damage eligible for the True Damage trigger.</small></div><div data-damage-modes="true"><label for="damage-true-rate">Manual True damage ratio (%) — exclude selected presets</label><input id="damage-true-rate" type="number" value="0" min="0"  step="any" required></div>
 <div data-damage-modes="true"><label for="damage-true-flat">Fixed true damage</label><input id="damage-true-flat" type="number" value="0" min="0"  step="any" required></div>
 <div data-damage-modes="elation break superbreak breakdot"><label for="damage-level-base">Level multiplier override (optional)</label><input id="damage-level-base" type="number" value="" min="0"  step="any" ><small>Levels 1–80 are built in; level 90 is approximate. Enter a verified multiplier for other levels.</small></div>
-<div data-damage-modes="elation"><label for="damage-elation">Total Elation (%)</label><input id="damage-elation" type="number" value="100" min="-100"  step="any" required></div>
+<div data-combined-only="elation" hidden><label for="damage-combined-elation">Combined Elation multiplier (%)</label><input id="damage-combined-elation" type="number" value="0" min="0" step="any" required><small>Sum of Elation multipliers landing on the selected enemy.</small></div><div data-damage-modes="elation"><label for="damage-elation">Total Elation (%)</label><input id="damage-elation" type="number" value="100" min="-100"  step="any" required></div>
 <div data-damage-modes="elation"><label for="damage-merrymaking">Total Merrymaking (%)</label><input id="damage-merrymaking" type="number" value="0" min="-100"  step="any" required></div>
 <div data-damage-modes="elation"><label for="damage-punchline">Effective Punchline for this hit</label><input id="damage-punchline" type="number" value="0" min="0"  step="any" required><small>Include applicable certified stacks / conversions for this hit only.</small></div>
 <div data-damage-modes="break superbreak breakdot"><label for="damage-break-effect">Break Effect (%)</label><input id="damage-break-effect" type="number" value="100" min="-100"  step="any" required></div>
@@ -1392,7 +1394,7 @@ html.update-dialog-open { overflow: hidden; }
           <div><label>Source unit<select data-field="unit"></select></label></div>
           <div class="damage-effect-name"><label>Effect name (optional)<input data-field="name" type="text" maxlength="100" placeholder="Effect or condition"></label></div>
           <div><label>Modifier<select data-field="modifier"></select></label></div>
-          <div><label>Additional value<input data-field="value" type="number" value="0" step="any" required></label></div>
+          <div data-field="scope-wrap" hidden><label>Apply to<select data-field="scope"><option value="all">All compatible components</option><option value="direct">Direct only</option><option value="elation">Elation only</option><option value="true">True only</option><option value="break">Weakness Break only</option><option value="superbreak">Super Break only</option></select></label></div><div><label>Additional value<input data-field="value" type="number" value="0" step="any" required></label></div>
           <div data-field="rank-wrap" hidden><label>Required Eidolon<select data-field="rank"><option value="1">E1</option><option value="2">E2</option><option value="3">E3</option><option value="4">E4</option><option value="5">E5</option><option value="6">E6</option></select></label></div>
           <div class="damage-effect-state"><label><input data-field="enabled" type="checkbox" checked> Active</label><button class="damage-effect-remove" type="button" data-field="remove">Remove</button></div>
           <p class="damage-effect-status" data-field="status" aria-live="polite"></p>
@@ -1405,7 +1407,7 @@ html.update-dialog-open { overflow: hidden; }
   <div class="result" id="damage-result" aria-live="polite">
     <p class="damage-team-result" id="damage-team-summary" hidden></p>
     <p class="damage-team-result" id="damage-hp-share" hidden></p><div class="damage-results-grid"><div class="damage-metric"><div class="result-label">Non-CRIT DMG</div><div class="result-value" id="damage-noncrit">—</div></div><div class="damage-metric"><div class="result-label">CRIT DMG</div><div class="result-value" id="damage-critical">—</div></div><div class="damage-metric primary"><div class="result-label">Average DMG</div><div class="result-value" id="damage-average">—</div></div></div>
-    <p id="damage-mode-breakdown" class="damage-team-help"></p><div id="damage-status-result" class="damage-team-help" hidden></div><details id="damage-factor-details" class="damage-breakdown"><summary>Damage multiplier breakdown</summary><dl class="damage-multipliers"><div><dt>Effective scaling stat</dt><dd id="damage-final-stat">—</dd></div><div><dt>Effective skill multiplier</dt><dd id="damage-final-skill">—</dd></div><div><dt>Effective CRIT DMG</dt><dd id="damage-final-cd">—</dd></div><div><dt>Scaled base damage</dt><dd id="damage-base">—</dd></div><div><dt>DMG Bonus</dt><dd id="damage-bonus-mult">—</dd></div><div><dt>DEF multiplier</dt><dd id="damage-def-mult">—</dd></div><div><dt>Effective RES</dt><dd id="damage-effective-res">—</dd></div><div><dt>RES multiplier</dt><dd id="damage-res-mult">—</dd></div><div><dt>Vulnerability</dt><dd id="damage-vuln-mult">—</dd></div><div><dt>Toughness</dt><dd id="damage-tough-mult">—</dd></div><div><dt>Independent damage multiplier</dt><dd id="damage-independent-mult">—</dd></div><div><dt>Other reduction</dt><dd id="damage-reduction-mult">—</dd></div><div><dt>Effective CRIT Rate</dt><dd id="damage-effective-cr">—</dd></div><div><dt>Average CRIT factor</dt><dd id="damage-crit-mult">—</dd></div></dl></details>
+    <div id="damage-combined-result" class="damage-team-help" hidden></div><p id="damage-mode-breakdown" class="damage-team-help"></p><div id="damage-status-result" class="damage-team-help" hidden></div><details id="damage-factor-details" class="damage-breakdown"><summary>Damage multiplier breakdown</summary><dl class="damage-multipliers"><div><dt>Effective scaling stat</dt><dd id="damage-final-stat">—</dd></div><div><dt>Effective skill multiplier</dt><dd id="damage-final-skill">—</dd></div><div><dt>Effective CRIT DMG</dt><dd id="damage-final-cd">—</dd></div><div><dt>Scaled base damage</dt><dd id="damage-base">—</dd></div><div><dt>DMG Bonus</dt><dd id="damage-bonus-mult">—</dd></div><div><dt>DEF multiplier</dt><dd id="damage-def-mult">—</dd></div><div><dt>Effective RES</dt><dd id="damage-effective-res">—</dd></div><div><dt>RES multiplier</dt><dd id="damage-res-mult">—</dd></div><div><dt>Vulnerability</dt><dd id="damage-vuln-mult">—</dd></div><div><dt>Toughness</dt><dd id="damage-tough-mult">—</dd></div><div><dt>Independent damage multiplier</dt><dd id="damage-independent-mult">—</dd></div><div><dt>Other reduction</dt><dd id="damage-reduction-mult">—</dd></div><div><dt>Effective CRIT Rate</dt><dd id="damage-effective-cr">—</dd></div><div><dt>Average CRIT factor</dt><dd id="damage-crit-mult">—</dd></div></dl></details>
     <details class="damage-breakdown" id="damage-applied-details" hidden><summary id="damage-applied-title">Applied extra effects</summary><ul class="damage-effect-results" id="damage-applied-effects"></ul></details>
   </div>
   <p class="damage-reference">Calculates selected damage components and situational Eidolon effects. Extra components use the same enemy and selected hit modifiers; combined estimates are shown separately. Resource and turn effects are reported, not simulated. For mixed scaling, enter the second scaled component as extra base damage. References: <a href="https://www.prydwen.gg/star-rail/guides/damage-formula" target="_blank" rel="noopener noreferrer">Direct damage</a> · <a href="https://wikiwiki.jp/star-rail/%E3%83%80%E3%83%A1%E3%83%BC%E3%82%B8%E8%A8%88%E7%AE%97%E5%BC%8F" target="_blank" rel="noopener noreferrer">Break, DoT and Elation formulas</a>.</p>
@@ -2525,7 +2527,7 @@ html.update-dialog-open { overflow: hidden; }
 
 
   <div class="changelog-entry">
-    <h3>v2.0.7 <span class="latest-version">Latest</span></h3><ul><li>Added live character-specific ability lists and trace-level controls from Nanoka.</li><li>Added automatic supported damage component multipliers, including enhanced abilities, follow-up attacks and memosprites when available.</li><li>Retained manual inputs for conditional or unsupported damage mechanics.</li></ul></div><div class="changelog-entry"><h3>v2.0.6</h3><ul><li>Added the Evanescia, Yao Guang, Pearl and Aeon ★ Aha team preset with Evanescia as DPS.</li><li>Added Basic Attack, Skill, Ultimate and Elation Skill selections with automatic Evanescia trace multipliers.</li><li>Added Ultimate bounce and Skill target controls, including Eidolon trace-level increases.</li></ul></div><div class="changelog-entry"><h3>v2.0.5</h3><ul><li>Added state-dependent Eidolon calculations for HP loss, CRIT overflow, Speed scaling, Punchline, RES and DoT triggers.</li><li>Added separate damage components and additional hit estimates, plus reported resource and timing effects.</li><li>Updated the Buff and Debuff Compendium with the new calculation options.</li><li>Removed two unverified imported character entries.</li></ul></div><div class="changelog-entry"><h3>v2.0.4</h3><ul><li>Reviewed all six Eidolons across the 96-character v4.8 roster.</li><li>Expanded the searchable Compendium and calculator with 350 classified Eidolon modifier entries, linked to each character source.</li><li>Added SPD and action advance reporting, plus mode-specific Elation, True DMG and Break effect presets.</li><li>Documented variable and special-timing effects separately.</li></ul></div><div class="changelog-entry"><h3>v2.0.3</h3>
+    <h3>v2.0.8 <span class="latest-version">Latest</span></h3><ul><li>Added configurable combined damage calculations for Direct, Elation, True, Weakness Break and Super Break.</li><li>Added automatic Evanescia Talent Elation components, Ultimate bounce handling and optional empowered Ultimate.</li><li>Added individual damage breakdowns and component-specific effect targeting.</li></ul></div><div class="changelog-entry"><h3>v2.0.7</h3><ul><li>Added live character-specific ability lists and trace-level controls from Nanoka.</li><li>Added automatic supported damage component multipliers, including enhanced abilities, follow-up attacks and memosprites when available.</li><li>Retained manual inputs for conditional or unsupported damage mechanics.</li></ul></div><div class="changelog-entry"><h3>v2.0.6</h3><ul><li>Added the Evanescia, Yao Guang, Pearl and Aeon ★ Aha team preset with Evanescia as DPS.</li><li>Added Basic Attack, Skill, Ultimate and Elation Skill selections with automatic Evanescia trace multipliers.</li><li>Added Ultimate bounce and Skill target controls, including Eidolon trace-level increases.</li></ul></div><div class="changelog-entry"><h3>v2.0.5</h3><ul><li>Added state-dependent Eidolon calculations for HP loss, CRIT overflow, Speed scaling, Punchline, RES and DoT triggers.</li><li>Added separate damage components and additional hit estimates, plus reported resource and timing effects.</li><li>Updated the Buff and Debuff Compendium with the new calculation options.</li><li>Removed two unverified imported character entries.</li></ul></div><div class="changelog-entry"><h3>v2.0.4</h3><ul><li>Reviewed all six Eidolons across the 96-character v4.8 roster.</li><li>Expanded the searchable Compendium and calculator with 350 classified Eidolon modifier entries, linked to each character source.</li><li>Added SPD and action advance reporting, plus mode-specific Elation, True DMG and Break effect presets.</li><li>Documented variable and special-timing effects separately.</li></ul></div><div class="changelog-entry"><h3>v2.0.3</h3>
     <ul>
       <li>Added separate Direct, True, Elation, Weakness Break, Super Break, DoT and Break DoT damage formulas.</li>
       <li>Added formula-specific inputs, level scaling, toughness conversion, and damage breakdowns.</li>
@@ -2701,7 +2703,7 @@ html.update-dialog-open { overflow: hidden; }
   © HoYoverse. All rights reserved.<br>
   This is an unofficial fan-made website and is not
   affiliated with or endorsed by HoYoverse.<br><br>
-  <span id="footer-version">Current Version: v2.0.7</span>
+  <span id="footer-version">Current Version: v2.0.8</span>
 </footer>
   </main>
 
@@ -2838,7 +2840,9 @@ html.update-dialog-open { overflow: hidden; }
     // Level scaling for Break and Elation; unverified levels require an explicit override.
     const damageLevelTable=[54,58,62,67.5264,70.5094,73.5228,76.5660,79.6385,82.7395,85.8684,91.4944,97.0680,102.5892,108.0579,113.4743,118.8383,124.1499,129.4091,134.6159,139.7703,149.3323,158.8011,168.1768,177.4594,186.6489,195.7452,204.7484,213.6585,222.4754,231.1992,246.4276,261.1810,275.4733,289.3179,302.7275,315.7144,328.2905,340.4671,352.2554,363.6658,408.1240,451.7883,494.6798,536.8188,578.2249,618.9172,658.9138,698.2325,736.8905,774.9041,871.0599,964.8705,1056.4206,1145.7910,1233.0585,1318.2965,1401.5750,1482.9608,1562.5178,1640.3068,1752.3215,1861.9011,1969.1242,2074.0659,2176.7983,2277.3904,2375.9085,2472.4160,2566.9739,2659.6406,2780.3044,2898.6022,3014.6029,3128.3729,3239.9758,3349.4730,3456.9236,3562.3843,3665.9099,3767.5533];
     function damageModeValue(){return document.getElementById('damage-mode').value;}
+    function damageCombinedParts(){return Array.from(document.querySelectorAll("[data-combined-part]:checked"),x=>x.dataset.combinedPart);}
     function damageModeAllows(key,mode=damageModeValue()){
+      if(mode==="combined")return damageCombinedParts().some(part=>damageModeAllows(key,part));
       const common=['defReduction','defIgnore','resPen','vuln','independent','reduction'];
       const auxiliary=['spdPercent','spdFlat','actionAdvance','speedInheritance','energyRegen','effectRes','healing','healingReceived','allyDmgReduction','enemySpdReduction','enemyAtkReduction','enemyEffectResReduction','enemyDmgReduction'];
       if(auxiliary.includes(key)||key==='event')return true;
@@ -2908,6 +2912,7 @@ html.update-dialog-open { overflow: hidden; }
       const mode=damageModeValue(),dotHP=document.getElementById('damage-dot-base').value==='hp';
       const descriptions={
         direct:'Ordinary skill damage with CRIT and standard offensive and defensive multipliers.',
+        combined:'Calculate each selected damage type separately and add the results for one enemy.',
         true:'Additional damage based on an already-resolved source hit. Does not apply CRIT, DEF, RES or other multipliers again.',
         elation:'Level-scaled Elation skill damage with Elation, Merrymaking and effective Punchline. Ordinary ATK and DMG Bonus are excluded.',
         break:'Initial Weakness Break damage. Raw enemy max toughness and the selected damage element determine the base.',
@@ -2918,11 +2923,24 @@ html.update-dialog-open { overflow: hidden; }
       document.getElementById('damage-mode-help').textContent=descriptions[mode];
       document.querySelectorAll('[data-damage-modes]').forEach(box=>{
         let show=box.dataset.damageModes.split(' ').includes(mode);
+        if(mode==='combined'){
+          const parts=damageCombinedParts(),modes=box.dataset.damageModes.split(' ');
+          show=parts.some(x=>modes.includes(x));
+          if(box.querySelector('#damage-skill'))show=parts.includes('direct');
+          if(box.querySelector('#damage-true-source'))show=parts.includes('true')&&document.getElementById('damage-combined-true-source').value==='manual';
+          if(box.classList.contains('damage-effects'))show=true;
+        }
         if(box.querySelector('#damage-dot-hp-ratio,#damage-dot-hp-cap'))show=show&&dotHP;
         if(mode==='dot'&&dotHP&&box.querySelector('#damage-skill'))show=false;
         box.hidden=!show;
         if(!box.classList.contains('damage-effects'))box.querySelectorAll('input,select').forEach(input=>input.disabled=!show);
       });
+      const combined=mode==='combined';
+      document.getElementById('damage-combined-options').hidden=!combined;
+      document.getElementById('damage-combined-ability').hidden=!combined;
+      document.getElementById('damage-combined-custom').hidden=!combined||document.getElementById('damage-combined-recipe').value!=='custom';
+      document.querySelectorAll('[data-combined-only]').forEach(box=>{box.hidden=!combined||!damageCombinedParts().includes(box.dataset.combinedOnly);box.querySelectorAll('input,select').forEach(el=>el.disabled=box.hidden);});
+      document.getElementById('damage-skill-label').textContent=combined?'Combined Direct multiplier (%)':'Skill multiplier (%)';
       if(resetToughness)document.getElementById('damage-toughness').value=damageDefaultToughness();
       damageRefreshEffectSources();
       damageResult.classList.remove('show');
@@ -3181,6 +3199,7 @@ html.update-dialog-open { overflow: hidden; }
       source.value=prior;
       const category=damageEffectField(row,'category').value;
       damageEffectField(row,'rank-wrap').hidden=category!=='Eidolon';
+      damageEffectField(row,'scope-wrap').hidden=row.dataset.mode!=='combined';
       const state=damageEffectEligibility(category,prior,Number(damageEffectField(row,'rank').value),damageEffectField(row,'enabled').checked,sources);
       damageEffectField(row,'status').textContent=state.message;
       row.hidden=row.dataset.mode!==damageModeValue();
@@ -3252,7 +3271,7 @@ html.update-dialog-open { overflow: hidden; }
         if(!damageEffectEligibility(category,unit,rank,damageEffectField(row,'enabled').checked,sources).active)return [];
         const input=damageEffectField(row,'value');
         if(input.value.trim()===''||!input.validity.valid||!Number.isFinite(input.valueAsNumber))throw new Error('Enter a valid value for every active effect.');
-        return [{category,unit:sources.get(unit).name,name:damageEffectField(row,'name').value.trim(),modifier:damageEffectField(row,'modifier').value,value:input.valueAsNumber}];
+        return [{category,unit:sources.get(unit).name,name:damageEffectField(row,'name').value.trim(),modifier:damageEffectField(row,'modifier').value,value:input.valueAsNumber,damageScope:damageEffectField(row,'scope').value}];
       });
     }
 
@@ -3266,7 +3285,7 @@ html.update-dialog-open { overflow: hidden; }
     Object.entries(damageEidolonRoster).forEach(([name,path])=>{if(!damagePaths.has(name))damagePaths.set(name,path);});
     function damagePresetApplicable(effect,i,scaling){
       if(effect.abilities&&damageAbility.value!=='manual'&&!effect.abilities.includes(abilityEntries.get(damageAbility.value)?.cat||damageAbility.value))return false;
-      if(effect.modes&&!effect.modes.includes(damageModeValue()))return false;
+      if(effect.modes&&!(damageModeValue()==='combined'?damageCombinedParts().some(m=>effect.modes.includes(m)):effect.modes.includes(damageModeValue())))return false;
       if(effect.element&&effect.element!==document.getElementById('damage-element').value)return false;
       if(effect.path&&effect.path!==damagePaths.get(damageUnitSelects[0].value))return false;
       return !(effect.scope==='self'&&i!==0 || effect.scope==='ally'&&i===0 || effect.stat&&effect.stat!==scaling);
@@ -3290,7 +3309,7 @@ html.update-dialog-open { overflow: hidden; }
         const owner=damageGearOwner(unit,i);
         function add(list,category,source,pieces=2){
           (list||[]).forEach((effect,index)=>{
-            if(!damageModeAllows(effect.modifier)||(effect.rank||0)>eidolon || (effect.pieces||2)>pieces || !damagePresetApplicable(effect,i,scaling))return;
+            if((effect.component&&damageModeValue()==='combined'&&!damageCombinedParts().includes('direct'))||!damageModeAllows(effect.modifier)||(effect.rank||0)>eidolon || (effect.pieces||2)>pieces || !damagePresetApplicable(effect,i,scaling))return;
             const type=category==='Character'?(effect.rank?'Eidolon':'Major Trace'):category;
             const key=[damageModeValue(),owner,type,source,index].join('|');
             result.push({key,owner,unit,source,category:type,effect,rank,group:effect.group || null});
@@ -3347,6 +3366,16 @@ html.update-dialog-open { overflow: hidden; }
             choice.addEventListener('input',()=>{if(p.effect.variable&&(!choice.validity.valid||choice.value==='')){state.count=NaN;damageResult.classList.remove('show');return;}state.count=Number(choice.value);line.textContent=damagePresetLabel(p,state.count);damageResult.classList.remove('show');});
             l.append(choice);box.append(l);row.append(box);
           }
+          if(damageModeValue()==='combined'){
+            const modes=damageCombinedParts().filter(m=>damageModeAllows(p.effect.modifier,m)&&(!p.effect.modes||p.effect.modes.includes(m))&&(!p.effect.component||m==='direct'));
+            const wrap=document.createElement('div');wrap.className='damage-preset-stack';
+            const l=document.createElement('label');l.textContent='Apply to';const scope=document.createElement('select');
+            if(modes.length>1)scope.add(new Option('All compatible components','all'));
+            modes.forEach(m=>scope.add(new Option(({direct:'Direct',elation:'Elation',true:'True',break:'Weakness Break',superbreak:'Super Break'})[m],m)));
+            if(!state.damageScope){const ambiguous=['skill','skillRelative','extraHits','relativeExtraHits'].includes(p.effect.modifier);state.damageScope=ambiguous?(modes.includes('direct')?'direct':modes[0]):modes.length>1?'all':modes[0];}
+            if(Array.from(scope.options).some(o=>o.value===state.damageScope))scope.value=state.damageScope;else state.damageScope=scope.value;
+            scope.addEventListener('change',()=>{state.damageScope=scope.value;damageResult.classList.remove('show');});l.append(scope);wrap.append(l);row.append(wrap);
+          }
           row.querySelectorAll('.damage-preset-stack input,.damage-preset-stack select').forEach(el=>el.disabled=!state.checked);detail.append(row);
         });damagePresetList.append(detail);
       });
@@ -3356,9 +3385,9 @@ html.update-dialog-open { overflow: hidden; }
         const state=damagePresetState.get(p.key);if(!state?.checked)return [];
         const value=damagePresetAmount(p.effect,p.rank,state.count,state.fields);
         if(!Number.isFinite(value))throw new Error('Enter a valid amount for the selected preset: '+p.effect.label);
-        return value===0?[]:[{category:p.category,unit:p.unit,name:p.source+' — '+p.effect.label,modifier:p.effect.modifier,value,group:p.group,component:!!p.effect.component}];
+        return value===0?[]:[{category:p.category,unit:p.unit,name:p.source+' — '+p.effect.label,modifier:p.effect.modifier,value,group:p.group,component:!!p.effect.component,modes:p.effect.modes,damageScope:state.damageScope||'all'}];
       });
-      return damageDeduplicatePresets(chosen);
+      return damageModeValue()==='combined'?chosen:damageDeduplicatePresets(chosen);
     }
     function damageDeduplicatePresets(chosen){
       const distinct=[],groups=new Map();
@@ -3601,6 +3630,7 @@ html.update-dialog-open { overflow: hidden; }
         enemyLevel:get('enemy-level'),defReduction:get('def-reduction'),defIgnore:get('def-ignore'),
         res:get('res'),resPen:get('res-pen'),vuln:get('vuln'),reduction:get('reduction'),toughness:get('toughness')
       };
+      if(mode==='combined'){damageCalculateCombined(startingValues,get);return;}
       let entries, totals;
       try { entries=[...damageCollectPresets(),...damageCollectEffects()]; totals=applyDamageEffects(startingValues,get('base-stat'),entries,{startSpd:get('start-spd'),baseSpd:get('base-spd')}); }
       catch(error){damageError.textContent=error.message;return;}
@@ -3615,6 +3645,7 @@ html.update-dialog-open { overflow: hidden; }
         damageError.textContent = 'The result is too large. Enter smaller numeric values.';
         return;
       }
+      document.getElementById('damage-combined-result').hidden=true;
       const fmt = n => n.toLocaleString(undefined,{maximumFractionDigits:2});
       const components=[];
       entries.filter(e=>e.component).forEach(e=>{const hit=calculateDamage({...totals,skill:e.value,extra:0});components.push({label:e.name,average:hit.average});});
@@ -3853,6 +3884,7 @@ html.update-dialog-open { overflow: hidden; }
     }
     async function abilityLoadUnit(){
       const unit=damageUnitSelects[0].value,request=++abilitySelectionRequest;
+      if(abilityUnit!==unit&&damageModeValue()==='combined'){document.getElementById('damage-skill').value='0';document.getElementById('damage-combined-elation').value='0';}
       abilityUnit=unit;abilityDetails=null;abilityEntries=new Map();
       abilitySetOptions(unit);
       damageAbility.value='manual';
@@ -3941,13 +3973,178 @@ html.update-dialog-open { overflow: hidden; }
     abilityById('level').addEventListener('change',()=>damageAbilityUI(true,false));
     abilityById('component').addEventListener('change',()=>damageAbilityUI(true,false));
 
+
+    const combinedNames={direct:'Direct Damage',elation:'Elation Damage',true:'True Damage',break:'Weakness Break',superbreak:'Super Break'};
+    const combinedField=id=>document.getElementById('damage-combined-'+id);
+    function combinedScopeAllows(entry,mode){
+      return damageModeAllows(entry.modifier,mode)&&(!entry.modes||entry.modes.includes(mode))&&(!entry.damageScope||entry.damageScope==='all'||entry.damageScope===mode)&&(!entry.component||mode==='direct');
+    }
+    function combinedEvaElation(ability,rank,certified,bounceHits,empowered){
+      if(ability==='elationSkill')return damageEvaMultiplier(ability,rank,false,0);
+      if(!certified)return 0;
+      if(ability==='skill')return rank>=5?17.6:16;
+      if(ability==='ultimate')return ((rank>=5?26.4:24)+(rank>=5?30.8:28)*bounceHits)*(empowered?1.75:1);
+      return 0;
+    }
+    function damageCalculateCombined(start,get){
+      const parts=damageCombinedParts();
+      if(!parts.length){damageError.textContent='Choose at least one damage component.';return;}
+      try{
+        const chosen=[...damageCollectPresets(),...damageCollectEffects()];
+        const stats={startSpd:get('start-spd'),baseSpd:get('base-spd')};
+        const rows=[],applied=[];
+        const fmt=n=>n.toLocaleString(undefined,{maximumFractionDigits:2});
+        const makeContext=v=>({
+          levelBase:document.getElementById('damage-level-base').value===''?null:get('level-base'),
+          elation:v.elation,merrymaking:v.merrymaking,punchline:v.punchline,
+          breakEffect:v.breakEffect,breakBonus:v.breakBonus,
+          attackToughness:get('attack-toughness')+(v.extraToughness?Math.max(10,Math.min(300,get('max-toughness')*v.extraToughness/100)):0),
+          weaknessEfficiency:v.weaknessEfficiency,superbreakRatio:v.superbreakRatio,
+          hp:get('enemy-hp'),maxToughness:get('max-toughness'),element:document.getElementById('damage-element').value
+        });
+        for(const part of parts.filter(x=>x!=='true')){
+          const entries=damageDeduplicatePresets(chosen.filter(e=>combinedScopeAllows(e,part)));
+          const multiplier=part==='elation'?get('combined-elation'):part==='direct'?get('skill'):100;
+          const base={...start,skill:multiplier,extra:part==='direct'?start.extra:0};
+          // Break and Super Break are resolved against the broken target; the direct hit keeps its selected toughness state.
+          if(part==='break'||part==='superbreak')base.toughness=1;
+          const totals=applyDamageEffects(base,get('base-stat'),entries,stats);
+          const context=makeContext(totals);
+          if(part==='elation'&&damageUnitSelects[0].value==='Evanescia'&&damageAbility.value==='ultimate'&&combinedField('certified').checked&&multiplier>0)
+            context.punchline=Math.max(480,context.punchline);
+          if(totals.extraToughness&&!(get('max-toughness')>0))throw Error('Enter enemy max toughness for additional toughness effects.');
+          const result=calculateDamageMode(totals,part,context);
+          const out={part,noncrit:result.noncrit,critical:result.critical,average:result.average,multiplier:totals.skill,punchline:context.punchline};
+          // Additional matching hits and separate components are scoped to their selected formula.
+          const repeat=1+totals.extraHits+totals.relativeExtraHits/100;
+          ['noncrit','critical','average'].forEach(k=>out[k]*=repeat);
+          if(part==='direct')entries.filter(e=>e.component).forEach(e=>{
+            const extra=calculateDamage({...totals,skill:e.value,extra:0});
+            ['noncrit','critical','average'].forEach(k=>out[k]+=extra[k]);
+          });
+          rows.push(out);entries.forEach(e=>applied.push({...e,part}));
+        }
+        if(parts.includes('true')){
+          const entries=damageDeduplicatePresets(chosen.filter(e=>combinedScopeAllows(e,'true')));
+          const totals=applyDamageEffects({...start,skill:0,extra:0},get('base-stat'),entries,stats);
+          const source=combinedField('true-source').value;
+          if(source!=='manual'&&source!=='all'&&!rows.some(r=>r.part===source))throw Error('Select a True Damage source that is included in the combination.');
+          if(source==='all'&&!rows.length)throw Error('True Damage needs a resolved source. Choose manual source or include another damage type.');
+          const r={part:'true'};
+          for(const k of ['noncrit','critical','average']){
+            const raw=source==='manual'?get('true-source'):rows.filter(x=>source==='all'||x.part===source).reduce((sum,x)=>sum+x[k],0);
+            r[k]=raw*(1+totals.trueSourceRelative/100)*totals.trueRate/100+get('true-flat');
+          }
+          rows.push(r);entries.forEach(e=>applied.push({...e,part:'true'}));
+        }
+        const totals={noncrit:0,critical:0,average:0};
+        rows.forEach(row=>{for(const k of Object.keys(totals)){if(!Number.isFinite(row[k])||row[k]<0)throw Error('Invalid combined result. Check component values and modifiers.');totals[k]+=row[k];}});
+        if(Object.values(totals).some(x=>!Number.isFinite(x)))throw Error('Combined result exceeds numeric range.');
+        for(const [i,k] of ['noncrit','critical','average'].entries()){
+          const el=document.getElementById('damage-'+k),card=el.parentElement;card.hidden=false;el.textContent=fmt(totals[k]);
+          card.querySelector('.result-label').textContent=['Combined Non-CRIT','Combined CRIT','Combined Average'][i];
+        }
+        const breakdown=combinedField('result');breakdown.replaceChildren();breakdown.hidden=false;
+        rows.forEach(row=>{
+          const p=document.createElement('p');p.textContent=combinedNames[row.part]+': '+fmt(row.average)+' average DMG ('+fmt(row.noncrit)+' non-CRIT / '+fmt(row.critical)+' CRIT)'+(row.part==='elation'?' · '+fmt(row.multiplier)+'% multiplier · '+fmt(row.punchline)+' effective Punchline':row.part==='direct'?' · '+fmt(row.multiplier)+'% multiplier':'');breakdown.append(p);
+        });
+        document.getElementById('damage-factor-details').hidden=true;
+        document.getElementById('damage-mode-breakdown').textContent='Each component uses its own formula and selected modifiers. True Damage adds only its extra amount, not its source a second time.';
+        const status=document.getElementById('damage-status-result');status.replaceChildren();status.hidden=true;
+        const hp=Number(monsterHp.value),hpShare=document.getElementById('damage-hp-share');hpShare.hidden=!(hp>0);hpShare.textContent=hp>0?'Average damage: '+fmt(totals.average/hp*100)+'% of enemy HP · '+fmt(Math.max(0,hp-totals.average))+' HP remaining':'';
+        const lineup=damageUnitSelects.map((select,i)=>select.value?select.value+' E'+damageGearSelects[i].eidolon.value:'').filter(Boolean);
+        damageTeamSummary.hidden=!lineup.length;damageTeamSummary.textContent=lineup.join(' • ')+(damageAbility.value!=='manual'?' — '+damageAbility.options[damageAbility.selectedIndex].text:'');
+        const list=document.getElementById('damage-applied-effects');list.replaceChildren();
+        applied.forEach(e=>{const li=document.createElement('li');li.textContent=combinedNames[e.part]+' · '+e.unit+' — '+e.name+': '+damageEffectTypes[e.modifier]+' '+fmt(e.value);list.append(li);});
+        document.getElementById('damage-applied-details').hidden=!applied.length;
+        document.getElementById('damage-applied-title').textContent='Applied extra effects by component ('+applied.length+')';
+        damageResult.classList.add('show');
+      }catch(error){damageError.textContent=error.message;}
+    }
+    let combinedDetectedKey='',combinedDetectedCounts=[];
+    function combinedAbilityUpdate(reset=false){
+      const isCombined=damageModeValue()==='combined',unit=damageUnitSelects[0].value,ability=damageAbility.value;
+      const eva=isCombined&&unit==='Evanescia'&&ability!=='manual';
+      const group=combinedField('eva');group.hidden=!eva;
+      group.querySelectorAll('input').forEach(el=>el.disabled=!eva);
+      const proc=combinedField('bounce-procs');
+      const ult=eva&&ability==='ultimate',cert=eva&&['skill','ultimate'].includes(ability);
+      combinedField('certified').parentElement.parentElement.hidden=!cert;
+      combinedField('faces').parentElement.parentElement.hidden=!ult;
+      proc.parentElement.hidden=!ult;proc.disabled=!ult;
+      const data=combinedField('detected'),help=combinedField('help');
+      const entry=abilityEntries.get(ability);
+      data.hidden=!isCombined||!entry||eva;
+      if(data.hidden){data.replaceChildren();combinedDetectedKey='';combinedDetectedCounts=[];}
+      if(!isCombined)return;
+      if(eva){
+        const rank=Number(damageGearSelects[0].eidolon.value)||0;
+        const bounces=Number(document.getElementById('damage-eva-bounces').value)||0;
+        const adjacent=document.getElementById('damage-eva-skill-target').value==='adjacent';
+        proc.max=String(bounces);
+        if(reset||Number(proc.value)>bounces||Number(proc.value)===0&&bounces>0&&proc.dataset.lastBounces!==String(bounces))proc.value=String(bounces>0?1:0);
+        proc.dataset.lastBounces=String(bounces);
+        const empowered=ult&&combinedField('faces').checked;
+        const direct=ability==='elationSkill'?0:damageEvaMultiplier(ability,rank,adjacent,bounces)*(empowered?1.75:1);
+        document.getElementById('damage-skill').value=String(direct);
+        combinedField('elation').value=String(Number(combinedEvaElation(ability,rank,combinedField('certified').checked,Number(proc.value)||0,empowered).toFixed(6)));
+        document.getElementById('damage-scaling').value='ATK';
+        help.textContent='Evanescia: direct and Talent Elation multipliers use max trace levels and selected target/bounces. Master Fox and other separate follow-up attacks are not assumed; add extra damage only if triggered. The Elation stat should already include any CRIT DMG conversion and applicable buffs.';
+        return;
+      }
+      if(!entry){help.textContent='Enter the total multipliers for each selected damage type manually. Use only components that hit this enemy.';return;}
+      const lvl=abilityById('level').value==='auto'?abilityTraceLevel(entry,abilityDetails,Number(damageGearSelects[0].eidolon.value)||0).level:Number(abilityById('level').value);
+      const items=abilityComponents(entry,lvl).filter(x=>['direct','elation'].includes(x.mode));
+      const key=unit+'|'+ability;
+      if(reset||key!==combinedDetectedKey||combinedDetectedCounts.length!==items.length){
+        const seen=new Set();
+        combinedDetectedCounts=items.map(x=>{if(/Adjacent|Per bounce/.test(x.label)||seen.has(x.mode))return 0;seen.add(x.mode);return 1;});
+        combinedDetectedKey=key;
+      }
+      data.replaceChildren();
+      items.forEach((item,i)=>{
+        const row=document.createElement('div'),label=document.createElement('label'),input=document.createElement('input');
+        label.textContent=item.label+' — hits on target';input.type='number';input.min='0';input.step='1';input.value=String(combinedDetectedCounts[i]);input.required=true;
+        input.addEventListener('input',()=>{if(input.validity.valid&&input.value!==''){combinedDetectedCounts[i]=Number(input.value);recalculate();}damageResult.classList.remove('show');});
+        label.append(input);row.append(label);data.append(row);
+      });
+      function recalculate(){
+        const direct=items.filter((x,i)=>x.mode==='direct'&&combinedDetectedCounts[i]>0);
+        const scales=new Set(direct.map(x=>x.stat));
+        const sum=mode=>items.reduce((n,x,i)=>n+(x.mode===mode?x.amount*combinedDetectedCounts[i]:0),0);
+        if(scales.size>1){document.getElementById('damage-skill').value='';help.textContent='Mixed scaling types need manual direct damage inputs; enter a multiplier for one stat and the other raw base damage separately.';}
+        else{
+          if(scales.size===1)document.getElementById('damage-scaling').value=direct[0].stat;
+          document.getElementById('damage-skill').value=String(sum('direct'));
+          help.textContent='Confirm how many times each detected component lands on this enemy. Additional or uncertain mechanics require manual multiplier adjustments.';
+        }
+        combinedField('elation').value=String(sum('elation'));
+        damageRefreshEffectSources();
+      }
+      if(items.length)recalculate();
+      else {if(reset){document.getElementById('damage-skill').value='0';combinedField('elation').value='0';}help.textContent='No unambiguous Direct/Elation component detected. Enter verified multipliers manually.';}
+    }
+    function combinedRecipeUpdate(){
+      const recipe=combinedField('recipe').value;
+      if(recipe!=='custom')document.querySelectorAll('[data-combined-part]').forEach(box=>box.checked=recipe.split(',').includes(box.dataset.combinedPart));
+      const parts=damageCombinedParts(),source=combinedField('true-source');
+      if(parts.includes('true')&&!['manual','all'].includes(source.value)&&!parts.includes(source.value))
+        source.value=parts.includes('direct')?'direct':parts.includes('elation')?'elation':parts.length>1?'all':'manual';
+      damageModeUI(false);combinedAbilityUpdate(false);
+    }
+    combinedField('recipe').addEventListener('change',combinedRecipeUpdate);
+    document.querySelectorAll('[data-combined-part]').forEach(box=>box.addEventListener('change',combinedRecipeUpdate));
+    combinedField('true-source').addEventListener('change',()=>damageModeUI(false));
+    ['certified','faces','bounce-procs'].forEach(id=>combinedField(id).addEventListener('change',()=>{combinedAbilityUpdate(false);damageResult.classList.remove('show');}));
+
     function damageAbilityUI(switchFormula=false,resetBounce=false){
       const ability=damageAbility.value,unit=damageUnitSelects[0].value;
       const eva=unit==='Evanescia',auto=eva&&ability!=='manual';
       const mode=document.getElementById('damage-mode');
       const wanted=ability==='elationSkill'?'elation':'direct';
-      if(eva&&switchFormula&&ability!=='manual')mode.value=wanted;
-      const relevant=auto&&mode.value===wanted;
+      if(eva&&switchFormula&&ability!=='manual'&&mode.value!=='combined')mode.value=wanted;
+      const isCombined=mode.value==='combined';
+      const relevant=auto&&(mode.value===wanted||isCombined);
       const opts=document.getElementById('damage-eva-ability-options');
       opts.hidden=!relevant||!['skill','ultimate'].includes(ability);
       const set=(id,visible)=>{const el=document.getElementById(id);el.hidden=!visible;el.querySelectorAll('select,input').forEach(x=>x.disabled=!visible);};
@@ -3963,7 +4160,7 @@ html.update-dialog-open { overflow: hidden; }
       else if(Number(bounce.value)>max)bounce.value=String(max);
       document.getElementById('damage-eva-bounce-help').textContent=max+' possible bounces across all enemies. Enter only how many land on the selected enemy.';
       const help=document.getElementById('damage-ability-help');
-      if(!eva){abilityGenericUI(switchFormula,resetBounce);}
+      if(!eva){abilityGenericUI(isCombined?false:switchFormula,resetBounce);}
       else if(relevant){
         abilityById('data-options').hidden=true;
         const m=damageEvaMultiplier(ability,rank,document.getElementById('damage-eva-skill-target').value==='adjacent',Number(bounce.value));
@@ -3971,6 +4168,8 @@ html.update-dialog-open { overflow: hidden; }
         if(wanted==='direct')document.getElementById('damage-scaling').value='ATK';
         help.textContent='Evanescia · '+(ability==='elationSkill'?'Elation Skill':ability==='basic'?'Basic Attack':ability==='skill'?'Skill':'Ultimate')+' · '+m+'% base multiplier at max trace level for E'+rank+'. Includes selected Ultimate bounces only; separate Talent/Elation damage is not included. Multiplier remains editable.';
       }else{abilityById('data-options').hidden=true;help.textContent='Choose an ability or enter a custom multiplier.';}
+      combinedAbilityUpdate(resetBounce);if(isCombined&&eva)help.textContent='Combined mode uses separate Direct and Elation multipliers below.';
+      abilityById('component').parentElement.hidden=isCombined;
       if(switchFormula)damageModeUI(true);else damageRefreshEffectSources();
       damageResult.classList.remove('show');
     }
