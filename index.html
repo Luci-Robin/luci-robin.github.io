@@ -10,7 +10,7 @@
  <!-- Website Embed -->
   <meta property="og:type" content="website">
   <meta property="og:title" content="Luci Goes Starward AIO Calculator">
-  <meta property="og:description" content="Calculate Effective Speed and Aha Instant Speed with Luci's all-in-one calculator.">
+  <meta property="og:description" content="Calculate Effective Speed, Aha Instant Speed and damage with Luci's all-in-one calculator.">
   <meta property="og:url" content="https://luci-robin.github.io/">
   <meta property="og:image" content="https://luci-robin.github.io/banner.png?v=4">
   <meta property="og:image:secure_url" content="https://luci-robin.github.io/banner.png?v=4">
@@ -796,6 +796,135 @@ height: 150px;
   .recommended-stats-grid { grid-template-columns: 1fr; gap: 16px; }
   .recommended-stats-column + .recommended-stats-column { border-left: 0; padding-left: 0; border-top: 1px solid var(--border); padding-top: 16px; }
 }
+
+/* Damage Calculator */
+.damage-menu-button { grid-column: auto; }
+.damage-team-builder { margin-bottom:18px; }
+.damage-team-slots { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:12px; margin-top:14px; }
+.damage-team-slot { min-width:0; text-align:center; display:flex; flex-direction:column; align-items:stretch; gap:7px; }
+.damage-team-avatar { width:76px; height:76px; margin:0 auto; border:2px solid var(--accent); border-radius:50%; background:var(--panel); display:grid; place-items:center; overflow:hidden; color:var(--muted); font-size:.8rem; }
+.damage-team-avatar img { width:100%; height:100%; object-fit:cover; }
+.damage-team-avatar img[hidden], .damage-team-avatar span[hidden] { display:none; }
+.damage-team-slot label { margin:0; text-align:center; }
+.damage-team-slot select { width:100%; min-width:0; }
+
+.damage-equipment { margin-top:6px; padding:10px; text-align:left; border:1px solid var(--border); border-radius:12px; background:rgba(30,19,45,.42); }
+.damage-equipment[hidden] { display:none; }
+.damage-equipment summary { cursor:pointer; font-weight:700; color:var(--accent-hover); font-size:.87rem; }
+.damage-gear-fields { display:grid; gap:10px; margin-top:12px; }
+.damage-gear-fields label { text-align:left; font-size:.78rem; display:block; margin:0 0 5px; }
+.damage-gear-fields select { font-size:.82rem; min-width:0; width:100%; }
+.damage-gear-fields select:disabled { opacity:.55; cursor:not-allowed; }
+.damage-team-help { overflow-wrap:anywhere; }
+@media(max-width:460px) { .damage-team-slots { grid-template-columns:1fr; } }
+
+.damage-team-help { margin:10px 0 0; color:var(--muted); font-size:.83rem; }
+.damage-team-result { margin:0 0 12px; color:var(--accent-hover); font-weight:650; overflow-wrap:anywhere; }
+@media(max-width:768px) { .damage-team-slots { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+.damage-layout { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:18px; align-items:start; }
+.damage-group { min-width:0; margin:0; padding:20px; border:1px solid var(--border); background:rgba(53,35,75,.42); border-radius:14px; }
+.damage-group legend { color:var(--accent-hover); font-weight:700; padding:0 8px; }
+.damage-fields { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px 14px; }
+.damage-fields > div { min-width:0; }
+.damage-fields label { font-size:.91rem; }
+.damage-fields small { display:block; margin-top:6px; color:var(--muted); font-size:.78rem; line-height:1.4; }
+.damage-actions { display:flex; gap:12px; margin-top:20px; }
+.damage-actions .calculate { margin:0; flex:1; }
+.damage-reset { background:var(--panel-2); color:var(--text); border:1px solid var(--border); }
+.damage-results-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px; }
+.damage-metric { min-width:0; padding:15px 10px; border:1px solid var(--border); border-radius:12px; background:var(--panel); }
+.damage-metric.primary { border-color:var(--accent); background:var(--panel-2); }
+.damage-metric .result-value { font-size:clamp(1.25rem,3.3vw,2rem); font-variant-numeric:tabular-nums; }
+.damage-breakdown { margin-top:18px; text-align:left; }
+.damage-breakdown summary { cursor:pointer; color:var(--accent-hover); font-weight:650; }
+.damage-multipliers { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:0 18px; margin:10px 0 0; }
+.damage-multipliers > div { display:flex; justify-content:space-between; gap:10px; padding:7px 0; border-bottom:1px solid var(--border); }
+.damage-multipliers dt { color:var(--muted); font-size:.87rem; }
+.damage-multipliers dd { margin:0; text-align:right; font-variant-numeric:tabular-nums; overflow-wrap:anywhere; }
+
+.damage-effects { margin-top:18px; }
+.damage-effects-toolbar { display:flex; flex-wrap:wrap; gap:8px; margin:12px 0; }
+.damage-effect-add,.damage-effect-remove { border:1px solid var(--border); border-radius:9px; background:var(--panel-2); color:var(--text); padding:9px 12px; font-size:.84rem; cursor:pointer; }
+.damage-effect-add:hover,.damage-effect-remove:hover{border-color:var(--accent);}
+.damage-effect-row { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:12px; margin-top:10px; padding:12px; border:1px solid var(--border); border-radius:12px; background:rgba(30,19,45,.42); }
+.damage-effect-row>div { min-width:0; }
+.damage-effect-row label { display:block; margin:0 0 5px; font-size:.82rem; }
+.damage-effect-row input,.damage-effect-row select { width:100%; min-width:0; }
+.damage-effect-row input[type=checkbox]{width:auto;margin:0 6px 0 0;}
+.damage-effect-status { grid-column:1/-1; color:var(--muted); font-size:.78rem; margin:0; }
+.damage-effect-state { display:flex; align-items:end; gap:8px; flex-wrap:wrap; }
+.damage-effect-state label { display:flex; align-items:center; margin:0; }
+.damage-effect-row [hidden] { display:none!important; }
+.damage-effect-name { grid-column:span 2; }
+.damage-effect-results { margin:12px 0 0; text-align:left; padding:0 0 0 20px; font-size:.85rem; overflow-wrap:anywhere; }
+@media(max-width:768px){.damage-effect-row{grid-template-columns:repeat(2,minmax(0,1fr));}}
+@media(max-width:460px){.damage-effect-row{grid-template-columns:1fr;}.damage-effect-name{grid-column:auto;}}
+
+
+.damage-preset-library {border:1px solid var(--border);border-radius:12px;padding:15px;margin-top:14px;background:rgba(30,19,45,.35);}
+.damage-preset-heading {display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;}
+.damage-preset-heading h3 {margin:0;}
+.damage-preset-unit {border:1px solid var(--border);border-radius:10px;padding:10px;margin-top:10px;}
+.damage-preset-unit>summary,.damage-manual-effects>summary {color:var(--accent-hover);cursor:pointer;font-weight:700;}
+.damage-preset-row {display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center;padding:9px 0;border-bottom:1px solid var(--border);}
+.damage-preset-row:last-child {border-bottom:0;}
+.damage-preset-row label {display:flex;gap:8px;align-items:flex-start;min-width:0;margin:0;font-size:.88rem;}
+.damage-preset-row input[type=checkbox]{width:auto;flex-shrink:0;margin:3px 0 0;}
+.damage-preset-row small{display:block;color:var(--muted);font-size:.76rem;overflow-wrap:anywhere;}
+.damage-preset-stack{min-width:0;font-size:.8rem;}
+.damage-preset-stack select {width:auto;max-width:140px;font-size:.85rem;}
+.damage-preset-stack label{display:block;font-size:.7rem;}
+.damage-manual-effects {margin-top:16px;}
+.compendium-controls {display:grid;grid-template-columns:2fr 1fr;gap:12px;}
+.compendium-count {color:var(--muted);font-size:.85rem;margin:12px 0;}
+.compendium-grid {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;}
+.compendium-card {min-width:0;padding:15px;border-radius:12px;border:1px solid var(--border);background:var(--panel-2);}
+.compendium-card h3{font-size:1rem;margin:6px 0 8px;overflow-wrap:anywhere;}
+.compendium-category {font-size:.78rem;color:var(--accent-hover);font-weight:700;}
+.compendium-card ul {margin:0;padding-left:17px;line-height:1.55;font-size:.86rem;}
+.compendium-card li{margin-bottom:7px;}
+.compendium-reference {font-size:.8rem;color:var(--muted);line-height:1.45;}
+.compendium-card[hidden],.damage-preset-unit[hidden] {display:none;}
+@media(max-width:768px){.compendium-grid,.compendium-controls{grid-template-columns:1fr;}}
+@media(max-width:460px){.damage-preset-row{grid-template-columns:1fr;gap:5px;}}
+
+.damage-reference { font-size:.8rem; line-height:1.5; color:var(--muted); margin:16px 0 0; }
+.damage-reference a { color:var(--accent-hover); }
+@media(max-width:768px) { .damage-layout { grid-template-columns:1fr; } .damage-group { padding:14px; } }
+@media(max-width:460px) { .damage-fields,.damage-results-grid,.damage-multipliers { grid-template-columns:1fr; } }
+
+/* What's New popup */
+#update-dialog {
+  position: fixed;
+  inset: 0;
+  margin: auto;
+  width: min(560px, calc(100% - 32px));
+  max-width: none;
+  max-height: calc(100% - 32px);
+  max-height: calc(100dvh - 32px);
+  padding: clamp(18px, 4vw, 30px);
+  border: 1px solid var(--accent);
+  border-radius: 20px;
+  background: var(--panel);
+  color: var(--text);
+  box-shadow: 0 24px 80px rgba(0,0,0,.6);
+  overflow: auto;
+}
+#update-dialog::backdrop { background: rgba(15, 8, 24, .78); backdrop-filter: blur(4px); }
+html.update-dialog-open { overflow: hidden; }
+.update-dialog-header { display:flex; align-items:flex-start; justify-content:space-between; gap:16px; }
+#update-dialog-title { font-size:1.55rem; color:var(--text); margin:0 0 6px; }
+#update-dialog-version { color:var(--accent-hover); font-size:.9rem; margin:0; font-weight:650; }
+#update-dialog-close { flex:0 0 auto; width:36px; height:36px; padding:0; font-size:1.4rem; line-height:1; background:var(--panel-2); color:var(--text); border:1px solid var(--border); }
+#update-dialog-list { margin:20px 0; padding-left:22px; line-height:1.6; color:var(--text); }
+#update-dialog-list li { margin-bottom:8px; }
+.update-dialog-actions { display:flex; flex-wrap:wrap; gap:10px; }
+.update-dialog-actions button { flex:1 1 160px; }
+#update-dialog-view { background:var(--panel-2); color:var(--text); border:1px solid var(--border); }
+#update-dialog-dismiss { background:var(--accent); color:#160e24; }
+#update-dialog-dismiss:hover { background:var(--accent-hover); }
+@media (max-width:480px) { .update-dialog-actions button { flex-basis:100%; } }
+
 </style>
 </head>
 <body>
@@ -851,8 +980,16 @@ height: 150px;
   </span>
   <span class="arrow" aria-hidden="true">›</span>
 </button>
+        <button class="menu-button damage-menu-button" type="button" data-open="damage">
+          <span>Damage Calculator<small>Estimate direct-hit damage and compare CRIT outcomes.</small></span>
+          <span class="arrow" aria-hidden="true">›</span>
+        </button>
+        <button class="menu-button damage-menu-button" type="button" data-open="buff-compendium">
+          <span>Buff and Debuff Compendium<small>Search damage modifiers by source and effect.</small></span>
+          <span class="arrow" aria-hidden="true">›</span>
+        </button>
       </div>
-      <p class="version-number">Current Version: v1.5.0</p>
+      <p class="version-number">Current Version: v2.0.0</p>
     </section>
 
     <section class="panel hidden" id="effective-page" aria-labelledby="effective-title">
@@ -1126,6 +1263,93 @@ height: 150px;
         </div>
       </section>
      </section>
+<section class="panel hidden" id="damage-page" aria-labelledby="damage-title">
+  <div class="topline"><button class="back" type="button" data-home>← Menu</button><h2 id="damage-title">Damage Calculator</h2></div>
+  <p class="description">Calculate a standard direct hit against one enemy. Enter stats and percentages (50 means 50%). Exclude any effects you enter separately below.</p>
+  <form id="damage-form" novalidate>
+    <fieldset class="damage-group damage-team-builder">
+      <legend>Unit &amp; Team</legend>
+      <label for="damage-team-preset">Team setup</label>
+      <select id="damage-team-preset"><option value="">Custom team / solo</option></select>
+      <div class="damage-team-slots"><div class="damage-team-slot"><div class="damage-team-avatar"><img id="damage-portrait-0" alt="" hidden><span id="damage-placeholder-0">—</span></div><label for="damage-unit-0">Damage-dealing unit</label><select id="damage-unit-0"><option value="">Select unit (optional)</option></select><details class="damage-equipment" id="damage-equipment-0" hidden open><summary>Equipment</summary><div class="damage-gear-fields"><div><label for="damage-eidolon-0">Eidolon</label><select id="damage-eidolon-0" disabled><option value="0">E0</option><option value="1">E1</option><option value="2">E2</option><option value="3">E3</option><option value="4">E4</option><option value="5">E5</option><option value="6">E6</option></select></div><div><label for="damage-relic-0">Relic set</label><select id="damage-relic-0" disabled><option value="">No relic set</option></select></div><div><label for="damage-relic2-0">Relic configuration</label><select id="damage-relic2-0" disabled><option value="">4-piece of first set</option></select></div><div><label for="damage-planar-0">Planar ornament</label><select id="damage-planar-0" disabled><option value="">No planar set</option></select></div><div><label for="damage-cone-0">Light Cone</label><select id="damage-cone-0" disabled><option value="">No Light Cone selected</option></select></div><div><label for="damage-superimposition-0">Light Cone Superimposition</label><select id="damage-superimposition-0" disabled><option value="1">S1</option><option value="2">S2</option><option value="3">S3</option><option value="4">S4</option><option value="5">S5</option></select></div></div></details></div>
+<div class="damage-team-slot"><div class="damage-team-avatar"><img id="damage-portrait-1" alt="" hidden><span id="damage-placeholder-1">—</span></div><label for="damage-unit-1">Teammate 1</label><select id="damage-unit-1"><option value="">Empty slot</option></select><details class="damage-equipment" id="damage-equipment-1" hidden open><summary>Equipment</summary><div class="damage-gear-fields"><div><label for="damage-eidolon-1">Eidolon</label><select id="damage-eidolon-1" disabled><option value="0">E0</option><option value="1">E1</option><option value="2">E2</option><option value="3">E3</option><option value="4">E4</option><option value="5">E5</option><option value="6">E6</option></select></div><div><label for="damage-relic-1">Relic set</label><select id="damage-relic-1" disabled><option value="">No relic set</option></select></div><div><label for="damage-relic2-1">Relic configuration</label><select id="damage-relic2-1" disabled><option value="">4-piece of first set</option></select></div><div><label for="damage-planar-1">Planar ornament</label><select id="damage-planar-1" disabled><option value="">No planar set</option></select></div><div><label for="damage-cone-1">Light Cone</label><select id="damage-cone-1" disabled><option value="">No Light Cone selected</option></select></div><div><label for="damage-superimposition-1">Light Cone Superimposition</label><select id="damage-superimposition-1" disabled><option value="1">S1</option><option value="2">S2</option><option value="3">S3</option><option value="4">S4</option><option value="5">S5</option></select></div></div></details></div>
+<div class="damage-team-slot"><div class="damage-team-avatar"><img id="damage-portrait-2" alt="" hidden><span id="damage-placeholder-2">—</span></div><label for="damage-unit-2">Teammate 2</label><select id="damage-unit-2"><option value="">Empty slot</option></select><details class="damage-equipment" id="damage-equipment-2" hidden open><summary>Equipment</summary><div class="damage-gear-fields"><div><label for="damage-eidolon-2">Eidolon</label><select id="damage-eidolon-2" disabled><option value="0">E0</option><option value="1">E1</option><option value="2">E2</option><option value="3">E3</option><option value="4">E4</option><option value="5">E5</option><option value="6">E6</option></select></div><div><label for="damage-relic-2">Relic set</label><select id="damage-relic-2" disabled><option value="">No relic set</option></select></div><div><label for="damage-relic2-2">Relic configuration</label><select id="damage-relic2-2" disabled><option value="">4-piece of first set</option></select></div><div><label for="damage-planar-2">Planar ornament</label><select id="damage-planar-2" disabled><option value="">No planar set</option></select></div><div><label for="damage-cone-2">Light Cone</label><select id="damage-cone-2" disabled><option value="">No Light Cone selected</option></select></div><div><label for="damage-superimposition-2">Light Cone Superimposition</label><select id="damage-superimposition-2" disabled><option value="1">S1</option><option value="2">S2</option><option value="3">S3</option><option value="4">S4</option><option value="5">S5</option></select></div></div></details></div>
+<div class="damage-team-slot"><div class="damage-team-avatar"><img id="damage-portrait-3" alt="" hidden><span id="damage-placeholder-3">—</span></div><label for="damage-unit-3">Teammate 3</label><select id="damage-unit-3"><option value="">Empty slot</option></select><details class="damage-equipment" id="damage-equipment-3" hidden open><summary>Equipment</summary><div class="damage-gear-fields"><div><label for="damage-eidolon-3">Eidolon</label><select id="damage-eidolon-3" disabled><option value="0">E0</option><option value="1">E1</option><option value="2">E2</option><option value="3">E3</option><option value="4">E4</option><option value="5">E5</option><option value="6">E6</option></select></div><div><label for="damage-relic-3">Relic set</label><select id="damage-relic-3" disabled><option value="">No relic set</option></select></div><div><label for="damage-relic2-3">Relic configuration</label><select id="damage-relic2-3" disabled><option value="">4-piece of first set</option></select></div><div><label for="damage-planar-3">Planar ornament</label><select id="damage-planar-3" disabled><option value="">No planar set</option></select></div><div><label for="damage-cone-3">Light Cone</label><select id="damage-cone-3" disabled><option value="">No Light Cone selected</option></select></div><div><label for="damage-superimposition-3">Light Cone Superimposition</label><select id="damage-superimposition-3" disabled><option value="1">S1</option><option value="2">S2</option><option value="3">S3</option><option value="4">S4</option><option value="5">S5</option></select></div></div></details></div></div>
+      <p class="damage-team-help">Select a damage-dealing unit, then choose a team from the build guides or select teammates individually. Select each unit’s Eidolon and equipment. Select Light Cone S1–S5 and activate applicable effects below. Only checked effects are applied.</p>
+    </fieldset>
+    <div class="damage-layout"><fieldset class="damage-group"><legend>Unit stats &amp; damage scaling</legend><div class="damage-fields"><div><label for="damage-scaling">Scaling attribute</label><select id="damage-scaling"><option>ATK</option><option>Max HP</option><option>DEF</option><option>Other</option></select><small>Choose the stat listed in the attack description.</small></div>
+<div><label for="damage-stat">Starting scaling stat</label><input id="damage-stat" type="number" value="3000" min="0" step="any" required><small>Include existing bonuses only if they are not also entered as an extra effect.</small></div>
+<div><label for="damage-base-stat">Base scaling stat (optional)</label><input id="damage-base-stat" type="number" value="0" min="0" step="any" required><small>Character + Light Cone base ATK, HP or DEF. Needed only for additional percentage scaling-stat bonuses.</small></div>
+<div><label for="damage-skill">Skill multiplier (%)</label><input id="damage-skill" type="number" value="100" min="0" step="any" required><small>Use the total scaling for one hit or damage component.</small></div>
+<div><label for="damage-extra">Extra base damage</label><input id="damage-extra" type="number" value="0" min="0" step="any" required><small>Additional raw damage before multipliers; also supports mixed scaling.</small></div>
+<div><label for="damage-level">Attacker level</label><input id="damage-level" type="number" value="80" min="1" max="100" step="1" required></div>
+<div><label for="damage-crit-rate">CRIT Rate (%)</label><input id="damage-crit-rate" type="number" value="50" min="0" step="any" required><small>Effective CR is capped at 100%.</small></div>
+<div><label for="damage-crit-dmg">CRIT DMG (%)</label><input id="damage-crit-dmg" type="number" value="100" min="0" step="any" required></div>
+<div><label for="damage-bonus">Total DMG Bonus (%)</label><input id="damage-bonus" type="number" value="0" min="-100" step="any" required><small>Exclude bonuses added separately in the effect section.</small></div>
+</div></fieldset>
+<fieldset class="damage-group"><legend>Enemy &amp; modifiers</legend><div class="damage-fields"><div><label for="damage-enemy-level">Enemy level</label><input id="damage-enemy-level" type="number" value="95" min="1" max="200" step="1" required></div>
+<div><label for="damage-def-reduction">DEF Reduction (%)</label><input id="damage-def-reduction" type="number" value="0" min="0" max="100" step="any" required></div>
+<div><label for="damage-def-ignore">DEF Ignore (%)</label><input id="damage-def-ignore" type="number" value="0" min="0" max="100" step="any" required></div>
+<div><label for="damage-res">Enemy elemental RES (%)</label><input id="damage-res" type="number" value="20" min="-100" max="90" step="any" required><small>Common values: 0 weak, 20 neutral, 40 resistant.</small></div>
+<div><label for="damage-res-pen">RES PEN / reduction (%)</label><input id="damage-res-pen" type="number" value="0" min="0" step="any" required></div>
+<div><label for="damage-vuln">Vulnerability (%)</label><input id="damage-vuln" type="number" value="0" min="-100" step="any" required><small>Total applicable increased damage taken.</small></div>
+<div><label for="damage-reduction">Other damage reduction (%)</label><input id="damage-reduction" type="number" value="0" min="0" max="100" step="any" required><small>Combine other reductions multiplicatively; exclude toughness.</small></div>
+<div><label for="damage-toughness">Enemy toughness</label><select id="damage-toughness"><option value="0.9">Intact (×0.9)</option><option value="1">Weakness Broken (×1.0)</option></select></div></div></fieldset>
+</div>
+
+    <fieldset class="damage-group damage-effects">
+      <legend>Additional Effect Modifiers</legend>
+      <p class="damage-team-help">Choose applicable presets for the hit being calculated. Values follow the selected equipment and superimposition; select the appropriate condition and stack count. Do not activate effects already included in starting stats. Unlisted effects can still be added manually.</p>
+      <div class="damage-preset-library">
+        <div class="damage-preset-heading"><h3>Available effects</h3><button type="button" class="damage-effect-add" id="damage-clear-presets">Clear selections</button></div>
+        <div id="damage-preset-list"></div>
+        <p class="damage-team-help">Conditions are chosen manually; the calculator does not simulate turns, hit types, targets, energy, or separate Elation/True/Break damage.</p>
+        <button type="button" class="damage-effect-add" data-open="buff-compendium">View Buff and Debuff Compendium</button>
+      </div>
+      <details class="damage-manual-effects"><summary>Additional manual effects</summary>
+      <div class="damage-effects-toolbar">
+        <button class="damage-effect-add" type="button" data-damage-effect="Light Cone">+ Light Cone effect</button>
+        <button class="damage-effect-add" type="button" data-damage-effect="Relic / Planar">+ Relic / Planar effect</button>
+        <button class="damage-effect-add" type="button" data-damage-effect="Major Trace">+ Major Trace effect</button>
+        <button class="damage-effect-add" type="button" data-damage-effect="Eidolon">+ Eidolon effect</button>
+      </div>
+      <div id="damage-effects-list"></div>
+      <p id="damage-effects-empty" class="damage-team-help">No manual effects added.</p>
+      </details>
+      <template id="damage-effect-template">
+        <div class="damage-effect-row">
+          <div><label>Category<select data-field="category"><option>Light Cone</option><option>Relic / Planar</option><option>Major Trace</option><option>Eidolon</option></select></label></div>
+          <div><label>Source unit<select data-field="unit"></select></label></div>
+          <div class="damage-effect-name"><label>Effect name (optional)<input data-field="name" type="text" maxlength="100" placeholder="Effect or condition"></label></div>
+          <div><label>Modifier<select data-field="modifier"></select></label></div>
+          <div><label>Additional value<input data-field="value" type="number" value="0" step="any" required></label></div>
+          <div data-field="rank-wrap" hidden><label>Required Eidolon<select data-field="rank"><option value="1">E1</option><option value="2">E2</option><option value="3">E3</option><option value="4">E4</option><option value="5">E5</option><option value="6">E6</option></select></label></div>
+          <div class="damage-effect-state"><label><input data-field="enabled" type="checkbox" checked> Active</label><button class="damage-effect-remove" type="button" data-field="remove">Remove</button></div>
+          <p class="damage-effect-status" data-field="status" aria-live="polite"></p>
+        </div>
+      </template>
+    </fieldset>
+    <div class="damage-actions"><button class="calculate" type="submit">Calculate Damage</button><button class="damage-reset" type="reset">Reset</button></div>
+    <p class="error" id="damage-error" role="alert"></p>
+  </form>
+  <div class="result" id="damage-result" aria-live="polite">
+    <p class="damage-team-result" id="damage-team-summary" hidden></p>
+    <div class="damage-results-grid"><div class="damage-metric"><div class="result-label">Non-CRIT DMG</div><div class="result-value" id="damage-noncrit">—</div></div><div class="damage-metric"><div class="result-label">CRIT DMG</div><div class="result-value" id="damage-critical">—</div></div><div class="damage-metric primary"><div class="result-label">Average DMG</div><div class="result-value" id="damage-average">—</div></div></div>
+    <details class="damage-breakdown"><summary>Damage multiplier breakdown</summary><dl class="damage-multipliers"><div><dt>Effective scaling stat</dt><dd id="damage-final-stat">—</dd></div><div><dt>Effective skill multiplier</dt><dd id="damage-final-skill">—</dd></div><div><dt>Effective CRIT DMG</dt><dd id="damage-final-cd">—</dd></div><div><dt>Scaled base damage</dt><dd id="damage-base">—</dd></div><div><dt>DMG Bonus</dt><dd id="damage-bonus-mult">—</dd></div><div><dt>DEF multiplier</dt><dd id="damage-def-mult">—</dd></div><div><dt>Effective RES</dt><dd id="damage-effective-res">—</dd></div><div><dt>RES multiplier</dt><dd id="damage-res-mult">—</dd></div><div><dt>Vulnerability</dt><dd id="damage-vuln-mult">—</dd></div><div><dt>Toughness</dt><dd id="damage-tough-mult">—</dd></div><div><dt>Independent damage multiplier</dt><dd id="damage-independent-mult">—</dd></div><div><dt>Other reduction</dt><dd id="damage-reduction-mult">—</dd></div><div><dt>Effective CRIT Rate</dt><dd id="damage-effective-cr">—</dd></div><div><dt>Average CRIT factor</dt><dd id="damage-crit-mult">—</dd></div></dl></details>
+    <details class="damage-breakdown" id="damage-applied-details" hidden><summary id="damage-applied-title">Applied extra effects</summary><ul class="damage-effect-results" id="damage-applied-effects"></ul></details>
+  </div>
+  <p class="damage-reference">Standard direct damage only. Does not include separate Weakness Break, Super Break, DoT, Elation, True DMG, or special kit-defined formulas. For mixed scaling, add the second scaled component to Extra base damage. <a href="https://www.prydwen.gg/star-rail/guides/damage-formula" target="_blank" rel="noopener noreferrer">Formula reference</a>.</p>
+</section>
+
+<section class="panel hidden" id="buff-compendium-page" aria-labelledby="buff-compendium-title">
+  <div class="topline"><button class="back" type="button" data-home>← Menu</button><h2 id="buff-compendium-title">Buff and Debuff Compendium</h2></div>
+  <p class="description">Search the effects collected for the damage calculator, grouped by their source. Light Cone values are in S1–S5 order. Conditions must be met for the selected hit.</p>
+  <div class="compendium-controls"><div><label for="compendium-search">Search effects</label><input id="compendium-search" type="search" placeholder="Character, Light Cone, relic, CRIT, DEF Ignore…"></div><div><label for="compendium-filter">Category</label><select id="compendium-filter"><option value="">All sources</option><option>Light Cone</option><option>Relic / Planar</option><option>Major Trace</option><option>Eidolon</option><option>Reference only</option></select></div></div>
+  <p id="compendium-count" class="compendium-count" role="status"></p>
+  <div class="compendium-grid" id="compendium-grid"></div>
+  <p class="damage-reference">Data: <a href="https://www.prydwen.gg/star-rail/light-cones/" target="_blank" rel="noopener noreferrer">Light Cone database</a>, <a href="https://www.prydwen.gg/star-rail/characters/" target="_blank" rel="noopener noreferrer">character profiles</a>, and the relic descriptions already in the site guides. This is a curated direct-hit subset; reference-only notes are not applied to its formula. Character abilities requiring another unit’s stats, separate hits, Elation, True DMG or special timing are not fully modeled. Check the skill descriptions for current conditions.</p>
+</section>
+
 <!-- =========================
      Build Guides Selection
      ========================= -->
@@ -2231,8 +2455,25 @@ height: 150px;
 
 
   <div class="changelog-entry">
-    <h3>v1.5.0 <span class="latest-version">Latest</span></h3>
+    <h3>v2.0.0 <span class="latest-version">Latest</span></h3>
     <ul>
+      <li>Introduced a dismissible What's New popup when the latest Change Log entry changes.</li>
+      <li>Added browser storage to remember which update a visitor has already seen.</li>
+      <li>Placed the Damage Calculator and Buff and Debuff Compendium side by side on desktop, while retaining the stacked mobile layout.</li>
+      <li>Added automatic synchronisation of the popup and displayed version with the latest Change Log entry.</li>
+    </ul>
+  </div>
+  <div class="changelog-entry">
+    <h3>v1.5.1</h3>
+    <ul><li>Added S1–S5 Light Cone Superimposition selectors.</li><li>Added selectable, ranked effect presets with conditions, stack counts and Eidolon requirements.</li><li>Added the searchable Buff and Debuff Compendium.</li><li>Added support for independent direct-hit damage multipliers.</li></ul>
+  </div>
+  <div class="changelog-entry">
+    <h3>v1.5.0</h3>
+    <ul>
+      <li>Added a direct-hit Damage Calculator, with CRIT outcomes and a multiplier breakdown.</li>
+      <li>Added unit and team selection to the Damage Calculator, including presets from the build guides.</li>
+      <li>Added individual relic, planar ornament and Light Cone selections, including mixed 2-piece relic setups.</li>
+      <li>Added E0–E6 selection per unit and manual Light Cone, relic, major Trace and Eidolon modifiers that contribute to direct-hit damage.</li>
       <li>Added Himeko • Nova’s build guide, bringing the total to 16 characters.</li>
       <li>Added Robin • Summeretto’s build guide, bringing the total to 15 characters.</li>
       <li>Added Ashveil’s build guide, bringing the total to 14 characters.</li>
@@ -2374,7 +2615,7 @@ height: 150px;
   © HoYoverse. All rights reserved.<br>
   This is an unofficial fan-made website and is not
   affiliated with or endorsed by HoYoverse.<br><br>
-  Current Version: v1.5.0
+  <span id="footer-version">Current Version: v2.0.0</span>
 </footer>
   </main>
 
@@ -2391,11 +2632,29 @@ height: 150px;
 </button>
 
 
-  <script>
+  
+<dialog id="update-dialog" aria-labelledby="update-dialog-title" aria-describedby="update-dialog-version">
+  <div class="update-dialog-header">
+    <div>
+      <h2 id="update-dialog-title">What's New</h2>
+      <p id="update-dialog-version"></p>
+    </div>
+    <button id="update-dialog-close" type="button" aria-label="Close update popup" autofocus>×</button>
+  </div>
+  <ul id="update-dialog-list"></ul>
+  <div class="update-dialog-actions">
+    <button id="update-dialog-view" type="button">View Full Change Log</button>
+    <button id="update-dialog-dismiss" type="button">Got it</button>
+  </div>
+</dialog>
+
+<script>
     const menu = document.getElementById('main-menu');
   const pages = {
   effective: document.getElementById('effective-page'),
   aha: document.getElementById('aha-page'),
+  damage: document.getElementById('damage-page'),
+  'buff-compendium': document.getElementById('buff-compendium-page'),
   guides: document.getElementById('guides-page'),
   acheron: document.getElementById('acheron-page'),
   'aha-guide': document.getElementById('aha-guide-page'),
@@ -2469,6 +2728,501 @@ height: 150px;
       document.getElementById(resultId).classList.add('show');
     }
 
+
+    // Standard direct-hit damage calculation (percent inputs).
+    function calculateDamage(values) {
+      const clamp = (x,min,max) => Math.max(min,Math.min(max,x));
+      const base = values.stat * values.skill / 100 + values.extra;
+      const effectiveCR = clamp(values.critRate / 100,0,1);
+      const defenceReduction = clamp((values.defReduction + values.defIgnore)/100,0,1);
+      const def = (values.level + 20) / ((values.level + 20) + (values.enemyLevel + 20) * (1-defenceReduction));
+      const effectiveRes = clamp((values.res - values.resPen)/100,-1,0.9);
+      const res = 1-effectiveRes;
+      const bonus = 1+values.bonus/100;
+      const vuln = 1+values.vuln/100;
+      const reduction = 1-values.reduction/100;
+      const independent=values.independent??1;
+      const noncrit = base * bonus * def * res * vuln * values.toughness * reduction * independent;
+      const critical = noncrit * (1+values.critDmg/100);
+      const critFactor = 1+effectiveCR * values.critDmg/100;
+      return {base,effectiveCR,def,effectiveRes,res,bonus,vuln,reduction,independent,noncrit,critical,critFactor,average:noncrit*critFactor,toughness:values.toughness};
+    }
+    const damageForm = document.getElementById('damage-form');
+    const damageError = document.getElementById('damage-error');
+    const damageResult = document.getElementById('damage-result');
+
+    // Read names, existing artwork paths and team presets from the build guides.
+    // All damage modifiers remain manual so no unverified character buffs are applied.
+    const damageTeamAliases = {'Eva':'Evanescia','YG':'Yao Guang','Aha':'Aeon ★ Aha','RobinSP':'Robin • Summeretto','MBlade':'Mortenax Blade','SW999':'Silver Wolf LV.999','Himeko Nova':'Himeko • Nova'};
+    const damageNormalize = name => {
+      const clean = name.trim().replace(/\s+/g,' ');
+      return damageTeamAliases[clean] || clean;
+    };
+    const damageRoster = new Map();
+    const damageGuideTeams = [];
+    document.querySelectorAll('#guides-page .character-button').forEach(button => {
+      const name = damageNormalize(button.querySelector('.character-name').textContent);
+      const image = button.querySelector('img');
+      damageRoster.set(name,image ? image.getAttribute('src') : '');
+      const guide = pages[button.dataset.open];
+      if (!guide) return;
+      const section = Array.from(guide.querySelectorAll('.guide-section')).find(node => /^Recommended Teams?$/.test(node.querySelector('h3')?.textContent.trim() || ''));
+      if (!section) return;
+      section.querySelectorAll('ol > li').forEach((li,index) => {
+        const slots = li.textContent.split(',').map(part => part.trim().split(/\s+or\s+/i).map(damageNormalize));
+        if (slots.length !== 4) return;
+        const combinations = slots.reduce((rows,choices) => rows.flatMap(row => choices.map(choice => [...row,choice])),[[]]);
+        combinations.forEach((team,variant) => {
+          if (new Set(team).size !== 4) return;
+          team.forEach(unit => { if (!damageRoster.has(unit)) damageRoster.set(unit,''); });
+          damageGuideTeams.push({name,number:index+1,variant: combinations.length > 1 ? String.fromCharCode(97+variant) : '',team});
+        });
+      });
+    });
+    const damageUnitSelects = Array.from({length:4},(_,i)=>document.getElementById('damage-unit-'+i));
+    const damageTeamPreset = document.getElementById('damage-team-preset');
+    const damageTeamSummary = document.getElementById('damage-team-summary');
+    const damageOption = (value,label) => new Option(label,value);
+    const damageUnitNames = [...damageRoster.keys()].sort((a,b)=>a.localeCompare(b));
+    damageUnitSelects.forEach(select => {
+      damageUnitNames.forEach(name => select.add(damageOption(name,name)));
+      select.add(damageOption('Other unit','Other unit'));
+    });
+
+    // Equipment catalogue: use existing guide names, not new assumptions about item effects.
+    const damageGearCatalog = {relic:new Set(),planar:new Set(),cone:new Set()};
+    const damageGearGuide = new Map();
+    const damageGearName = text => text.trim().replace(/\s+/g,' ').replace(/’/g,"'");
+    document.querySelectorAll('#guides-page .character-button').forEach(button=>{
+      const name=damageNormalize(button.querySelector('.character-name').textContent);
+      const guide=pages[button.dataset.open];
+      if(!guide) return;
+      const gear={relic:new Set(),planar:new Set(),cone:new Set()};
+      guide.querySelectorAll('.relic-card').forEach(card=>{
+        const label=card.querySelector('.relic-name');
+        if(!label) return;
+        const title=damageGearName(label.textContent);
+        // Mixed SPD cards are combinations, not individual sets.
+        if(/2\s*[×x]\s*2\s*pc/i.test(title)) return;
+        const isRelic=Array.from(card.querySelectorAll('.relic-effect strong')).some(node=>/^4\s*(pc|set)/i.test(node.textContent.trim()));
+        const type=isRelic?'relic':'planar';
+        gear[type].add(title); damageGearCatalog[type].add(title);
+      });
+      guide.querySelectorAll('.lightcone-card .lightcone-name').forEach(node=>{
+        const title=damageGearName(node.textContent);
+        if(title){gear.cone.add(title);damageGearCatalog.cone.add(title);}
+      });
+      damageGearGuide.set(name,gear);
+    });
+    const damageGearKeys=['eidolon','relic','relic2','planar','cone','superimposition'];
+    const damageGearSelects=Array.from({length:4},(_,i)=>Object.fromEntries(damageGearKeys.map(key=>[key,document.getElementById('damage-'+key+'-'+i)])));
+    const damageGearMemory=new Map();
+    const damageGearOwners=Array(4).fill(null);
+    const damageGearOwner=(unit,i)=>unit==='Other unit'?unit+' '+i:unit;
+    function damageGearOptions(select,type,unit,placeholder,extra=[]){
+      const catalog=damageGearCatalog[type];
+      const own=damageGearGuide.get(unit)?.[type]||new Set();
+      select.replaceChildren(damageOption('',placeholder));
+      extra.forEach(([value,label])=>select.add(damageOption(value,label)));
+      const addGroup=(name,items)=>{
+        if(!items.length) return;
+        const group=document.createElement('optgroup');group.label=name;
+        items.sort((a,b)=>a.localeCompare(b)).forEach(item=>group.append(damageOption(item,item)));
+        select.append(group);
+      };
+      addGroup('Listed in unit guide',[...own]);
+      addGroup('Other listed equipment',[...catalog].filter(item=>!own.has(item)));
+      select.add(damageOption('__other','Other / not listed'));
+    }
+    function damageGearSecond(i){
+      const {relic,relic2}=damageGearSelects[i];
+      const enabled=!!damageUnitSelects[i].value && !!relic.value;
+      relic2.disabled=!enabled;
+      damageGearSelects[i].superimposition.disabled=!damageUnitSelects[i].value || !damageGearSelects[i].cone.value;
+      Array.from(relic2.options).forEach(option=>{
+        option.disabled=!!relic.value && relic.value!=='__other' && option.value===relic.value;
+      });
+      if(!enabled|| (relic.value!=='__other' && relic2.value===relic.value)) relic2.value='';
+    }
+    function damageStoreGear(i){
+      const owner=damageGearOwners[i];
+      if(owner) damageGearMemory.set(owner,Object.fromEntries(damageGearKeys.map(key=>[key,damageGearSelects[i][key].value])));
+    }
+    function damageUpdateEquipment(){
+      damageUnitSelects.forEach((unitSelect,i)=>{
+        const unit=unitSelect.value;
+        const owner=damageGearOwner(unit,i);
+        const selects=damageGearSelects[i];
+        const detail=document.getElementById('damage-equipment-'+i);
+        detail.hidden=!unit;
+        if(damageGearOwners[i]!==owner){
+          damageGearOwners[i]=owner;
+          damageGearOptions(selects.relic,'relic',unit,'No relic set');
+          damageGearOptions(selects.relic2,'relic',unit,'4-piece of first set',[['__2pc','Only 2 pieces of first set']]);
+          damageGearOptions(selects.planar,'planar',unit,'No planar set');
+          damageGearOptions(selects.cone,'cone',unit,'No Light Cone selected');
+          const stored=damageGearMemory.get(owner)||{};
+          damageGearKeys.forEach(key=>{selects[key].value=stored[key]||(key==='eidolon'?'0':key==='superimposition'?'1':'');});
+        }
+        damageGearKeys.forEach(key=>{selects[key].disabled=!unit;});
+        damageGearSecond(i);
+      });
+    }
+    damageGearSelects.forEach((selects,i)=>{
+      damageGearKeys.forEach(key=>selects[key].addEventListener('change',()=>{
+        damageGearSecond(i);
+        damageStoreGear(i);
+        damageRefreshEffectSources();
+        damageResult.classList.remove('show');
+      }));
+    });
+
+    function damageUpdatePortraits() {
+      damageUnitSelects.forEach((select,i) => {
+        const img = document.getElementById('damage-portrait-'+i);
+        const placeholder = document.getElementById('damage-placeholder-'+i);
+        const name = select.value;
+        const path = damageRoster.get(name);
+        placeholder.textContent = name ? name.split(/\s+/).filter(x=>x!=='•'&&x!=='★').map(x=>x[0]).slice(0,2).join('') : '—';
+        img.onerror = () => {img.hidden=true;placeholder.hidden=false;};
+        if (path) { if (img.getAttribute('src') !== path || img.hidden) img.src=path; img.hidden=false; placeholder.hidden=true; }
+        else { img.hidden=true;img.removeAttribute('src');placeholder.hidden=false; }
+      });
+    }
+    function damageUpdateOptions() {
+      damageUnitSelects.forEach(select => {
+        const occupied = damageUnitSelects.filter(other=>other!==select).map(other=>other.value);
+        Array.from(select.options).forEach(option => { option.disabled = !!option.value && option.value !== 'Other unit' && occupied.includes(option.value); });
+      });
+      damageUpdatePortraits();
+      damageUpdateEquipment();
+      damageRefreshEffectSources();
+    }
+    function damageRefreshPresets() {
+      damageTeamPreset.replaceChildren(damageOption('','Custom team / solo'));
+      const attacker = damageUnitSelects[0].value;
+      const seen = new Set();
+      damageGuideTeams.forEach((entry,index) => {
+        if (!attacker || !entry.team.includes(attacker)) return;
+        const teammates = entry.team.filter(name=>name!==attacker);
+        const key = [...teammates].sort().join('|');
+        if (seen.has(key)) return;
+        seen.add(key);
+        damageTeamPreset.add(damageOption(String(index),entry.name+' · Team '+entry.number+entry.variant+' — '+teammates.join(', ')));
+      });
+    }
+    damageUnitSelects.forEach((select,i) => select.addEventListener('change',()=>{
+      if (i===0) {
+        damageUnitSelects.slice(1).forEach(ally=>{if(ally.value===select.value && select.value!=='Other unit') ally.value='';});
+        damageRefreshPresets();
+      }
+      damageTeamPreset.value='';
+      damageUpdateOptions();
+      damageResult.classList.remove('show');
+    }));
+    damageTeamPreset.addEventListener('change',()=>{
+      if (damageTeamPreset.value!=='') {
+        const attacker = damageUnitSelects[0].value;
+        const entry = damageGuideTeams[Number(damageTeamPreset.value)];
+        if(entry && entry.team.includes(attacker)) entry.team.filter(name=>name!==attacker).forEach((name,i)=>{damageUnitSelects[i+1].value=name;});
+      }
+      damageUpdateOptions();
+      damageResult.classList.remove('show');
+    });
+    damageForm.addEventListener('reset',()=>queueMicrotask(()=>{
+      damageEffectList.replaceChildren();
+      damagePresetState.clear();
+      damageGearMemory.clear();
+      damageGearOwners.fill(null);
+      damageRefreshPresets();
+      damageUpdateOptions();
+      damageTeamSummary.hidden=true;
+    }));
+
+    const damageEffectTypes={
+      statFlat:'Scaling stat (flat)',statPercent:'Scaling stat (% of base)',skill:'Skill multiplier (%)',
+      extra:'Extra base damage',critRate:'CRIT Rate (%)',critDmg:'CRIT DMG (%)',
+      bonus:'DMG Bonus (%)',defReduction:'DEF Reduction (%)',defIgnore:'DEF Ignore (%)',
+      resPen:'RES PEN / reduction (%)',vuln:'Vulnerability (%)',independent:'Independent DMG multiplier increase (%)',reduction:'Other damage reduction (%)'
+    };
+    const damageEffectList=document.getElementById('damage-effects-list');
+    const damageEffectEmpty=document.getElementById('damage-effects-empty');
+    const damageEffectTemplate=document.getElementById('damage-effect-template');
+    const damageEffectField=(row,key)=>row.querySelector('[data-field="'+key+'"]');
+    const damageEffectRows=()=>Array.from(damageEffectList.children);
+    function damageEffectSources(){
+      const sources=new Map([['__manual',{name:'Manual / no unit',rank:0}]]);
+      damageUnitSelects.forEach((select,i)=>{
+        if(!select.value)return;
+        const key=damageGearOwner(select.value,i);
+        sources.set(key,{name:select.value+(select.value==='Other unit'?' (slot '+(i+1)+')':''),rank:Number(damageGearSelects[i].eidolon.value)||0});
+      });
+      return sources;
+    }
+    function damageEffectEligibility(category,source,rank,enabled,sources){
+      if(!enabled)return {active:false,message:'Inactive.'};
+      const unit=sources.get(source);
+      if(!unit)return {active:false,message:'Source unit is not in the current team.'};
+      if(category==='Eidolon' && (source==='__manual'|| unit.rank<rank)){
+        return {active:false,message:source==='__manual'?'Select a source unit for an Eidolon effect.':'Requires E'+rank+'; source is E'+unit.rank+'.'};
+      }
+      return {active:true,message:'Applicable when this effect is active for the selected hit.'};
+    }
+    function damageRefreshEffectRow(row){
+      const sources=damageEffectSources();
+      const source=damageEffectField(row,'unit');
+      const prior=source.value||'__manual';
+      source.replaceChildren();
+      sources.forEach((item,key)=>source.add(damageOption(key,item.name+(key==='__manual'?'':' (E'+item.rank+')'))));
+      if(!sources.has(prior))source.add(damageOption(prior,prior+' (not in team)'));
+      source.value=prior;
+      const category=damageEffectField(row,'category').value;
+      damageEffectField(row,'rank-wrap').hidden=category!=='Eidolon';
+      const state=damageEffectEligibility(category,prior,Number(damageEffectField(row,'rank').value),damageEffectField(row,'enabled').checked,sources);
+      damageEffectField(row,'status').textContent=state.message;
+      damageEffectField(row,'value').disabled=!state.active;
+    }
+    function damageRefreshEffectSources(){
+      damageEffectRows().forEach(damageRefreshEffectRow);
+      damageEffectEmpty.hidden=damageEffectRows().length!==0;
+      damagePresetRender();
+    }
+    function damageAddEffect(category){
+      const row=damageEffectTemplate.content.firstElementChild.cloneNode(true);
+      damageEffectField(row,'category').value=category;
+      Object.entries(damageEffectTypes).forEach(([key,label])=>damageEffectField(row,'modifier').add(damageOption(key,label)));
+      const sources=damageEffectSources();
+      const source=damageEffectField(row,'unit');
+      sources.forEach((item,key)=>source.add(damageOption(key,item.name)));
+      source.value=damageUnitSelects[0].value?damageGearOwner(damageUnitSelects[0].value,0):'__manual';
+      row.addEventListener('change',()=>{damageRefreshEffectRow(row);damageResult.classList.remove('show');});
+      damageEffectField(row,'remove').addEventListener('click',()=>{row.remove();damageRefreshEffectSources();damageResult.classList.remove('show');});
+      damageEffectList.append(row);
+      damageRefreshEffectSources();
+      damageResult.classList.remove('show');
+    }
+    document.querySelectorAll('[data-damage-effect]').forEach(button=>button.addEventListener('click',()=>damageAddEffect(button.dataset.damageEffect)));
+    // Percentage stat bonuses use character + Light Cone base stat, not the already buffed total.
+    // Percentage points are additive within their category. Independent damage reductions multiply.
+    function applyDamageEffects(start,baseStat,entries){
+      const result={...start,independent:1};
+      let flat=0,percent=0,reductionFactor=1-start.reduction/100;
+      for(const {modifier,value} of entries){
+        if(!Object.prototype.hasOwnProperty.call(damageEffectTypes,modifier)||!Number.isFinite(value))throw new Error('Enter a valid value for every active effect.');
+        if(modifier==='statFlat')flat+=value;
+        else if(modifier==='statPercent')percent+=value;
+        else if(modifier==='independent'){
+          if(value< -100)throw new Error('Independent damage multiplier cannot be below -100%.');
+          result.independent*=1+value/100;
+        }else if(modifier==='reduction'){
+          if(value<0||value>100)throw new Error('Independent damage reduction must be between 0 and 100%.');
+          reductionFactor*=1-value/100;
+        }else result[modifier]+=value;
+      }
+      if(percent!==0 && (!Number.isFinite(baseStat)||baseStat<=0))throw new Error('Enter a positive base scaling stat to apply scaling-stat percentage effects.');
+      result.stat+=flat+baseStat*percent/100;
+      result.reduction=(1-reductionFactor)*100;
+      if(Object.values(result).some(n=>!Number.isFinite(n)))throw new Error('The combined modifiers are too large.');
+      if(result.stat<0||result.skill<0||result.extra<0||result.critDmg<0||result.bonus< -100||result.vuln< -100||result.defReduction<0||result.defIgnore<0||result.resPen<0)throw new Error('Combined modifiers produce an invalid negative value. Check your effect values.');
+      return result;
+    }
+    function damageCollectEffects(){
+      const sources=damageEffectSources();
+      return damageEffectRows().flatMap(row=>{
+        const category=damageEffectField(row,'category').value,unit=damageEffectField(row,'unit').value;
+        const rank=Number(damageEffectField(row,'rank').value);
+        if(!damageEffectEligibility(category,unit,rank,damageEffectField(row,'enabled').checked,sources).active)return [];
+        const input=damageEffectField(row,'value');
+        if(input.value.trim()===''||!input.validity.valid||!Number.isFinite(input.valueAsNumber))throw new Error('Enter a valid value for every active effect.');
+        return [{category,unit:sources.get(unit).name,name:damageEffectField(row,'name').value.trim(),modifier:damageEffectField(row,'modifier').value,value:input.valueAsNumber}];
+      });
+    }
+
+
+    // Numerical facts and paraphrased conditions, shared by calculator and compendium.
+    const damagePresetData={"cones":{"Along the Passing Shore":{"path":"Nihility","effects":[{"label":"Wearer CRIT DMG","modifier":"critDmg","value":[36,42,48,54,60],"scope":"self"},{"label":"Target has Mirage Fizzle","modifier":"bonus","value":[24,28,32,36,40],"scope":"self"},{"label":"Extra Ultimate DMG vs Mirage Fizzle","modifier":"bonus","value":[24,28,32,36,40],"scope":"self"}]},"Boundless Choreo":{"path":"Nihility","effects":[{"label":"Wearer CRIT Rate","modifier":"critRate","value":[8,10,12,14,16],"scope":"self"},{"label":"Target slowed or DEF reduced","modifier":"critDmg","value":[24,30,36,42,48],"scope":"self"}]},"Good Night and Sleep Well":{"path":"Nihility","effects":[{"label":"Target debuffs","modifier":"bonus","value":[12,15,18,21,24],"scope":"self","max":3,"stackLabel":"Debuffs"}]},"A Thankless Coronation":{"path":"Destruction","effects":[{"label":"Wearer CRIT DMG","modifier":"critDmg","value":[36,45,54,63,72],"scope":"self"},{"label":"After Ultimate","modifier":"statPercent","value":[40,50,60,70,80],"scope":"self","stat":"ATK"},{"label":"Additional ATK if Max Energy ≥300","modifier":"statPercent","value":[40,50,60,70,80],"scope":"self","stat":"ATK"}]},"A Trail of Bygone Blood":{"path":"Destruction","effects":[{"label":"Wearer CRIT Rate","modifier":"critRate","value":[12,14,16,18,20],"scope":"self"},{"label":"Skill / Ultimate DMG","modifier":"bonus","value":[24,28,32,36,40],"scope":"self"}]},"Baptism of Pure Thought":{"path":"Hunt","effects":[{"label":"Wearer CRIT DMG","modifier":"critDmg","value":[20,23,26,29,32],"scope":"self"},{"label":"Target debuffs","modifier":"critDmg","value":[8,9,10,11,12],"scope":"self","max":3,"stackLabel":"Debuffs"},{"label":"Disputation active","modifier":"bonus","value":[36,42,48,54,60],"scope":"self"},{"label":"Disputation: follow-up hit","modifier":"defIgnore","value":[24,28,32,36,40],"scope":"self"}]},"Cruising in the Stellar Sea":{"path":"Hunt","effects":[{"label":"Wearer CRIT Rate","modifier":"critRate","value":[8,10,12,14,16],"scope":"self"},{"label":"Target HP ≤50%","modifier":"critRate","value":[8,10,12,14,16],"scope":"self"},{"label":"After defeating an enemy","modifier":"statPercent","value":[20,25,30,35,40],"scope":"self","stat":"ATK"}]},"Dance at Sunset":{"path":"Destruction","effects":[{"label":"Wearer CRIT DMG","modifier":"critDmg","value":[36,42,48,54,60],"scope":"self"},{"label":"Firedance: follow-up hit","modifier":"bonus","value":[36,42,48,54,60],"scope":"self","max":2,"stackLabel":"Stacks"}]},"Dance! Dance! Dance!":{"path":"Harmony","effects":[]},"Dazzled by a Flowery World":{"path":"Elation","effects":[{"label":"Wearer CRIT DMG","modifier":"critDmg","value":[48,56,64,72,80],"scope":"self"}]},"Earthly Escapade":{"path":"Harmony","effects":[{"label":"Wearer CRIT DMG","modifier":"critDmg","value":[32,39,46,53,60],"scope":"self"},{"label":"Mask active: teammate CRIT Rate","modifier":"critRate","value":[10,11,12,13,14],"scope":"ally"},{"label":"Mask active: teammate CRIT DMG","modifier":"critDmg","value":[28,35,42,49,56],"scope":"ally"}]},"Eternal Calculus":{"path":"Erudition","effects":[{"label":"Wearer ATK","modifier":"statPercent","value":[8,9,10,11,12],"scope":"self","stat":"ATK"},{"label":"Previous attack targets hit","modifier":"statPercent","value":[4,5,6,7,8],"scope":"self","stat":"ATK","max":5,"stackLabel":"Targets"}]},"Flickering Stars":{"path":"Erudition","effects":[{"label":"Wearer CRIT Rate","modifier":"critRate","value":[18,21,24,27,30],"scope":"self"},{"label":"Radiant Crown active","modifier":"defIgnore","value":[20,24,28,32,36],"scope":"all","group":"flickering-crown"},{"label":"Radiant Crown: wearer Skill","modifier":"bonus","value":[72,84,96,108,120],"scope":"self"}]},"Gilgamesh Signature":{"path":"Destruction","effects":[{"label":"Wearer ATK","modifier":"statPercent","value":[18,21,24,27,30],"scope":"self","stat":"ATK"},{"label":"Ultimate energy consumed","modifier":"bonus","value":[0.2,0.25,0.3,0.35,0.4],"scope":"self","max":360,"stackLabel":"Energy consumed"},{"label":"King’s Entertainment active","modifier":"critDmg","value":[24,30,36,42,48],"scope":"all","group":"king-entertainment"}]},"Into the Unreachable Veil":{"path":"Erudition","effects":[{"label":"Wearer CRIT Rate","modifier":"critRate","value":[12,14,16,18,20],"scope":"self"},{"label":"After Ultimate: Skill / Ultimate DMG","modifier":"bonus","value":[60,70,80,90,100],"scope":"self"}]},"Long May Rainbows Adorn the Sky":{"path":"Remembrance","effects":[{"label":"After memosprite Skill","modifier":"vuln","value":[18,22.5,27,31.5,36],"scope":"all","group":"rainbow-vulnerability"}]},"Make Farewells More Beautiful":{"path":"Remembrance","effects":[{"label":"Wearer Max HP","modifier":"statPercent","value":[30,38,45,53,60],"scope":"self","stat":"Max HP"},{"label":"Death Flower active","modifier":"defIgnore","value":[30,35,40,45,50],"scope":"self"}]},"Memory's Curtain Never Falls":{"path":"Remembrance","effects":[{"label":"After Skill: team DMG","modifier":"bonus","value":[8,10,12,14,16],"scope":"all"}]},"Meshing Cogs":{"path":"Harmony","effects":[]},"Mushy Shroomy's Adventures":{"path":"Elation","effects":[]},"On the Fall of an Aeon":{"path":"Destruction","effects":[{"label":"Attack stacks","modifier":"statPercent","value":[8,10,12,14,16],"scope":"self","stat":"ATK","max":4,"stackLabel":"Stacks"},{"label":"After Weakness Break","modifier":"bonus","value":[12,15,18,21,24],"scope":"self"}]},"Rise and Sing":{"path":"Remembrance","effects":[{"label":"Wearer Max HP","modifier":"statPercent","value":[30,38,45,53,60],"scope":"self","stat":"Max HP"}]},"Something Irreplaceable":{"path":"Destruction","effects":[{"label":"Wearer ATK","modifier":"statPercent","value":[24,28,32,36,40],"scope":"self","stat":"ATK"},{"label":"After being hit or defeating an enemy","modifier":"bonus","value":[24,28,32,36,40],"scope":"self"}]},"Sweat Now, Cry Less":{"path":"Remembrance","effects":[{"label":"Wearer CRIT Rate","modifier":"critRate","value":[12,14,16,18,20],"scope":"self"},{"label":"Memosprite on field","modifier":"bonus","value":[24,27,30,33,36],"scope":"self"}]},"The Flower Remembers":{"path":"Remembrance","effects":[{"label":"Wearer CRIT DMG","modifier":"critDmg","value":[24,28,32,36,40],"scope":"self"},{"label":"Memosprite CRIT DMG only","modifier":"critDmg","value":[24,28,32,36,40],"scope":"self"}]},"The Story's Next Page":{"path":"Remembrance","effects":[{"label":"Wearer Max HP","modifier":"statPercent","value":[16,20,24,28,32],"scope":"self","stat":"Max HP"}]},"The Finale of a Lie":{"path":"Hunt","effects":[{"label":"Wearer CRIT Rate","modifier":"critRate","value":[18,21,24,27,30],"scope":"self"},{"label":"Umbra Devourer active","modifier":"statPercent","value":[40,50,60,70,80],"scope":"self","stat":"ATK"},{"label":"Umbra Devourer active","modifier":"vuln","value":[20,22,25,27,30],"scope":"all","group":"umbra-devourer"}]},"The Seriousness of Breakfast":{"path":"Erudition","effects":[{"label":"Wearer DMG","modifier":"bonus","value":[12,15,18,21,24],"scope":"self"},{"label":"Enemies defeated","modifier":"statPercent","value":[4,5,6,7,8],"scope":"self","stat":"ATK","max":3,"stackLabel":"Stacks"}]},"This Love, Forever":{"path":"Remembrance","effects":[{"label":"Blank active","modifier":"vuln","value":[10,12,14,16,18],"scope":"all"},{"label":"Verse active","modifier":"critDmg","value":[16,19,22,25,28],"scope":"all"},{"label":"Extra Blank when Blank + Verse active","modifier":"vuln","value":[6,7.8,9.8,12,14.4],"scope":"all"},{"label":"Extra Verse when both active","modifier":"critDmg","value":[9.6,12.35,15.4,18.75,22.4],"scope":"all"}]},"To Evernight's Stars":{"path":"Remembrance","effects":[{"label":"Wearer Max HP","modifier":"statPercent","value":[30,38,45,53,60],"scope":"self","stat":"Max HP"},{"label":"Noctis: allied memosprite hit","modifier":"defIgnore","value":[20,22,25,27,30],"scope":"all","group":"noctis"},{"label":"Noctis: wearer / own memosprite","modifier":"bonus","value":[30,38,45,53,60],"scope":"self"}]},"Until the Flowers Bloom Again":{"path":"Elation","effects":[{"label":"Wearer CRIT DMG","modifier":"critDmg","value":[60,75,90,105,120],"scope":"self"},{"label":"After Elation Skill","modifier":"vuln","value":[15,18.8,22.5,26.3,30],"scope":"all","group":"flowers-vulnerability"}]},"Upon the First Echo of \"Aha\"":{"path":"Elation","effects":[{"label":"After using Skill on another ally","modifier":"defIgnore","value":[16,18,20,22,24],"scope":"all","group":"aha-echo"}]},"Welcome to the Cosmic City":{"path":"Elation","effects":[]},"When She Decided to See":{"path":"Elation","effects":[{"label":"Great Fortune active","modifier":"critRate","value":[10,11,12,13,14],"scope":"all"},{"label":"Great Fortune active","modifier":"critDmg","value":[30,38,45,53,60],"scope":"all"}]},"Worrisome, Blissful":{"path":"Hunt","effects":[{"label":"Wearer CRIT Rate","modifier":"critRate","value":[18,21,24,27,30],"scope":"self"},{"label":"Follow-up hit","modifier":"bonus","value":[30,35,40,45,50],"scope":"self"},{"label":"Target Tame stacks","modifier":"critDmg","value":[12,14,16,18,20],"scope":"all","max":2,"stackLabel":"Stacks"}]},"A Little Getaway":{"path":"Elation","effects":[]},"A Star That Lights the Night":{"path":"Erudition","effects":[{"label":"Wearer DEF Ignore","modifier":"defIgnore","value":[32,36,40,44,48],"scope":"self"},{"label":"Sail stacks: Assist Skill","modifier":"bonus","value":[20,25,30,35,40],"scope":"self","max":3,"stackLabel":"Stacks"},{"label":"Ultimate with 3 Sail stacks","modifier":"bonus","value":[60,75,90,105,120],"scope":"self"}]}},"relics":{"Eagle of Twilight Line":[{"label":"Wind hit","modifier":"bonus","value":10,"scope":"self"}],"Izumo Gensei and Takama Divine Realm":[{"label":"Wearer ATK","modifier":"statPercent","value":12,"scope":"self","stat":"ATK"},{"label":"Another ally shares wearer’s Path","modifier":"critRate","value":12,"scope":"self"}],"World-Remaking Deliverer":[{"label":"Wearer CRIT Rate","modifier":"critRate","value":8,"scope":"self"},{"label":"After qualifying Basic ATK / Skill","modifier":"statPercent","value":24,"scope":"self","stat":"Max HP","pieces":4},{"label":"After qualifying Basic ATK / Skill","modifier":"bonus","value":15,"scope":"all","pieces":4}],"Amphoreus, The Eternal Land":[{"label":"Wearer CRIT Rate","modifier":"critRate","value":8,"scope":"self"}],"Dreamlit Actor":[{"label":"10+ Certified Banger; buff active","modifier":"critDmg","value":12,"scope":"all","pieces":4}],"God's Moment of Joy":[],"Ever-Glorious Magical Girl":[{"label":"Wearer CRIT DMG","modifier":"critDmg","value":16,"scope":"self"}],"Punklorde Stage Zero":[{"label":"Reached 40% Elation","modifier":"critDmg","value":20,"scope":"self","group":"punklorde-tier"},{"label":"Reached 80% Elation","modifier":"critDmg","value":32,"scope":"self","group":"punklorde-tier"}],"Sacerdos' Relived Ordeal":[{"label":"Single-target Skill / Ultimate buff","modifier":"critDmg","value":18,"scope":"all","max":2,"stackLabel":"Stacks","pieces":4}],"Sprightly Vonwacq":[],"Genius of Brilliant Stars":[{"label":"Quantum hit","modifier":"bonus","value":10,"scope":"self"},{"label":"Wearer DEF Ignore","modifier":"defIgnore","value":10,"scope":"self","pieces":4},{"label":"Extra vs Quantum-weak target","modifier":"defIgnore","value":10,"scope":"self","pieces":4}],"Scholar Lost in Erudition":[{"label":"Wearer CRIT Rate","modifier":"critRate","value":8,"scope":"self"},{"label":"Skill or Ultimate hit","modifier":"bonus","value":20,"scope":"self","pieces":4},{"label":"Next Skill after Ultimate","modifier":"bonus","value":25,"scope":"self","pieces":4}],"Tengoku@Livestream":[{"label":"Wearer CRIT DMG","modifier":"critDmg","value":16,"scope":"self"},{"label":"3+ SP spent in a turn","modifier":"critDmg","value":32,"scope":"self"}],"Rutilant Arena":[{"label":"Wearer CRIT Rate","modifier":"critRate","value":8,"scope":"self"},{"label":"70%+ CRIT Rate: Basic / Skill hit","modifier":"bonus","value":20,"scope":"self"}],"Bone Collection's Serene Demesne":[{"label":"Wearer Max HP","modifier":"statPercent","value":12,"scope":"self","stat":"Max HP"},{"label":"5,000+ Max HP","modifier":"critDmg","value":28,"scope":"self"}],"Poet of Mourning Collapse":[{"label":"Quantum hit","modifier":"bonus","value":10,"scope":"self"},{"label":"Out of combat SPD <110","modifier":"critRate","value":20,"scope":"self","group":"poet-tier","pieces":4},{"label":"Out of combat SPD <95","modifier":"critRate","value":32,"scope":"self","group":"poet-tier","pieces":4}],"The Wind-Soaring Valorous":[{"label":"Wearer ATK","modifier":"statPercent","value":12,"scope":"self","stat":"ATK"},{"label":"Wearer CRIT Rate","modifier":"critRate","value":6,"scope":"self","pieces":4},{"label":"After follow-up: Ultimate damage","modifier":"bonus","value":36,"scope":"self","pieces":4}],"Duran, Dynasty of Running Wolves":[{"label":"Merit: follow-up hit","modifier":"bonus","value":5,"scope":"self","max":5,"stackLabel":"Stacks"},{"label":"5 Merit stacks","modifier":"critDmg","value":25,"scope":"self"}],"Cosmic Life Sciences Institute":[{"label":"Energy above 200","modifier":"bonus","value":0.2,"scope":"self","max":160,"stackLabel":"Excess Max Energy"}],"Warrior Goddess of Sun and Thunder":[{"label":"Gentle Rain active","modifier":"critDmg","value":15,"scope":"all","group":"gentle-rain","pieces":4}],"Giant Tree of Rapt Brooding":[],"Lushaka, the Sunken Seas":[{"label":"Attacker is first in actual lineup; wearer is not","modifier":"statPercent","value":12,"scope":"ally","stat":"ATK","group":null}],"Penacony, Land of the Dreams":[{"label":"Attacker shares wearer's element","modifier":"bonus","value":10,"scope":"ally"}],"Diviner of Distant Reach":[{"label":"SPD ≥120","modifier":"critRate","value":10,"scope":"self","group":"diviner-tier","pieces":4},{"label":"SPD ≥160","modifier":"critRate","value":18,"scope":"self","group":"diviner-tier","pieces":4}],"The Ashblazing Grand Duke":[{"label":"Follow-up hit","modifier":"bonus","value":20,"scope":"self"},{"label":"Active ATK stacks","modifier":"statPercent","value":6,"scope":"self","stat":"ATK","max":8,"stackLabel":"Stacks","pieces":4}],"City of Converging Stars":[{"label":"After follow-up","modifier":"statPercent","value":24,"scope":"self","stat":"ATK"},{"label":"After defeating enemy: team buff","modifier":"critDmg","value":12,"scope":"all","group":"converging-stars"}],"As Navigator Isee Sees It":[{"label":"Wearer ATK","modifier":"statPercent","value":12,"scope":"self","stat":"ATK"},{"label":"Skill / Ultimate: active stacks","modifier":"bonus","value":18,"scope":"self","max":3,"stackLabel":"Stacks","pieces":4}],"Fallen Star Anchorage":[{"label":"Wearer CRIT Rate","modifier":"critRate","value":8,"scope":"self"},{"label":"Wearer and another ally are Trailblaze Companions","modifier":"critDmg","value":32,"scope":"self"}],"The Wondrous BananAmusement Park":[{"label":"Wearer CRIT DMG","modifier":"critDmg","value":16,"scope":"self"},{"label":"Own summon present","modifier":"critDmg","value":32,"scope":"self"}]},"characters":{"Acheron":[{"label":"A4: one qualifying Nihility teammate","modifier":"independent","value":15,"scope":"self","group":"abyss"},{"label":"A4: two qualifying Nihility teammates (or E2 requirement met)","modifier":"independent","value":60,"scope":"self","group":"abyss"},{"label":"A6: Thunder Core","modifier":"bonus","value":30,"scope":"self","max":3,"stackLabel":"Stacks"},{"label":"E1: debuffed target","modifier":"critRate","value":18,"scope":"self","rank":1},{"label":"E4: Ultimate hit","modifier":"vuln","value":8,"scope":"all","rank":4},{"label":"E6: damage treated as Ultimate","modifier":"resPen","value":20,"scope":"self","rank":6}],"Ashveil":[{"label":"A4: follow-up hit","modifier":"bonus","value":80,"scope":"self"},{"label":"A4: Gluttony on follow-up hit","modifier":"bonus","value":10,"scope":"self","max":18,"stackLabel":"Stacks"},{"label":"A6: allies' CRIT DMG","modifier":"critDmg","value":40,"scope":"all"},{"label":"A6: additional follow-up CRIT DMG","modifier":"critDmg","value":80,"scope":"all"},{"label":"E1: on field","modifier":"vuln","value":24,"scope":"all","group":"ashveil-e1","rank":1},{"label":"E1: target HP ≤50%","modifier":"vuln","value":36,"scope":"all","group":"ashveil-e1","rank":1},{"label":"E4: after Ultimate","modifier":"statPercent","value":40,"scope":"self","stat":"ATK","rank":4},{"label":"E6: Bait present","modifier":"resPen","value":20,"scope":"all","rank":6},{"label":"E6: accumulated Gluttony","modifier":"bonus","value":4,"scope":"self","max":30,"stackLabel":"Stacks","rank":6}],"Castorice":[{"label":"A6: Netherwing breath","modifier":"bonus","value":30,"scope":"self","max":6,"stackLabel":"Stacks"},{"label":"E1: qualifying hit, target HP ≤80%","modifier":"independent","value":20,"scope":"self","group":"castorice-e1","rank":1},{"label":"E1: qualifying hit, target HP ≤50%","modifier":"independent","value":40,"scope":"self","group":"castorice-e1","rank":1},{"label":"E6: Quantum hit","modifier":"resPen","value":20,"scope":"self","rank":6}],"Cyrene":[{"label":"A6: SPD ≥180","modifier":"bonus","value":20,"scope":"all"},{"label":"A6: SPD points above 180, Ice hit","modifier":"resPen","value":2,"scope":"self","max":60,"stackLabel":"Excess SPD"}],"Evanescia":[{"label":"A2: CRIT Rate","modifier":"critRate","value":30,"scope":"self"},{"label":"A4: Master Fox attacked","modifier":"vuln","value":12,"scope":"all"},{"label":"E1: All-Type RES PEN","modifier":"resPen","value":20,"scope":"self","rank":1},{"label":"E2: CRIT DMG","modifier":"critDmg","value":36,"scope":"self","rank":2}],"Evernight":[{"label":"A2: Evernight / Evey","modifier":"critRate","value":35,"scope":"self"},{"label":"A2: after HP consumption","modifier":"critDmg","value":15,"scope":"self"},{"label":"A6: 1 Remembrance, memosprite hit","modifier":"critDmg","value":5,"scope":"all","group":"evernight-a6"},{"label":"A6: 2 Remembrance, memosprite hit","modifier":"critDmg","value":15,"scope":"all","group":"evernight-a6"},{"label":"A6: 3 Remembrance, memosprite hit","modifier":"critDmg","value":50,"scope":"all","group":"evernight-a6"},{"label":"A6: 4 Remembrance, memosprite hit","modifier":"critDmg","value":65,"scope":"all","group":"evernight-a6"},{"label":"E1: memosprite hit, 4+ enemies","modifier":"independent","value":20,"scope":"all","group":"evernight-e1","rank":1},{"label":"E1: memosprite hit, 3 enemies","modifier":"independent","value":25,"scope":"all","group":"evernight-e1","rank":1},{"label":"E1: memosprite hit, 2 enemies","modifier":"independent","value":30,"scope":"all","group":"evernight-e1","rank":1},{"label":"E1: memosprite hit, 1 enemy","modifier":"independent","value":50,"scope":"all","group":"evernight-e1","rank":1},{"label":"E2: Evernight / Evey CRIT DMG","modifier":"critDmg","value":40,"scope":"self","rank":2},{"label":"E6: on field","modifier":"resPen","value":20,"scope":"all","rank":6}],"Himeko • Nova":[{"label":"E2: Ultimate / Assist hit","modifier":"independent","value":30,"scope":"self","rank":2},{"label":"E4: additional personal RES PEN after Assist Skill","modifier":"resPen","value":10,"scope":"self","rank":4},{"label":"E6: Fire hit","modifier":"resPen","value":20,"scope":"self","rank":6},{"label":"E6: Assist hit","modifier":"bonus","value":75,"scope":"all","rank":6}],"Hyacine":[{"label":"A2: Hyacine / Little Ica","modifier":"critRate","value":100,"scope":"self"},{"label":"A6: SPD >200","modifier":"statPercent","value":20,"scope":"self","stat":"Max HP"},{"label":"E1: After Rain active","modifier":"statPercent","value":50,"scope":"all","stat":"Max HP","rank":1},{"label":"E4: SPD above 200","modifier":"critDmg","value":2,"scope":"self","max":200,"stackLabel":"Excess SPD","rank":4},{"label":"E6: Little Ica on field","modifier":"resPen","value":20,"scope":"all","rank":6}],"Rin Tohsaka":[{"label":"A2: entering battle","modifier":"statPercent","value":150,"scope":"self","stat":"ATK"},{"label":"A2: Quantum hit","modifier":"resPen","value":15,"scope":"self"},{"label":"E2: Rin Skill hit","modifier":"bonus","value":30,"scope":"self","rank":2},{"label":"E2: ally Skill hit","modifier":"independent","value":30,"scope":"all","rank":2},{"label":"E6: All-Type RES PEN","modifier":"resPen","value":20,"scope":"self","rank":6}],"Robin • Summeretto":[{"label":"A6: Robin / Songbirds","modifier":"critRate","value":50,"scope":"self"},{"label":"A2: CRIT DMG branch, base","modifier":"critDmg","value":40,"scope":"ally"},{"label":"A2: CRIT DMG branch, Vibes","modifier":"critDmg","value":1.5,"scope":"ally","max":70,"stackLabel":"Vibes"},{"label":"E2: all allies","modifier":"resPen","value":18,"scope":"all","rank":2}],"Saber":[{"label":"A2: CRIT Rate","modifier":"critRate","value":20,"scope":"self"},{"label":"A6: after Skill","modifier":"critDmg","value":50,"scope":"self"},{"label":"A6: Core Resonance gained","modifier":"critDmg","value":4,"scope":"self","max":8,"stackLabel":"Stacks"},{"label":"E1: Ultimate hit","modifier":"bonus","value":60,"scope":"self","rank":1},{"label":"E2: accumulated Core Resonance","modifier":"defIgnore","value":1,"scope":"self","max":15,"stackLabel":"Stacks","rank":2},{"label":"E4: Wind hit","modifier":"resPen","value":8,"scope":"self","rank":4},{"label":"E4: Ultimate use stacks","modifier":"resPen","value":4,"scope":"self","max":3,"stackLabel":"Stacks","rank":4},{"label":"E6: Wind Ultimate hit","modifier":"resPen","value":20,"scope":"self","rank":6}],"Sparkle":[{"label":"A6: team ATK","modifier":"statPercent","value":45,"scope":"all","stat":"ATK"},{"label":"A6: Skill CRIT DMG buff active","modifier":"resPen","value":10,"scope":"ally"},{"label":"E1: Cipher active","modifier":"statPercent","value":40,"scope":"ally","stat":"ATK","rank":1},{"label":"E2: Talent stacks","modifier":"defReduction","value":10,"scope":"all","max":3,"stackLabel":"Stacks","rank":2}],"Tingyun":[{"label":"A4: Basic ATK hit","modifier":"bonus","value":40,"scope":"self"}],"Yao Guang":[{"label":"A4: CRIT DMG","modifier":"critDmg","value":60,"scope":"self"}],"Yunli":[{"label":"A6: Counter","modifier":"statPercent","value":30,"scope":"self","stat":"ATK"},{"label":"E1: Intuit Slash / Cull","modifier":"bonus","value":20,"scope":"self","rank":1},{"label":"E2: Counter","modifier":"defIgnore","value":20,"scope":"self","rank":2},{"label":"E6: Intuit Slash / Cull","modifier":"critRate","value":15,"scope":"self","rank":6},{"label":"E6: Intuit Slash / Cull physical hit","modifier":"resPen","value":20,"scope":"self","rank":6}],"Aeon ★ Aha":[],"Mortenax Blade":[{"label":"A6: Zone active","modifier":"bonus","value":50,"scope":"all"},{"label":"A6: Zone and other Nihility: Ultimate hit","modifier":"bonus","value":75,"scope":"all"},{"label":"A6: Zone without other Nihility, wearer hit","modifier":"bonus","value":75,"scope":"self"},{"label":"E1: Zone active","modifier":"resPen","value":20,"scope":"all","rank":1},{"label":"E2: follow-up hit","modifier":"bonus","value":75,"scope":"all","rank":2},{"label":"E4: Zone active","modifier":"bonus","value":50,"scope":"all","rank":4}],"Cerydra":[{"label":"A2: each 100 ATK over 2,000","modifier":"critDmg","value":18,"scope":"self","max":20,"stackLabel":"100 ATK increments"},{"label":"A4: CRIT Rate","modifier":"critRate","value":100,"scope":"self"},{"label":"E1: Military Merit holder","modifier":"defIgnore","value":16,"scope":"ally","rank":1},{"label":"E1: Peerage, Skill hit","modifier":"defIgnore","value":20,"scope":"ally","rank":1},{"label":"E2: Military Merit holder","modifier":"bonus","value":40,"scope":"ally","rank":2},{"label":"E2: Military Merit on teammate","modifier":"bonus","value":160,"scope":"self","rank":2},{"label":"E4: Ultimate multiplier","modifier":"skill","value":240,"scope":"self","rank":4}],"Pearl":[{"label":"E6: Deep Learning active","modifier":"resPen","value":20,"scope":"all","rank":6}],"Tribbie":[{"label":"A2: follow-up use stacks","modifier":"bonus","value":72,"scope":"self","max":3,"stackLabel":"Stacks"},{"label":"E4: Numinosity active","modifier":"defIgnore","value":18,"scope":"all","rank":4}],"Welt":[{"label":"A2: Weightless target, stacks","modifier":"bonus","value":10,"scope":"all","max":10,"stackLabel":"Stacks"},{"label":"A6: each 10% EHR above 40%","modifier":"statPercent","value":20,"scope":"self","stat":"ATK","max":4,"stackLabel":"10% EHR increments"}],"Dan Heng • Permansor Terrae":[{"label":"E1: Bondmate after Ultimate","modifier":"resPen","value":18,"scope":"ally","rank":1}],"RMC":[{"label":"E1: Mem’s Support active","modifier":"critRate","value":10,"scope":"ally","rank":1}],"Sunday":[{"label":"E1: Skill target (character hit)","modifier":"defIgnore","value":16,"scope":"ally","group":"sunday-e1","rank":1},{"label":"E1: Skill target (summon hit)","modifier":"defIgnore","value":40,"scope":"ally","group":"sunday-e1","rank":1},{"label":"E2: Beatified ally","modifier":"bonus","value":30,"scope":"ally","rank":2}],"Gilgamesh":[{"label":"A4: Interest gained","modifier":"critDmg","value":25,"scope":"self","max":6,"stackLabel":"Stacks"},{"label":"A6: team ATK","modifier":"statPercent","value":20,"scope":"all","stat":"ATK"},{"label":"A6: team CRIT DMG","modifier":"critDmg","value":20,"scope":"all"},{"label":"A6: target Max Energy above 140","modifier":"statPercent","value":1,"scope":"all","stat":"ATK","max":100,"stackLabel":"Excess Max Energy"},{"label":"A6: target Max Energy above 140","modifier":"critDmg","value":1,"scope":"all","max":100,"stackLabel":"Excess Max Energy"},{"label":"E1: King’s Acknowledgement active","modifier":"statPercent","value":60,"scope":"self","stat":"ATK","rank":1}]},"reference":{"Light Cone":{"Dance! Dance! Dance!":"Team action advance on Ultimate: S1–S5 16/18/20/22/24%.","Meshing Cogs":"Energy per attack or received hit, once per turn: S1–S5 4/5/6/7/8.","A Little Getaway":"Elation +20/25/30/35/40%; Elation Skill DEF ignore 8/10/12/14/16%.","Mushy Shroomy's Adventures":"Elation +12/14/16/18/20%; Elation damage vulnerability 6/7/8/9/10% after Elation Skill.","Welcome to the Cosmic City":"SPD +18/21/24/27/30%; Elation-only DEF ignore 20/24/28/32/36%; self-Ultimate Punchline 20/25/30/35/40.","Dazzled by a Flowery World":"Up to 3 extra SP capacity; Elation-only DEF ignore per spent SP 5/6/7/8/9%, max 4; team Elation 20/24/28/32/36% after 4 SP in a turn.","Rise and Sing":"Ultimate restores 1 SP; initial advance 30/33/35/38/40%; New Melody team SPD 20/25/30/35/40%.","Upon the First Echo of \"Aha\"":"Base SPD +12/14/16/18/20; Skill on another ally grants 10/12/14/16/18 Punchline subject to cooldown.","Long May Rainbows Adorn the Sky":"SPD +18/21/24/27/30%; separate HP-consumption-based additional hit not modeled.","Memory's Curtain Never Falls":"Wearer SPD +6/7.5/9/10.5/12%.","When She Decided to See":"SPD +18/21/24/27/30%; during Great Fortune ERR +12/14/16/18/20%; 15 fixed energy at wave start.","Until the Flowers Bloom Again":"ERR +10/11.5/13/14.5/16%, plus 0.3% per 10 excess Max Energy over 120 (up to 360 excess).","To Evernight's Stars":"Memosprite disappearance restores 8/10/12/14/16 Energy.","Gilgamesh Signature":"ERR +10/12.5/15/17.5/20%.","The Story's Next Page":"After memosprite attack, outgoing healing +12/15/18/21/24%.","This Love, Forever":"Wearer SPD +18/21/24/27/30%."},"Relic / Planar":{"Eagle of Twilight Line":"4pc: 25% action advance after Ultimate.","Sprightly Vonwacq":"2pc: ERR +5%; 40% initial advance when SPD ≥120.","God's Moment of Joy":"SPD +6%; 40% initial advance at ≥40% Elation.","Dreamlit Actor":"2pc SPD +6%; 4pc targeted ally Elation +16% after qualifying Skill or Ultimate.","Ever-Glorious Magical Girl":"4pc Elation-only DEF ignore 10%, plus up to 10% from accumulated Punchline.","Amphoreus, The Eternal Land":"Team SPD +8% while wearer’s memosprite is present.","Sacerdos' Relived Ordeal":"2pc SPD +6%.","Punklorde Stage Zero":"Elation +8%.","Giant Tree of Rapt Brooding":"SPD +6%; outgoing healing +12/20% at 135/180 SPD.","Warrior Goddess of Sun and Thunder":"2pc SPD +6%; 4pc active Gentle Rain adds another 6% SPD.","Diviner of Distant Reach":"2pc SPD +6%; first Elation Skill grants team 10% Elation (nonstacking).","Lushaka, the Sunken Seas":"ERR +5%.","Penacony, Land of the Dreams":"ERR +5%.","Poet of Mourning Collapse":"4pc SPD −8%."},"Character":{"Aeon ★ Aha":"A2 adds a separate 20% Elation hit and restores 1 SP; A4 grants Wishpower upon teammate healing/shielding; A6 grants 120/150% Elation at 125/150 SPD and 30% initial action advance. E1 grants team Elation merrymaking 15%; E4 affects True DMG and Certified Banger scaling. These are outside direct-hit mode.","Yao Guang":"A2 Elation +30% at 120 SPD and another 1% per excess SPD (cap 200); E1 allied Elation DEF ignore 20%; E2 active zone grants 12% SPD and 16% Elation; E4 boosts Elation Skill damage in the additional Aha turn; E6 modifies Elation damage.","Pearl":"A2 Elation scales with DEF above 2,400; E1 grants team Elation based on number of Elation teammates; E4 enhances Elation Skill grants.","Cyrene":"A2 memosprite Future; A4 opening Recollection depends on team; E2 modifies separate True DMG; E4 increases certain bounce multipliers.","Tingyun":"E1 gives Benediction target 20% SPD after Ultimate; E2 provides 5 Energy after target defeats an enemy; E4 modifies separate Benediction additional hit.","Robin • Summeretto":"A2 ATK branch uses 16% of Robin Max HP plus 0.4% per Vibe; E1 records damage for a separate True DMG hit. E6 doubles her memosprite skill multiplier.","Dan Heng • Permansor Terrae":"A2 Bondmate ATK is increased by 15% of Dan Heng’s ATK; A4 and A6 concern action, shielding and separate additional damage.","RMC":"A6 increases separate True DMG based on Max Energy; E4 also changes True DMG.","Tribbie":"A4 gains HP equal to 9% of team Max HP sum; E1 delivers separate True DMG.","Rin Tohsaka":"E1 changes enhanced skill and resources; E4 allows an additional personal Talent CRIT DMG stack.","Himeko • Nova":"A6 modifies a specific Orbital Annihilation Pulse bounce multiplier; E1 changes Assist Skill counts."}}};
+    const damagePresetState=new Map();
+    const damagePresetList=document.getElementById('damage-preset-list');
+    const damagePaths=new Map(Array.from(document.querySelectorAll('#guides-page .character-button'),b=>[damageNormalize(b.querySelector('.character-name').textContent),b.dataset.path]));
+    Object.entries({'Mortenax Blade':'Nihility','Cerydra':'Harmony','Pearl':'Elation','Tribbie':'Harmony','Welt':'Nihility','Dan Heng • Permansor Terrae':'Preservation','RMC':'Remembrance','Sunday':'Harmony','Gilgamesh':'Destruction','Archer':'Hunt','Sparxie':'Elation','Silver Wolf LV.999':'Elation','Robin':'Harmony','Huo Huo':'Abundance','Feixiao':'Hunt','Cipher':'Nihility','Anaxa':'Erudition','Mydei':'Destruction','Phainon':'Destruction','Seele':'Hunt','Dan Heng • Imbibitor Lunae':'Destruction','March 7th (Hunt)':'Hunt','EMC':'Elation'}).forEach(([name,path])=>{if(!damagePaths.has(name))damagePaths.set(name,path);});
+    function damagePresetApplicable(effect,i,scaling){
+      return !(effect.scope==='self'&&i!==0 || effect.scope==='ally'&&i===0 || effect.stat&&effect.stat!==scaling);
+    }
+    function damagePresetAmount(effect,rank,count){
+      const value=Array.isArray(effect.value)?effect.value[Math.max(0,Math.min(4,rank-1))]:effect.value;
+      return value*(effect.max?count:1);
+    }
+    function damageMakePresets(){
+      const result=[];
+      const scaling=document.getElementById('damage-scaling').value;
+      damageUnitSelects.forEach((select,i)=>{
+        const unit=select.value;
+        if(!unit)return;
+        const gear=damageGearSelects[i],rank=Number(gear.superimposition.value)||1,eidolon=Number(gear.eidolon.value)||0;
+        const owner=damageGearOwner(unit,i);
+        function add(list,category,source,pieces=2){
+          (list||[]).forEach((effect,index)=>{
+            if((effect.rank||0)>eidolon || (effect.pieces||2)>pieces || !damagePresetApplicable(effect,i,scaling))return;
+            const type=category==='Character'?(effect.rank?'Eidolon':'Major Trace'):category;
+            const key=[owner,type,source,index].join('|');
+            result.push({key,owner,unit,source,category:type,effect,rank,group:effect.group || null});
+          });
+        }
+        const selectedCone=gear.cone.value,cone=damagePresetData.cones[selectedCone],path=damagePaths.get(unit);
+        if(cone&&(!path||cone.path===path))add(cone.effects,'Light Cone',selectedCone);
+        if(gear.relic.value){
+          add(damagePresetData.relics[gear.relic.value],'Relic / Planar',gear.relic.value,gear.relic2.value?2:4);
+          if(gear.relic2.value&&gear.relic2.value!=='__2pc')add(damagePresetData.relics[gear.relic2.value],'Relic / Planar',gear.relic2.value,2);
+        }
+        if(gear.planar.value)add(damagePresetData.relics[gear.planar.value],'Relic / Planar',gear.planar.value,2);
+        add(damagePresetData.characters[unit],'Character',unit);
+      });
+      return result;
+    }
+    function damagePresetLabel(p,count){
+      return p.effect.label+' · '+damageEffectTypes[p.effect.modifier]+' +'+Number(damagePresetAmount(p.effect,p.rank,count).toFixed(4));
+    }
+    function damagePresetRender(){
+      const previousOpen=new Set(Array.from(damagePresetList.querySelectorAll('details[open]'),node=>node.dataset.owner));
+      const first=damagePresetList.children.length===0;
+      damagePresetList.replaceChildren();
+      const presets=damageMakePresets();
+      const selected=damageUnitSelects.filter(s=>s.value);
+      if(!selected.length){const p=document.createElement('p');p.className='damage-team-help';p.textContent='Select a unit and its equipment to see available effects.';damagePresetList.append(p);return;}
+      damageUnitSelects.forEach((unitSelect,i)=>{
+        const unit=unitSelect.value;if(!unit)return;
+        const gear=damageGearSelects[i],owner=damageGearOwner(unit,i),items=presets.filter(p=>p.owner===owner);
+        const detail=document.createElement('details');detail.className='damage-preset-unit';detail.dataset.owner=owner;detail.open=first||previousOpen.has(owner)||!previousOpen.size;
+        const heading=document.createElement('summary');heading.textContent=unit+' (E'+gear.eidolon.value+') · '+items.length+' applicable choices';detail.append(heading);
+        const cone=damagePresetData.cones[gear.cone.value],path=damagePaths.get(unit);
+        if(cone&&path&&path!==cone.path){const p=document.createElement('p');p.className='damage-team-help';p.textContent='Selected Light Cone Path does not match this unit; its passive is excluded.';detail.append(p);}
+        if(cone&&!path){const p=document.createElement('p');p.className='damage-team-help';p.textContent='Unit Path is not known here. Only activate the Light Cone if its Path matches.';detail.append(p);}
+        if(!items.length){const p=document.createElement('p');p.className='damage-team-help';p.textContent='No supported direct-hit effects for this setup. Use manual effects for any unlisted modifiers.';detail.append(p);}
+        items.forEach(p=>{
+          const state=damagePresetState.get(p.key)||{checked:false,count:1};
+          if(!damagePresetState.has(p.key))damagePresetState.set(p.key,state);
+          const row=document.createElement('div');row.className='damage-preset-row';
+          const label=document.createElement('label'),check=document.createElement('input');check.type='checkbox';check.checked=state.checked;
+          const words=document.createElement('span'),line=document.createElement('span'),sub=document.createElement('small');
+          line.textContent=damagePresetLabel(p,state.count);sub.textContent=p.category+' · '+p.source+(p.category==='Light Cone'?' · S'+p.rank:p.effect.pieces?' · '+p.effect.pieces+'pc':'');
+          words.append(line,sub);label.append(check,words);row.append(label);
+          check.addEventListener('change',()=>{state.checked=check.checked;damageResult.classList.remove('show');});
+          if(p.effect.max){
+            const box=document.createElement('div');box.className='damage-preset-stack';
+            const l=document.createElement('label'),choice=document.createElement('select');l.textContent=p.effect.stackLabel||'Stacks';
+            for(let x=0;x<=p.effect.max;x++)choice.add(damageOption(String(x),String(x)));
+            choice.value=String(state.count);
+            choice.addEventListener('change',()=>{state.count=Number(choice.value);line.textContent=damagePresetLabel(p,state.count);damageResult.classList.remove('show');});
+            l.append(choice);box.append(l);row.append(box);
+          }
+          detail.append(row);
+        });damagePresetList.append(detail);
+      });
+    }
+    function damageCollectPresets(){
+      const chosen=damageMakePresets().flatMap(p=>{
+        const state=damagePresetState.get(p.key);if(!state?.checked)return [];
+        const value=damagePresetAmount(p.effect,p.rank,state.count);
+        return value===0?[]:[{category:p.category,unit:p.unit,name:p.source+' — '+p.effect.label,modifier:p.effect.modifier,value,group:p.group}];
+      });
+      return damageDeduplicatePresets(chosen);
+    }
+    function damageDeduplicatePresets(chosen){
+      const distinct=[],groups=new Map();
+      chosen.forEach(e=>{
+        if(!e.group){distinct.push(e);return;}
+        const k=e.group+'|'+e.modifier;
+        if(!groups.has(k)||e.value>groups.get(k).value)groups.set(k,e);
+      });
+      return [...distinct,...groups.values()];
+    }
+    document.getElementById('damage-clear-presets').addEventListener('click',()=>{damagePresetState.clear();damagePresetRender();damageResult.classList.remove('show');});
+    document.getElementById('damage-scaling').addEventListener('change',()=>{damagePresetRender();damageResult.classList.remove('show');});
+    // Compendium uses exactly the same values as the selectable preset catalogue.
+    const compendiumGrid=document.getElementById('compendium-grid');
+    const compendiumSearch=document.getElementById('compendium-search');
+    const compendiumFilter=document.getElementById('compendium-filter');
+    const compendiumCards=[];
+    function compendiumAddCard(category,source,effects,reference){
+      const card=document.createElement('article');card.className='compendium-card';
+      const badge=document.createElement('div');badge.className='compendium-category';badge.textContent=category;
+      const h=document.createElement('h3');h.textContent=source;card.append(badge,h);
+      if(effects.length){const ul=document.createElement('ul');effects.forEach(effect=>{
+        const li=document.createElement('li');
+        const amount=Array.isArray(effect.value)?effect.value.join(' / '):String(effect.value);
+        li.textContent=effect.label+' — '+damageEffectTypes[effect.modifier]+': '+amount+(effect.max?' per '+(effect.stackLabel||'stack').toLowerCase()+' (max '+effect.max+')':'')+(effect.stat?' · '+effect.stat:'')+(effect.pieces?' · '+effect.pieces+'pc':'')+(effect.rank?' · E'+effect.rank:'')+' · '+(effect.scope==='self'?'Wearer only':effect.scope==='ally'?'Other ally':'Team / target');
+        ul.append(li);
+      });card.append(ul);}
+      if(reference){const p=document.createElement('p');p.className='compendium-reference';p.textContent='Reference only: '+reference;card.append(p);}
+      if(!effects.length&&!reference){const p=document.createElement('p');p.className='compendium-reference';p.textContent='No supported direct-hit modifier collected.';card.append(p);}
+      compendiumGrid.append(card);compendiumCards.push({card,category,text:card.textContent.toLowerCase(),count:effects.length});
+    }
+    Object.entries(damagePresetData.cones).sort(([a],[b])=>a.localeCompare(b)).forEach(([source,cone])=>compendiumAddCard('Light Cone',source,cone.effects,damagePresetData.reference['Light Cone'][source]));
+    Object.entries(damagePresetData.relics).sort(([a],[b])=>a.localeCompare(b)).forEach(([source,effects])=>compendiumAddCard('Relic / Planar',source,effects,damagePresetData.reference['Relic / Planar'][source]));
+    Object.entries(damagePresetData.characters).sort(([a],[b])=>a.localeCompare(b)).forEach(([source,effects])=>{
+      const traces=effects.filter(e=>!e.rank),eidolons=effects.filter(e=>e.rank);
+      if(traces.length)compendiumAddCard('Major Trace',source,traces,'');
+      if(eidolons.length)compendiumAddCard('Eidolon',source,eidolons,'');
+      const note=damagePresetData.reference.Character[source];
+      if(note||!effects.length)compendiumAddCard('Reference only',source,[],note);
+    });
+    function compendiumRefresh(){
+      const terms=compendiumSearch.value.toLowerCase().trim().split(/\s+/).filter(Boolean),category=compendiumFilter.value;
+      let count=0,entries=0;
+      compendiumCards.forEach(item=>{const visible=(!category||item.category===category||(category==='Reference only'&&item.text.includes('reference only:')))&&terms.every(term=>item.text.includes(term));item.card.hidden=!visible;if(visible){count++;entries+=item.count;}});
+      document.getElementById('compendium-count').textContent=count?count+' sources · '+entries+' supported modifier entries':'No matching effects.';
+    }
+    compendiumSearch.addEventListener('input',compendiumRefresh);compendiumFilter.addEventListener('change',compendiumRefresh);compendiumRefresh();
+
+    damageRefreshPresets();
+    damageUpdateOptions();
+
+    function updateDamageResult(event) {
+      if (event) event.preventDefault();
+      damageError.textContent = '';
+      damageResult.classList.remove('show');
+      const inputs=Array.from(damageForm.querySelectorAll('input[type="number"]'));
+      if (inputs.some(input => !input.disabled && (input.value.trim()==='' || !Number.isFinite(input.valueAsNumber) || !input.validity.valid))) {
+        damageError.textContent = 'Enter a valid value in every field. Check the allowed ranges and levels.';
+        return;
+      }
+      const get = key => Number(document.getElementById('damage-'+key).value);
+      const startingValues = {
+        stat:get('stat'),skill:get('skill'),extra:get('extra'),level:get('level'),
+        critRate:get('crit-rate'),critDmg:get('crit-dmg'),bonus:get('bonus'),
+        enemyLevel:get('enemy-level'),defReduction:get('def-reduction'),defIgnore:get('def-ignore'),
+        res:get('res'),resPen:get('res-pen'),vuln:get('vuln'),reduction:get('reduction'),toughness:get('toughness')
+      };
+      let entries, totals;
+      try { entries=[...damageCollectPresets(),...damageCollectEffects()]; totals=applyDamageEffects(startingValues,get('base-stat'),entries); }
+      catch(error){damageError.textContent=error.message;return;}
+      const model=calculateDamage(totals);
+      if (Object.values(model).some(n => !Number.isFinite(n))) {
+        damageError.textContent = 'The result is too large. Enter smaller numeric values.';
+        return;
+      }
+      const fmt = n => n.toLocaleString(undefined,{maximumFractionDigits:2});
+      const factor = n => '×'+n.toLocaleString(undefined,{minimumFractionDigits:3,maximumFractionDigits:4});
+      const pct = n => (n*100).toLocaleString(undefined,{maximumFractionDigits:2})+'%';
+      const results = {'noncrit':fmt(model.noncrit),'critical':fmt(model.critical),'average':fmt(model.average),
+        'final-stat':fmt(totals.stat),'final-skill':fmt(totals.skill)+'%','final-cd':fmt(totals.critDmg)+'%',
+        'base':fmt(model.base),'bonus-mult':factor(model.bonus),'def-mult':factor(model.def),
+        'effective-res':pct(model.effectiveRes),'res-mult':factor(model.res),'vuln-mult':factor(model.vuln),
+        'tough-mult':factor(model.toughness),'independent-mult':factor(model.independent),'reduction-mult':factor(model.reduction),
+        'effective-cr':pct(model.effectiveCR),'crit-mult':factor(model.critFactor)};
+      Object.entries(results).forEach(([key,value]) => {document.getElementById('damage-'+key).textContent=value;});
+      const lineup = damageUnitSelects.map((select,i)=>select.value?select.value+' E'+damageGearSelects[i].eidolon.value:'').filter(Boolean);
+      damageTeamSummary.hidden = lineup.length===0;
+      damageTeamSummary.textContent = lineup.join(' • ');
+      const list=document.getElementById('damage-applied-effects');list.replaceChildren();
+      entries.forEach(entry=>{const li=document.createElement('li');li.textContent=entry.unit+' — '+entry.category+(entry.name?' · '+entry.name:'')+': '+damageEffectTypes[entry.modifier]+' '+(entry.value>=0?'+':'')+fmt(entry.value);list.append(li);});
+      document.getElementById('damage-applied-details').hidden=entries.length===0;
+      document.getElementById('damage-applied-title').textContent='Applied extra effects ('+entries.length+')';
+      damageResult.classList.add('show');
+    }
+    damageForm.addEventListener('submit',updateDamageResult);
+    damageForm.addEventListener('input',() => { damageResult.classList.remove('show'); damageError.textContent=''; });
+    damageForm.addEventListener('reset',() => { damageResult.classList.remove('show'); damageError.textContent=''; });
     document.getElementById('effective-form').addEventListener('submit', event => {
       event.preventDefault();
       const error = document.getElementById('effective-error');
@@ -2591,6 +3345,68 @@ document.querySelectorAll('.filter-buttons').forEach(group => {
   });
 });
 filterGuides();
+</script>
+<script>
+
+// Show the latest Change Log entry once per update.
+// To publish a new update, add a new .changelog-entry at the top of the Change Log.
+(() => {
+  const latest = document.querySelector('#changelog-page .changelog-entry');
+  const dialog = document.getElementById('update-dialog');
+  if (!latest || !dialog) return;
+  const heading = latest.querySelector('h3');
+  const list = latest.querySelector('ul');
+  if (!heading || !list) return;
+  const versionHeading = heading.cloneNode(true);
+  versionHeading.querySelectorAll('.latest-version').forEach(badge => badge.remove());
+  const version = versionHeading.textContent.trim();
+  const items = Array.from(list.querySelectorAll('li'), li => li.textContent.trim()).filter(Boolean);
+  if (!version || !items.length) return;
+
+  // Use the actual latest entry, not a second hard-coded version or changelog.
+  const signature = JSON.stringify([version, items]);
+  ['#main-menu .version-number', '#footer-version'].forEach(selector => {
+    const label = document.querySelector(selector);
+    if (label) label.textContent = 'Current Version: ' + version;
+  });
+  const storageKey = 'luci-starward:last-seen-changelog';
+  function getSeenUpdate() {
+    try { const saved = localStorage.getItem(storageKey); if (saved !== null) return saved; } catch (_) {}
+    try { return sessionStorage.getItem(storageKey); } catch (_) { return null; }
+  }
+  function rememberUpdate() {
+    try { localStorage.setItem(storageKey, signature); return; } catch (_) {}
+    try { sessionStorage.setItem(storageKey, signature); } catch (_) {}
+  }
+  if (getSeenUpdate() === signature || typeof dialog.showModal !== 'function') return;
+
+  document.getElementById('update-dialog-version').textContent = 'Version ' + version;
+  const popupList = document.getElementById('update-dialog-list');
+  items.forEach(item => {
+    const li = document.createElement('li');
+    li.textContent = item;
+    popupList.appendChild(li);
+  });
+  function dismiss() { if (dialog.open) dialog.close(); }
+  document.getElementById('update-dialog-close').addEventListener('click', dismiss);
+  document.getElementById('update-dialog-dismiss').addEventListener('click', dismiss);
+  document.getElementById('update-dialog-view').addEventListener('click', () => {
+    dismiss();
+    showPage('changelog');
+  });
+  dialog.addEventListener('click', event => {
+    // A click outside the dialog box (on the backdrop) dismisses it.
+    if (event.target !== dialog) return;
+    const rect = dialog.getBoundingClientRect();
+    if (event.clientX < rect.left || event.clientX > rect.right ||
+        event.clientY < rect.top || event.clientY > rect.bottom) dismiss();
+  });
+  dialog.addEventListener('close', () => document.documentElement.classList.remove('update-dialog-open'));
+  dialog.showModal(); // Native dialog supports Escape and traps keyboard focus.
+  document.documentElement.classList.add('update-dialog-open');
+  rememberUpdate();
+})();
+
 </script>
 </body>
 </html>
