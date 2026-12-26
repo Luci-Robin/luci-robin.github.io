@@ -869,7 +869,7 @@ height: 150px;
 
 .damage-preset-library {border:1px solid var(--border);border-radius:12px;padding:15px;margin-top:14px;background:rgba(30,19,45,.35);}
 .damage-preset-heading {display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;}
-.damage-preset-heading h3 {margin:0;}
+.damage-preset-heading h3 {margin:0;} .damage-preset-actions{display:flex;gap:8px;align-items:center;flex-wrap:wrap;}
 .damage-preset-unit {border:1px solid var(--border);border-radius:10px;padding:10px;margin-top:10px;}
 .damage-preset-unit>summary,.damage-manual-effects>summary {color:var(--accent-hover);cursor:pointer;font-weight:700;}
 .damage-preset-row {display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center;padding:9px 0;border-bottom:1px solid var(--border);}
@@ -998,7 +998,7 @@ html.update-dialog-open { overflow: hidden; }
           <span class="arrow" aria-hidden="true">›</span>
         </button>
       </div>
-      <p class="version-number">Current Version: v2.1.1</p>
+      <p class="version-number">Current Version: v2.1.2</p>
     </section>
 
     <section class="panel hidden" id="effective-page" aria-labelledby="effective-title">
@@ -1373,9 +1373,9 @@ html.update-dialog-open { overflow: hidden; }
       <legend>Additional Effect Modifiers</legend>
       <p class="damage-team-help">Choose applicable in-combat presets for this hit. Passive character-sheet Light Cone bonuses and standard two-piece cavern relic effects are not reapplied. Pioneer’s conditional two-piece bonus and conditional Planar Ornament effects remain available. Only add combat effects not already included in the entered stats.</p>
       <div class="damage-preset-library">
-        <div class="damage-preset-heading"><h3>Available effects</h3><button type="button" class="damage-effect-add" id="damage-clear-presets">Clear selections</button></div>
+        <div class="damage-preset-heading"><h3>Available effects</h3><div class="damage-preset-actions"><button type="button" class="damage-effect-add" id="damage-select-all-presets">Select All</button><button type="button" class="damage-effect-add" id="damage-clear-presets">Clear selections</button></div></div>
         <div id="damage-preset-list"></div>
-        <p class="damage-team-help">Activate conditions and enter actual combat-state values (such as HP loss, stacks or number of hits landing on the selected enemy). Formula presets calculate the numerical effects; combat timing is not simulated. Only compatible modifier categories appear for each formula. Check that each effect applies to the selected damage type; unlisted effects can be entered manually.</p>
+        <p class="damage-team-help">Activate conditions and enter actual combat-state values (such as HP loss, stacks or number of hits landing on the selected enemy). Formula presets calculate the numerical effects; combat timing is not simulated. Select All checks every available preset for the selected team and formula, without changing stack counts or component scopes. Review conditional effects before calculating; some may not occur together. Unlisted effects can be entered manually.</p>
         <button type="button" class="damage-effect-add" data-open="buff-compendium">View Buff and Debuff Compendium</button>
       </div>
       <details class="damage-manual-effects"><summary>Additional manual effects</summary>
@@ -2527,7 +2527,10 @@ html.update-dialog-open { overflow: hidden; }
 
 
   <div class="changelog-entry">
-    <h3>v2.1.1 <span class="latest-version">Latest</span></h3><ul><li>Added Pearl’s signature Light Cone, Colors for Tomorrow, with its S1–S5 combat vulnerability effect.</li><li>Prioritized each unit’s identified signature Light Cone at the top of its equipment choices.</li><li>Added Pearl’s signature to the Buff and Debuff Compendium; its passive DEF is included in out-of-combat stats.</li></ul>
+    <h3>v2.1.2 <span class="latest-version">Latest</span></h3><ul><li>Added Select All to the additional effect selector, preserving existing stack counts and damage component scopes.</li></ul>
+  </div>
+  <div class="changelog-entry">
+    <h3>v2.1.1</h3><ul><li>Added Pearl’s signature Light Cone, Colors for Tomorrow, with its S1–S5 combat vulnerability effect.</li><li>Prioritized each unit’s identified signature Light Cone at the top of its equipment choices.</li><li>Added Pearl’s signature to the Buff and Debuff Compendium; its passive DEF is included in out-of-combat stats.</li></ul>
   </div>
   <div class="changelog-entry">
     <h3>v2.1.0</h3><ul><li>Changed unit stat inputs to out-of-combat character-sheet values.</li><li>Prevented passive Light Cone and two-piece cavern relic bonuses from being applied twice.</li><li>Added Pioneer Diver of Dead Waters combat effects and retained conditional Planar Ornament bonuses.</li><li>Preserved effective CRIT Rate calculations and labelled excluded effects in the Compendium.</li><li>Added configurable combined damage calculations in v2.0.8; all modes now use the same stat input convention.</li></ul>
@@ -2709,7 +2712,7 @@ html.update-dialog-open { overflow: hidden; }
   © HoYoverse. All rights reserved.<br>
   This is an unofficial fan-made website and is not
   affiliated with or endorsed by HoYoverse.<br><br>
-  <span id="footer-version">Current Version: v2.1.1</span>
+  <span id="footer-version">Current Version: v2.1.2</span>
 </footer>
   </main>
 
@@ -3356,6 +3359,7 @@ html.update-dialog-open { overflow: hidden; }
       const first=damagePresetList.children.length===0;
       damagePresetList.replaceChildren();
       const presets=damageMakePresets();
+      document.getElementById("damage-select-all-presets").disabled=!presets.length;
       const selected=damageUnitSelects.filter(s=>s.value);
       if(!selected.length){const p=document.createElement('p');p.className='damage-team-help';p.textContent='Select a unit and its equipment to see available effects.';damagePresetList.append(p);return;}
       damageUnitSelects.forEach((unitSelect,i)=>{
@@ -3420,6 +3424,17 @@ html.update-dialog-open { overflow: hidden; }
       });
       return [...distinct,...groups.values()];
     }
+    function damageSelectAllPresets(){
+      damageMakePresets().forEach(p=>{
+        const state=damagePresetState.get(p.key)||{count:p.effect.defaultCount??1,fields:(p.effect.fields||[]).map(()=>0)};
+        state.checked=true;
+        damagePresetState.set(p.key,state);
+      });
+      damagePresetRender();
+      damageError.textContent='';
+      damageResult.classList.remove('show');
+    }
+    document.getElementById('damage-select-all-presets').addEventListener('click',damageSelectAllPresets);
     document.getElementById('damage-clear-presets').addEventListener('click',()=>{damagePresetState.clear();damagePresetRender();damageResult.classList.remove('show');});
     document.getElementById('damage-scaling').addEventListener('change',()=>{damagePresetRender();damageResult.classList.remove('show');});
     document.getElementById('damage-element').addEventListener('change',()=>{damagePresetRender();damageResult.classList.remove('show');});
