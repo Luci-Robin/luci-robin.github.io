@@ -1296,7 +1296,7 @@ html.update-dialog-open { overflow: hidden; }
         <div id="damage-eva-a2-wrap" hidden><label for="damage-eva-a2">A2 extra Ultimate bounces</label><select id="damage-eva-a2"><option value="yes">Enabled</option><option value="no">Disabled</option></select></div>
         <div id="damage-eva-bounces-wrap" hidden><label for="damage-eva-bounces">Ultimate bounces hitting selected enemy</label><input id="damage-eva-bounces" type="number" value="9" min="0" max="9" step="1" required><small id="damage-eva-bounce-help"></small></div>
       </div>
-      <p id="damage-ability-status" class="damage-team-help" aria-live="polite"></p>
+      <p id="damage-ability-status" class="damage-team-help" aria-live="polite"></p><p class="damage-team-help">Ability data: <a href="https://hsr.nanoka.cc/character" target="_blank" rel="noopener noreferrer">Nanoka character database</a>.</p>
 <button id="damage-ability-retry" type="button" class="back" hidden>Retry ability data</button>
 <div id="damage-ability-variant-wrap" hidden><label for="damage-ability-variant">Character data variant</label><select id="damage-ability-variant"></select></div>
 <div id="damage-ability-data-options" class="damage-fields" hidden><div><label for="damage-ability-level">Trace level</label><select id="damage-ability-level"><option value="auto">Automatic</option></select></div><div><label for="damage-ability-component">Damage component</label><select id="damage-ability-component"><option value="">Manual</option></select></div></div>
@@ -3723,13 +3723,15 @@ html.update-dialog-open { overflow: hidden; }
       return 'other';
     }
     function abilityCollect(detail){
-      const out=[],seen=new Set();
+      const out=[],seen=new Set(),baseSeen=new Set();
       function walk(node,context='',depth=0){
         if(!node||typeof node!=='object'||depth>9)return;
         if(typeof node.name==='string'&&typeof node.desc==='string'&&node.level&&typeof node.level==='object'){
-          const cat=abilityCategory(node,context);
-          if(!cat)return;
-          const id=String(node.id||node.name)+'|'+cat+'|'+node.name;
+          const id=String(node.id||node.name)+'|'+node.name;
+          if(seen.has(id))return;
+          let cat=abilityCategory(node,context);
+          if(!cat||/^cancel$/i.test(abilityClean(node.name)))return;
+          if(['basic','skill','ultimate'].includes(cat)){if(baseSeen.has(cat))cat=({basic:'enhancedBasic',skill:'enhancedSkill',ultimate:'enhancedUltimate'})[cat];else baseSeen.add(cat);}
           if(!seen.has(id)){seen.add(id);out.push({key:'data-'+out.length,cat,skill:node});}
           return;
         }
@@ -3767,31 +3769,34 @@ html.update-dialog-open { overflow: hidden; }
     function abilityComponents(entry,level){
       const skill=entry.skill,params=skill.level?.[level]?.param_list;
       if(!Array.isArray(params))return [];
-      const desc=abilityClean(skill.desc);
-      const results=[];
-      // A component is recognized only when the percentage is explicitly tied to damage,
-      // not to a buff, bonus, toughness, healing, probability or a duration.
-      const pattern=/(?:deal(?:s|ing|t)?|inflict(?:s|ing)?|receiv(?:e|es|ing))\s+([^.;!]{0,145}?)\b(?:DMG|Damage)\s+(?:equal to|of)\s+((?:#\d+\[[if]\d*\]|\d+(?:\.\d+)?))\s*%\s*(?:of\s+([^.;!,\n]{0,100}))?/gi;
-      for(const clause of desc.split(/\s+(?=(?:and\s+)?(?:deal(?:s|ing)?|inflict(?:s|ing)?)\s+)/i))for(const match of clause.matchAll(pattern)){
-        const prefix=match[1].trim(),scale=match[3]||'',p=match[2];
+      const desc=abilityClean(skill.desc),results=[];
+      const parameter=String.raw`(?:#\d+\[[if]\d*\]|\d+(?:\.\d+)?)`;
+      const conventional=new RegExp(String.raw`(?:deal(?:s|ing|t)?|inflict(?:s|ing)?|receiv(?:e|es|ing)|and)\s+([^.;!]{0,70}?)\b(?:DMG|Damage)\s+(?:equal to|of)\s+(`+parameter+String.raw`)\s*%\s*(?:of\s+([^.;!,\n]{0,130}))?`,'gi');
+      const elation=new RegExp(String.raw`(?:deal(?:s|ing|t)?|inflict(?:s|ing)?)\s+(?:(?:`+parameter+String.raw`)\s+additional\s+)?(?:(?:`+parameter+String.raw`)\s+instance\(s\)\s+of\s+)?(`+parameter+String.raw`)\s*%\s+(?:Physical|Fire|Ice|Lightning|Wind|Quantum|Imaginary)?\s*Elation\s+(?:DMG|Damage)\b([^.;!]{0,110})`,'gi');
+      function add(p,prefix,scale,modeHint){
         let amount=p.startsWith('#')?Number(params[Number(p.match(/\d+/)[0])-1])*100:Number(p);
-        if(!Number.isFinite(amount)||amount<=0)continue;
-        let mode='direct',stat='';
+        if(!Number.isFinite(amount)||amount<=0)return;
+        let mode=modeHint||'direct',stat='';
         if(/elation/i.test(prefix))mode='elation';
-        else if(/true/i.test(prefix)){if(!/original|source|damage dealt|DMG dealt/i.test(scale))continue;mode='true';}
-        else if(/super\s*break|break\s*$/i.test(prefix))continue;
+        else if(/true/i.test(prefix)){if(!/original|source|damage dealt|DMG dealt/i.test(scale))return;mode='true';}
+        else if(/super\s*break|break\s*$/i.test(prefix))return;
         else if(/DoT|damage over time|wind shear|shock|burn|bleed/i.test(prefix))mode='dot';
         if(mode==='direct'||mode==='dot'){
-          if(/\b(?:enemy|target)(?:'s|’s)\s+max\s*hp/i.test(scale))continue;
+          if(/\b(?:enemy|target)(?:'s|’s)\s+max\s*hp/i.test(scale))return;
           if(/\b(?:ATK|Attack)\b/i.test(scale))stat='ATK';
           else if(/\b(?:Max\s*HP|HP\s*Max)\b/i.test(scale))stat='Max HP';
           else if(/\b(?:DEF|Defense|Defence)\b/i.test(scale))stat='DEF';
-          else continue;
+          else return;
         }
-        if(mode==='elation'&&scale&&!/elation|punchline/i.test(scale))continue;
-        if(mode==='dot'&&!stat)continue;
-        const target=/adjacent/i.test(prefix+' '+scale)?'Adjacent target':/all enemies/i.test(prefix+' '+scale)?'All enemies (per target)':/bounce|random enemy/i.test(prefix+' '+scale)?'Per bounce / hit':'Selected target / hit';
+        if(mode==='elation'&&!modeHint&&scale&&!/elation|punchline/i.test(scale))return;
+        const full=prefix+' '+scale;
+        const target=/adjacent/i.test(full)?'Adjacent target':/all enemies/i.test(full)?'All enemies (per target)':/bounce|random (?:enemy|hit target)/i.test(full)?'Per bounce / hit':'Selected target / hit';
         results.push({mode,stat,amount:Number(amount.toFixed(6)),label:target+' · '+mode.replace('dot','DoT')+' · '+Number(amount.toFixed(4))+'%'+(stat?' '+stat:'')});
+      }
+      // Split coordinated damage clauses (including omitted repeated verbs).
+      for(const clause of desc.split(/\s+(?=(?:and\s+)?(?:deal(?:s|ing)?|inflict(?:s|ing)?)\s+|and\s+(?:Physical|Fire|Ice|Lightning|Wind|Quantum|Imaginary)\s+(?:Elation\s+)?(?:DMG|Damage)\s+equal to)/i)){
+        for(const match of clause.matchAll(conventional))add(match[2],match[1],match[3]||'');
+        for(const match of clause.matchAll(elation))add(match[1],'Elation',match[2]||'','elation');
       }
       return results;
     }
@@ -3800,7 +3805,7 @@ html.update-dialog-open { overflow: hidden; }
       const list=['basic','skill','ultimate','talent'];
       if(path==='Elation')list.push('elationSkill');
       if(path==='Remembrance')list.push('memospriteSkill','memospriteTalent');
-      list.push('enhancedBasic','enhancedSkill','enhancedUltimate','followUp');
+      if(unit==='Other unit')list.push('enhancedBasic','enhancedSkill','enhancedUltimate','followUp');
       return list;
     }
     function abilitySetOptions(unit,entries=null){
@@ -3815,12 +3820,33 @@ html.update-dialog-open { overflow: hidden; }
       }
       if(Array.from(damageAbility.options).some(o=>o.value===old))damageAbility.value=old;
     }
+    function abilityMergeRoster(index){
+      const matched=new Set();
+      damageRoster.forEach((_,name)=>abilityFindCharacters(index,name,damagePaths.get(name)).forEach(([id])=>matched.add(id)));
+      const extras=[];
+      for(const [id,x] of Object.entries(index)){
+        if(matched.has(id)||!/^\d+$/.test(id)||!x?.en||!x.baseType)continue;
+        const name=abilityClean(x.en),path=abilityPathCodes[x.baseType]||x.baseType;
+        if(!name||damageRoster.has(name)||!Object.values(abilityPathCodes).includes(path))continue;
+        if(extras.some(n=>n===name))continue;
+        damageRoster.set(name,'');damagePaths.set(name,path);extras.push(name);
+      }
+      if(extras.length){
+        damageUnitSelects.forEach(select=>{
+          const selected=select.value;
+          const other=Array.from(select.options).find(o=>o.value==='Other unit');
+          extras.sort((a,b)=>a.localeCompare(b)).forEach(name=>select.add(new Option(name,name),other||null));
+          select.value=selected;
+        });
+      }
+    }
     async function abilityLoadIndex(){
       if(!abilityIndexPromise)abilityIndexPromise=(async()=>{
         const manifest=await monsterFetch('/manifest.json'),version=manifest?.hsr?.live;
         if(typeof version!=='string'||!/^\d+(\.\d+)+$/.test(version))throw Error('Invalid data version');
         const index=await monsterFetch('/hsr/'+version+'/character.json');
         if(!index||!Object.keys(index).length)throw Error('Empty character index');
+        abilityMergeRoster(index);
         return {version,index};
       })().catch(error=>{abilityIndexPromise=null;throw error;});
       return abilityIndexPromise;
@@ -3957,6 +3983,10 @@ html.update-dialog-open { overflow: hidden; }
     damageForm.addEventListener('reset',()=>queueMicrotask(()=>damageModeUI(true)));
     damageModeUI();
     abilityLoadUnit();
+    const abilityPage=document.getElementById('damage-page');
+    const abilityPreload=()=>{if(!abilityPage.classList.contains('hidden'))abilityLoadIndex().catch(()=>{});};
+    new MutationObserver(abilityPreload).observe(abilityPage,{attributes:true,attributeFilter:['class']});
+    abilityPreload();
     damageForm.addEventListener('submit',updateDamageResult);
     damageForm.addEventListener('input',() => { damageResult.classList.remove('show'); damageError.textContent=''; });
     damageForm.addEventListener('reset',() => { damageResult.classList.remove('show'); damageError.textContent=''; });
