@@ -931,6 +931,8 @@ html.update-dialog-open { overflow: hidden; }
 #update-dialog-dismiss:hover { background:var(--accent-hover); }
 @media (max-width:480px) { .update-dialog-actions button { flex-basis:100%; } }
 
+#damage-page [hidden]{display:none!important}
+#damage-mode{width:100%}
 </style>
 </head>
 <body>
@@ -995,7 +997,7 @@ html.update-dialog-open { overflow: hidden; }
           <span class="arrow" aria-hidden="true">›</span>
         </button>
       </div>
-      <p class="version-number">Current Version: v2.0.2</p>
+      <p class="version-number">Current Version: v2.0.3</p>
     </section>
 
     <section class="panel hidden" id="effective-page" aria-labelledby="effective-title">
@@ -1271,8 +1273,9 @@ html.update-dialog-open { overflow: hidden; }
      </section>
 <section class="panel hidden" id="damage-page" aria-labelledby="damage-title">
   <div class="topline"><button class="back" type="button" data-home>← Menu</button><h2 id="damage-title">Damage Calculator</h2></div>
-  <p class="description">Calculate a standard direct hit against one enemy. Enter stats and percentages (50 means 50%). Exclude any effects you enter separately below.</p>
+  <p class="description">Calculate a damage component against one enemy. Enter stats and percentages (50 means 50%). Exclude any effects you enter separately below.</p>
   <form id="damage-form" novalidate>
+    <fieldset class="damage-group"><legend>Damage type</legend><label for="damage-mode">Calculation formula</label><select id="damage-mode"><option value="direct">Direct Damage</option><option value="true">True Damage</option><option value="elation">Elation Damage</option><option value="superbreak">Super Break Damage</option><option value="break">Weakness Break Damage</option><option value="dot">Damage over Time (DoT)</option><option value="breakdot">Break DoT / delayed Break Damage</option></select><p id="damage-mode-help" class="damage-team-help" aria-live="polite"></p></fieldset>
     <fieldset class="damage-group damage-team-builder">
       <legend>Unit &amp; Team</legend>
       <label for="damage-team-preset">Team setup</label>
@@ -1283,15 +1286,33 @@ html.update-dialog-open { overflow: hidden; }
 <div class="damage-team-slot"><div class="damage-team-avatar"><img id="damage-portrait-3" alt="" hidden><span id="damage-placeholder-3">—</span></div><label for="damage-unit-3">Teammate 3</label><select id="damage-unit-3"><option value="">Empty slot</option></select><details class="damage-equipment" id="damage-equipment-3" hidden open><summary>Equipment</summary><div class="damage-gear-fields"><div><label for="damage-eidolon-3">Eidolon</label><select id="damage-eidolon-3" disabled><option value="0">E0</option><option value="1">E1</option><option value="2">E2</option><option value="3">E3</option><option value="4">E4</option><option value="5">E5</option><option value="6">E6</option></select></div><div><label for="damage-relic-3">Relic set</label><select id="damage-relic-3" disabled><option value="">No relic set</option></select></div><div><label for="damage-relic2-3">Relic configuration</label><select id="damage-relic2-3" disabled><option value="">4-piece of first set</option></select></div><div><label for="damage-planar-3">Planar ornament</label><select id="damage-planar-3" disabled><option value="">No planar set</option></select></div><div><label for="damage-cone-3">Light Cone</label><select id="damage-cone-3" disabled><option value="">No Light Cone selected</option></select></div><div><label for="damage-superimposition-3">Light Cone Superimposition</label><select id="damage-superimposition-3" disabled><option value="1">S1</option><option value="2">S2</option><option value="3">S3</option><option value="4">S4</option><option value="5">S5</option></select></div></div></details></div></div>
       <p class="damage-team-help">Select a damage-dealing unit, then choose a team from the build guides or select teammates individually. Select each unit’s Eidolon and equipment. Select Light Cone S1–S5 and activate applicable effects below. Only checked effects are applied.</p>
     </fieldset>
-    <div class="damage-layout"><fieldset class="damage-group"><legend>Unit stats &amp; damage scaling</legend><div class="damage-fields"><div><label for="damage-scaling">Scaling attribute</label><select id="damage-scaling"><option>ATK</option><option>Max HP</option><option>DEF</option><option>Other</option></select><small>Choose the stat listed in the attack description.</small></div>
-<div><label for="damage-stat">Starting scaling stat</label><input id="damage-stat" type="number" value="3000" min="0" step="any" required><small>Include existing bonuses only if they are not also entered as an extra effect.</small></div>
-<div><label for="damage-base-stat">Base scaling stat (optional)</label><input id="damage-base-stat" type="number" value="0" min="0" step="any" required><small>Character + Light Cone base ATK, HP or DEF. Needed only for additional percentage scaling-stat bonuses.</small></div>
-<div><label for="damage-skill">Skill multiplier (%)</label><input id="damage-skill" type="number" value="100" min="0" step="any" required><small>Use the total scaling for one hit or damage component.</small></div>
-<div><label for="damage-extra">Extra base damage</label><input id="damage-extra" type="number" value="0" min="0" step="any" required><small>Additional raw damage before multipliers; also supports mixed scaling.</small></div>
-<div><label for="damage-level">Attacker level</label><input id="damage-level" type="number" value="80" min="1" max="100" step="1" required></div>
-<div><label for="damage-crit-rate">CRIT Rate (%)</label><input id="damage-crit-rate" type="number" value="50" min="0" step="any" required><small>Effective CR is capped at 100%.</small></div>
-<div><label for="damage-crit-dmg">CRIT DMG (%)</label><input id="damage-crit-dmg" type="number" value="100" min="0" step="any" required></div>
-<div><label for="damage-bonus">Total DMG Bonus (%)</label><input id="damage-bonus" type="number" value="0" min="-100" step="any" required><small>Exclude bonuses added separately in the effect section.</small></div>
+    <div class="damage-layout"><fieldset class="damage-group"><legend>Unit stats &amp; damage scaling</legend><div class="damage-fields"><div data-damage-modes="direct dot"><label for="damage-scaling">Scaling attribute</label><select id="damage-scaling"><option>ATK</option><option>Max HP</option><option>DEF</option><option>Other</option></select><small>Choose the stat listed in the attack description.</small></div>
+<div data-damage-modes="direct dot"><label for="damage-stat">Starting scaling stat</label><input id="damage-stat" type="number" value="3000" min="0" step="any" required><small>Include existing bonuses only if they are not also entered as an extra effect.</small></div>
+<div data-damage-modes="direct dot"><label for="damage-base-stat">Base scaling stat (optional)</label><input id="damage-base-stat" type="number" value="0" min="0" step="any" required><small>Character + Light Cone base ATK, HP or DEF. Needed only for additional percentage scaling-stat bonuses.</small></div>
+<div data-damage-modes="direct dot elation"><label for="damage-skill">Skill multiplier (%)</label><input id="damage-skill" type="number" value="100" min="0" step="any" required><small>Use the total scaling for one hit or damage component.</small></div>
+<div data-damage-modes="direct dot"><label for="damage-extra">Extra base damage</label><input id="damage-extra" type="number" value="0" min="0" step="any" required><small>Additional raw damage before multipliers; also supports mixed scaling.</small></div>
+<div data-damage-modes="direct dot elation break superbreak breakdot"><label for="damage-level">Attacker level</label><input id="damage-level" type="number" value="80" min="1" max="100" step="1" required></div>
+<div data-damage-modes="direct elation"><label for="damage-crit-rate">CRIT Rate (%)</label><input id="damage-crit-rate" type="number" value="50" min="0" step="any" required><small>Effective CR is capped at 100%.</small></div>
+<div data-damage-modes="direct elation"><label for="damage-crit-dmg">CRIT DMG (%)</label><input id="damage-crit-dmg" type="number" value="100" min="0" step="any" required></div>
+<div data-damage-modes="direct dot"><label for="damage-bonus">Total DMG Bonus (%)</label><input id="damage-bonus" type="number" value="0" min="-100" step="any" required><small>Exclude bonuses added separately in the effect section.</small></div>
+<div data-damage-modes="true"><label for="damage-true-source">Source damage (final, after mitigation)</label><input id="damage-true-source" type="number" value="100000" min="0"  step="any" required></div>
+<div data-damage-modes="true"><label for="damage-true-rate">True damage ratio (%)</label><input id="damage-true-rate" type="number" value="20" min="0"  step="any" required></div>
+<div data-damage-modes="true"><label for="damage-true-flat">Fixed true damage</label><input id="damage-true-flat" type="number" value="0" min="0"  step="any" required></div>
+<div data-damage-modes="elation break superbreak breakdot"><label for="damage-level-base">Level multiplier override (optional)</label><input id="damage-level-base" type="number" value="" min="0"  step="any" ><small>Levels 1–80 are built in; level 90 is approximate. Enter a verified multiplier for other levels.</small></div>
+<div data-damage-modes="elation"><label for="damage-elation">Total Elation (%)</label><input id="damage-elation" type="number" value="100" min="-100"  step="any" required></div>
+<div data-damage-modes="elation"><label for="damage-merrymaking">Total Merrymaking (%)</label><input id="damage-merrymaking" type="number" value="0" min="-100"  step="any" required></div>
+<div data-damage-modes="elation"><label for="damage-punchline">Effective Punchline for this hit</label><input id="damage-punchline" type="number" value="0" min="0"  step="any" required><small>Include applicable certified stacks / conversions for this hit only.</small></div>
+<div data-damage-modes="break superbreak breakdot"><label for="damage-break-effect">Break Effect (%)</label><input id="damage-break-effect" type="number" value="100" min="-100"  step="any" required></div>
+<div data-damage-modes="break superbreak breakdot"><label for="damage-break-bonus">Applicable Break DMG bonus (%)</label><input id="damage-break-bonus" type="number" value="0" min="-100"  step="any" required></div>
+<div data-damage-modes="superbreak"><label for="damage-attack-toughness">Attack toughness reduction (in-game units)</label><input id="damage-attack-toughness" type="number" value="20" min="0"  step="any" required><small>Basic attacks typically reduce 10; do not include Weakness Break Efficiency here.</small></div>
+<div data-damage-modes="superbreak"><label for="damage-weakness-efficiency">Additional Weakness Break Efficiency (%)</label><input id="damage-weakness-efficiency" type="number" value="0" min="-100"  step="any" required></div>
+<div data-damage-modes="superbreak"><label for="damage-superbreak-ratio">Super Break conversion (%)</label><input id="damage-superbreak-ratio" type="number" value="100" min="0"  step="any" required></div>
+<div data-damage-modes="dot breakdot"><label for="damage-ticks">Number of ticks / releases</label><input id="damage-ticks" type="number" value="1" min="1" max="1000" step="1" required></div>
+<div data-damage-modes="dot"><label for="damage-dot-stacks">Identical DoT stacks</label><input id="damage-dot-stacks" type="number" value="1" min="1" max="1000" step="1" required></div>
+<div data-damage-modes="dot"><label for="damage-dot-trigger">Damage per trigger (%)</label><input id="damage-dot-trigger" type="number" value="100" min="0"  step="any" required><small>Use the detonation ratio, or 100% for a natural tick.</small></div>
+<div data-damage-modes="dot"><label for="damage-dot-base">DoT base scaling</label><select id="damage-dot-base"><option value="stat">Scaling stat</option><option value="hp">Enemy HP with stat-based cap</option></select></div><div data-damage-modes="dot"><label for="damage-dot-hp-ratio">Enemy max HP scaling (%)</label><input id="damage-dot-hp-ratio" type="number" value="0" min="0"  step="any" required></div>
+<div data-damage-modes="dot"><label for="damage-dot-hp-cap">Cap (% of scaling stat)</label><input id="damage-dot-hp-cap" type="number" value="100" min="0"  step="any" required></div>
+<div data-damage-modes="breakdot"><label for="damage-break-rank">Enemy category (Physical Bleed)</label><select id="damage-break-rank"><option value="normal">Normal enemy</option><option value="elite">Elite / Boss</option></select></div><div data-damage-modes="breakdot"><label for="damage-break-stacks">Wind Shear / Entanglement stacks</label><input id="damage-break-stacks" type="number" value="1" min="1" max="5" step="1" required></div>
 </div></fieldset>
 <fieldset class="damage-group"><legend>Enemy &amp; modifiers</legend>
 <div class="damage-monster-picker">
@@ -1310,26 +1331,26 @@ html.update-dialog-open { overflow: hidden; }
     <p class="damage-team-help"><a id="damage-monster-source" href="https://hsr.nanoka.cc/monster" target="_blank" rel="noopener noreferrer">View selected enemy on Nanoka</a></p>
   </div>
   <p class="damage-team-help">Data: <a href="https://hsr.nanoka.cc/monster" target="_blank" rel="noopener noreferrer">Nanoka enemy database</a> (live game version). Stats can be edited for in-battle and stage modifiers.</p>
-</div><div class="damage-fields"><div><label for="damage-enemy-level">Enemy level</label><input id="damage-enemy-level" type="number" value="95" min="1" max="200" step="1" required></div>
-<div><label for="damage-enemy-def">Enemy DEF</label><input id="damage-enemy-def" type="number" min="0" step="any" placeholder="Auto from level"><small>Blank uses standard level-based DEF for custom enemies.</small></div>
+</div><div class="damage-fields"><div data-damage-modes="direct dot elation break superbreak breakdot"><label for="damage-enemy-level">Enemy level</label><input id="damage-enemy-level" type="number" value="95" min="1" max="200" step="1" required></div>
+<div data-damage-modes="direct dot elation break superbreak breakdot"><label for="damage-enemy-def">Enemy DEF</label><input id="damage-enemy-def" type="number" min="0" step="any" placeholder="Auto from level"><small>Blank uses standard level-based DEF for custom enemies.</small></div>
 <div><label for="damage-enemy-hp">Enemy HP</label><input id="damage-enemy-hp" type="number" min="0" step="any" placeholder="Optional"><small>Single health bar; stage and phase multipliers may differ.</small></div>
-<div><label for="damage-max-toughness">Max toughness</label><input id="damage-max-toughness" type="number" min="0" step="any" placeholder="Optional"><small>Nanoka toughness units; intact/broken state below.</small></div>
-<div><label for="damage-def-reduction">DEF Reduction (%)</label><input id="damage-def-reduction" type="number" value="0" min="0" max="100" step="any" required></div>
-<div><label for="damage-def-ignore">DEF Ignore (%)</label><input id="damage-def-ignore" type="number" value="0" min="0" max="100" step="any" required></div>
-<div><label for="damage-res">Enemy elemental RES (%)</label><input id="damage-res" type="number" value="20" step="any" required><small>Common values: 0 weak, 20 neutral, 40 resistant.</small></div>
-<div><label for="damage-res-pen">RES PEN / reduction (%)</label><input id="damage-res-pen" type="number" value="0" min="0" step="any" required></div>
-<div><label for="damage-vuln">Vulnerability (%)</label><input id="damage-vuln" type="number" value="0" min="-100" step="any" required><small>Total applicable increased damage taken.</small></div>
-<div><label for="damage-reduction">Other damage reduction (%)</label><input id="damage-reduction" type="number" value="0" min="0" max="100" step="any" required><small>Combine other reductions multiplicatively; exclude toughness.</small></div>
-<div><label for="damage-toughness">Enemy toughness</label><select id="damage-toughness"><option value="0.9">Intact (×0.9)</option><option value="1">Weakness Broken (×1.0)</option></select></div></div></fieldset>
+<div data-damage-modes="break breakdot direct dot elation superbreak"><label for="damage-max-toughness">Max toughness</label><input id="damage-max-toughness" type="number" min="0" step="any" placeholder="Optional"><small>Raw Nanoka units (3 × in-game toughness). Required for initial Break and Physical/Quantum Break effects.</small></div>
+<div data-damage-modes="direct dot elation break superbreak breakdot"><label for="damage-def-reduction">DEF Reduction (%)</label><input id="damage-def-reduction" type="number" value="0" min="0" max="100" step="any" required></div>
+<div data-damage-modes="direct dot elation break superbreak breakdot"><label for="damage-def-ignore">DEF Ignore (%)</label><input id="damage-def-ignore" type="number" value="0" min="0" max="100" step="any" required></div>
+<div data-damage-modes="direct dot elation break superbreak breakdot"><label for="damage-res">Enemy elemental RES (%)</label><input id="damage-res" type="number" value="20" step="any" required><small>Common values: 0 weak, 20 neutral, 40 resistant.</small></div>
+<div data-damage-modes="direct dot elation break superbreak breakdot"><label for="damage-res-pen">RES PEN / reduction (%)</label><input id="damage-res-pen" type="number" value="0" min="0" step="any" required></div>
+<div data-damage-modes="direct dot elation break superbreak breakdot"><label for="damage-vuln">Vulnerability (%)</label><input id="damage-vuln" type="number" value="0" min="-100" step="any" required><small>Total applicable increased damage taken.</small></div>
+<div data-damage-modes="direct dot elation break superbreak breakdot"><label for="damage-reduction">Other damage reduction (%)</label><input id="damage-reduction" type="number" value="0" min="0" max="100" step="any" required><small>Combine other reductions multiplicatively; exclude toughness.</small></div>
+<div data-damage-modes="direct dot elation break superbreak breakdot"><label for="damage-toughness">Enemy toughness</label><select id="damage-toughness"><option value="0.9">Intact (×0.9)</option><option value="1">Weakness Broken (×1.0)</option></select></div></div></fieldset>
 </div>
 
-    <fieldset class="damage-group damage-effects">
+    <fieldset class="damage-group damage-effects" data-damage-modes="direct dot elation break superbreak breakdot">
       <legend>Additional Effect Modifiers</legend>
       <p class="damage-team-help">Choose applicable presets for the hit being calculated. Values follow the selected equipment and superimposition; select the appropriate condition and stack count. Do not activate effects already included in starting stats. Unlisted effects can still be added manually.</p>
       <div class="damage-preset-library">
         <div class="damage-preset-heading"><h3>Available effects</h3><button type="button" class="damage-effect-add" id="damage-clear-presets">Clear selections</button></div>
         <div id="damage-preset-list"></div>
-        <p class="damage-team-help">Conditions are chosen manually; the calculator does not simulate turns, hit types, targets, energy, or separate Elation/True/Break damage.</p>
+        <p class="damage-team-help">Conditions are chosen manually. Only compatible modifier categories appear for each formula. Check that each effect applies to the selected damage type; unlisted effects can be entered manually.</p>
         <button type="button" class="damage-effect-add" data-open="buff-compendium">View Buff and Debuff Compendium</button>
       </div>
       <details class="damage-manual-effects"><summary>Additional manual effects</summary>
@@ -1361,10 +1382,10 @@ html.update-dialog-open { overflow: hidden; }
   <div class="result" id="damage-result" aria-live="polite">
     <p class="damage-team-result" id="damage-team-summary" hidden></p>
     <p class="damage-team-result" id="damage-hp-share" hidden></p><div class="damage-results-grid"><div class="damage-metric"><div class="result-label">Non-CRIT DMG</div><div class="result-value" id="damage-noncrit">—</div></div><div class="damage-metric"><div class="result-label">CRIT DMG</div><div class="result-value" id="damage-critical">—</div></div><div class="damage-metric primary"><div class="result-label">Average DMG</div><div class="result-value" id="damage-average">—</div></div></div>
-    <details class="damage-breakdown"><summary>Damage multiplier breakdown</summary><dl class="damage-multipliers"><div><dt>Effective scaling stat</dt><dd id="damage-final-stat">—</dd></div><div><dt>Effective skill multiplier</dt><dd id="damage-final-skill">—</dd></div><div><dt>Effective CRIT DMG</dt><dd id="damage-final-cd">—</dd></div><div><dt>Scaled base damage</dt><dd id="damage-base">—</dd></div><div><dt>DMG Bonus</dt><dd id="damage-bonus-mult">—</dd></div><div><dt>DEF multiplier</dt><dd id="damage-def-mult">—</dd></div><div><dt>Effective RES</dt><dd id="damage-effective-res">—</dd></div><div><dt>RES multiplier</dt><dd id="damage-res-mult">—</dd></div><div><dt>Vulnerability</dt><dd id="damage-vuln-mult">—</dd></div><div><dt>Toughness</dt><dd id="damage-tough-mult">—</dd></div><div><dt>Independent damage multiplier</dt><dd id="damage-independent-mult">—</dd></div><div><dt>Other reduction</dt><dd id="damage-reduction-mult">—</dd></div><div><dt>Effective CRIT Rate</dt><dd id="damage-effective-cr">—</dd></div><div><dt>Average CRIT factor</dt><dd id="damage-crit-mult">—</dd></div></dl></details>
+    <p id="damage-mode-breakdown" class="damage-team-help"></p><details id="damage-factor-details" class="damage-breakdown"><summary>Damage multiplier breakdown</summary><dl class="damage-multipliers"><div><dt>Effective scaling stat</dt><dd id="damage-final-stat">—</dd></div><div><dt>Effective skill multiplier</dt><dd id="damage-final-skill">—</dd></div><div><dt>Effective CRIT DMG</dt><dd id="damage-final-cd">—</dd></div><div><dt>Scaled base damage</dt><dd id="damage-base">—</dd></div><div><dt>DMG Bonus</dt><dd id="damage-bonus-mult">—</dd></div><div><dt>DEF multiplier</dt><dd id="damage-def-mult">—</dd></div><div><dt>Effective RES</dt><dd id="damage-effective-res">—</dd></div><div><dt>RES multiplier</dt><dd id="damage-res-mult">—</dd></div><div><dt>Vulnerability</dt><dd id="damage-vuln-mult">—</dd></div><div><dt>Toughness</dt><dd id="damage-tough-mult">—</dd></div><div><dt>Independent damage multiplier</dt><dd id="damage-independent-mult">—</dd></div><div><dt>Other reduction</dt><dd id="damage-reduction-mult">—</dd></div><div><dt>Effective CRIT Rate</dt><dd id="damage-effective-cr">—</dd></div><div><dt>Average CRIT factor</dt><dd id="damage-crit-mult">—</dd></div></dl></details>
     <details class="damage-breakdown" id="damage-applied-details" hidden><summary id="damage-applied-title">Applied extra effects</summary><ul class="damage-effect-results" id="damage-applied-effects"></ul></details>
   </div>
-  <p class="damage-reference">Standard direct damage only. Does not include separate Weakness Break, Super Break, DoT, Elation, True DMG, or special kit-defined formulas. For mixed scaling, add the second scaled component to Extra base damage. <a href="https://www.prydwen.gg/star-rail/guides/damage-formula" target="_blank" rel="noopener noreferrer">Formula reference</a>.</p>
+  <p class="damage-reference">Calculates individual damage components, not full rotations or every character-specific exception. For mixed scaling, enter the second scaled component as extra base damage. References: <a href="https://www.prydwen.gg/star-rail/guides/damage-formula" target="_blank" rel="noopener noreferrer">Direct damage</a> · <a href="https://wikiwiki.jp/star-rail/%E3%83%80%E3%83%A1%E3%83%BC%E3%82%B8%E8%A8%88%E7%AE%97%E5%BC%8F" target="_blank" rel="noopener noreferrer">Break, DoT and Elation formulas</a>.</p>
 </section>
 
 <section class="panel hidden" id="buff-compendium-page" aria-labelledby="buff-compendium-title">
@@ -2481,7 +2502,15 @@ html.update-dialog-open { overflow: hidden; }
 
 
   <div class="changelog-entry">
-    <h3>v2.0.2 <span class="latest-version">Latest</span></h3>
+    <h3>v2.0.3 <span class="latest-version">Latest</span></h3>
+    <ul>
+      <li>Added separate Direct, True, Elation, Weakness Break, Super Break, DoT and Break DoT damage formulas.</li>
+      <li>Added formula-specific inputs, level scaling, toughness conversion, and damage breakdowns.</li>
+      <li>Filtered additional effects by damage type and retained automatic enemy stats.</li>
+    </ul>
+  </div>
+  <div class="changelog-entry">
+    <h3>v2.0.2</h3>
     <ul>
       <li>Added a searchable live monster database and selectable enemy variants from Nanoka.</li>
       <li>Added automatic enemy DEF, estimated HP, toughness, weaknesses and elemental RES for supported data.</li>
@@ -2649,7 +2678,7 @@ html.update-dialog-open { overflow: hidden; }
   © HoYoverse. All rights reserved.<br>
   This is an unofficial fan-made website and is not
   affiliated with or endorsed by HoYoverse.<br><br>
-  <span id="footer-version">Current Version: v2.0.2</span>
+  <span id="footer-version">Current Version: v2.0.3</span>
 </footer>
   </main>
 
@@ -2782,6 +2811,88 @@ html.update-dialog-open { overflow: hidden; }
       const critical = noncrit * (1+values.critDmg/100);
       const critFactor = 1+effectiveCR * values.critDmg/100;
       return {base,effectiveCR,def,effectiveRes,res,bonus,vuln,reduction,independent,noncrit,critical,critFactor,average:noncrit*critFactor,toughness:values.toughness};
+    }
+    // Level scaling for Break and Elation; unverified levels require an explicit override.
+    const damageLevelTable=[54,58,62,67.5264,70.5094,73.5228,76.5660,79.6385,82.7395,85.8684,91.4944,97.0680,102.5892,108.0579,113.4743,118.8383,124.1499,129.4091,134.6159,139.7703,149.3323,158.8011,168.1768,177.4594,186.6489,195.7452,204.7484,213.6585,222.4754,231.1992,246.4276,261.1810,275.4733,289.3179,302.7275,315.7144,328.2905,340.4671,352.2554,363.6658,408.1240,451.7883,494.6798,536.8188,578.2249,618.9172,658.9138,698.2325,736.8905,774.9041,871.0599,964.8705,1056.4206,1145.7910,1233.0585,1318.2965,1401.5750,1482.9608,1562.5178,1640.3068,1752.3215,1861.9011,1969.1242,2074.0659,2176.7983,2277.3904,2375.9085,2472.4160,2566.9739,2659.6406,2780.3044,2898.6022,3014.6029,3128.3729,3239.9758,3349.4730,3456.9236,3562.3843,3665.9099,3767.5533];
+    function damageModeValue(){return document.getElementById('damage-mode').value;}
+    function damageModeAllows(key,mode=damageModeValue()){
+      const common=['defReduction','defIgnore','resPen','vuln','independent','reduction'];
+      if(mode==='true')return false;
+      if(common.includes(key))return true;
+      if(mode==='direct')return ['statFlat','statPercent','skill','extra','critRate','critDmg','bonus'].includes(key);
+      if(mode==='dot')return ['statFlat','statPercent','skill','extra','bonus'].includes(key);
+      if(mode==='elation')return ['critRate','critDmg','skill'].includes(key);
+      return false;
+    }
+    function calculateDamageMode(v,mode,c){
+      if(mode==='direct')return {...calculateDamage(v),single:0,levelBase:0,special:1,repeat:1};
+      if(mode==='true'){
+        const extra=c.trueSource*c.trueRate/100+c.trueFlat;
+        return {noncrit:c.trueSource,critical:extra,average:c.trueSource+extra,single:extra,base:extra,levelBase:0,special:1,repeat:1,effectiveCR:0,def:1,effectiveRes:0,res:1,bonus:1,vuln:1,reduction:1,independent:1,critFactor:1,toughness:1};
+      }
+      let base=0,bonus=v.bonus,levelBase=0,special=1,repeat=1;
+      if(mode==='dot'){
+        if(c.dotBase==='hp'){
+          if(!(c.hp>0))throw Error('Enter enemy HP for HP-based DoT.');
+          base=Math.min(c.hp*c.dotHpRatio/100,v.stat*c.dotHpCap/100)+v.extra;
+        }else base=v.stat*v.skill/100+v.extra;
+        special=c.dotStacks*c.dotTrigger/100;
+        repeat=c.ticks;
+      }else{
+        levelBase=c.levelBase??(v.level===90?6020.88:damageLevelTable[v.level-1]);
+        if(!(levelBase>0))throw Error('Enter a verified positive level multiplier for this attacker level.');
+        const coeff={Physical:2,Fire:2,Wind:1.5,Lightning:1,Ice:1,Quantum:0.5,Imaginary:0.5};
+        const toughFactor=0.5+c.maxToughness/120;
+        if(mode==='elation'){
+          base=2*levelBase*v.skill/100;
+          special=(1+c.elation/100)*(1+c.merrymaking/100)*(1+5*c.punchline/(240+c.punchline));
+          bonus=0;
+        }else{
+          if((mode==='break'||mode==='breakdot'&&['Physical','Quantum'].includes(c.element))&&!(c.maxToughness>0))throw Error('Enter positive raw enemy max toughness (Nanoka units).');
+          if(mode==='break')base=levelBase*coeff[c.element]*toughFactor;
+          if(mode==='superbreak')base=levelBase*c.attackToughness/10*(1+c.weaknessEfficiency/100)*c.superbreakRatio/100;
+          if(mode==='breakdot'){
+            switch(c.element){
+              case 'Physical':if(!(c.hp>0))throw Error('Enter enemy max HP for Physical Break Bleed.');base=Math.min(c.hp*(c.rank==='elite'?0.07:0.16),2*levelBase*toughFactor);break;
+              case 'Fire':case 'Ice':base=levelBase;break;
+              case 'Lightning':base=2*levelBase;break;
+              case 'Wind':base=levelBase*c.breakStacks;break;
+              case 'Quantum':base=0.6*levelBase*c.breakStacks*toughFactor;break;
+              case 'Imaginary':base=0;break;
+            }
+            repeat=c.ticks;
+          }
+          special=1+c.breakEffect/100;bonus=c.breakBonus;
+        }
+      }
+      const crit=mode==='elation';
+      const model=calculateDamage({...v,stat:base*special,skill:100,extra:0,bonus,critRate:crit?v.critRate:0,critDmg:crit?v.critDmg:0});
+      return {...model,base,levelBase,special,repeat,single:model.noncrit,average:model.average*repeat};
+    }
+    function damageDefaultToughness(){return ['superbreak','breakdot'].includes(damageModeValue())?'1':'0.9';}
+    function damageModeUI(resetToughness=false){
+      const mode=damageModeValue(),dotHP=document.getElementById('damage-dot-base').value==='hp';
+      const descriptions={
+        direct:'Ordinary skill damage with CRIT and standard offensive and defensive multipliers.',
+        true:'Additional damage based on an already-resolved source hit. Does not apply CRIT, DEF, RES or other multipliers again.',
+        elation:'Level-scaled Elation skill damage with Elation, Merrymaking and effective Punchline. Ordinary ATK and DMG Bonus are excluded.',
+        break:'Initial Weakness Break damage. Raw enemy max toughness and the selected damage element determine the base.',
+        superbreak:'Super Break scales with toughness removed by the attack rather than enemy max toughness. Normally use a broken target.',
+        dot:'Ordinary DoT cannot CRIT. Enter one stack’s scaling, the trigger ratio and number of ticks.',
+        breakdot:'Physical Bleed, Fire Burn, Ice Freeze, Lightning Shock, Wind Shear or Quantum Entanglement from Weakness Break. Imaginary Break has no delayed damage.'
+      };
+      document.getElementById('damage-mode-help').textContent=descriptions[mode];
+      document.querySelectorAll('[data-damage-modes]').forEach(box=>{
+        let show=box.dataset.damageModes.split(' ').includes(mode);
+        if(box.querySelector('#damage-dot-hp-ratio,#damage-dot-hp-cap'))show=show&&dotHP;
+        if(mode==='dot'&&dotHP&&box.querySelector('#damage-skill'))show=false;
+        box.hidden=!show;
+        if(!box.classList.contains('damage-effects'))box.querySelectorAll('input,select').forEach(input=>input.disabled=!show);
+      });
+      if(resetToughness)document.getElementById('damage-toughness').value=damageDefaultToughness();
+      damageRefreshEffectSources();
+      damageResult.classList.remove('show');
+      damageError.textContent='';
     }
     const damageForm = document.getElementById('damage-form');
     const damageError = document.getElementById('damage-error');
@@ -3016,17 +3127,19 @@ html.update-dialog-open { overflow: hidden; }
       damageEffectField(row,'rank-wrap').hidden=category!=='Eidolon';
       const state=damageEffectEligibility(category,prior,Number(damageEffectField(row,'rank').value),damageEffectField(row,'enabled').checked,sources);
       damageEffectField(row,'status').textContent=state.message;
-      damageEffectField(row,'value').disabled=!state.active;
+      row.hidden=row.dataset.mode!==damageModeValue();
+      damageEffectField(row,'value').disabled=!state.active||row.hidden;
     }
     function damageRefreshEffectSources(){
       damageEffectRows().forEach(damageRefreshEffectRow);
-      damageEffectEmpty.hidden=damageEffectRows().length!==0;
+      damageEffectEmpty.hidden=damageEffectRows().some(row=>row.dataset.mode===damageModeValue());
       damagePresetRender();
     }
     function damageAddEffect(category){
       const row=damageEffectTemplate.content.firstElementChild.cloneNode(true);
+      row.dataset.mode=damageModeValue();
       damageEffectField(row,'category').value=category;
-      Object.entries(damageEffectTypes).forEach(([key,label])=>damageEffectField(row,'modifier').add(damageOption(key,label)));
+      Object.entries(damageEffectTypes).filter(([key])=>damageModeAllows(key)).forEach(([key,label])=>damageEffectField(row,'modifier').add(damageOption(key,label)));
       const sources=damageEffectSources();
       const source=damageEffectField(row,'unit');
       sources.forEach((item,key)=>source.add(damageOption(key,item.name)));
@@ -3064,7 +3177,7 @@ html.update-dialog-open { overflow: hidden; }
     }
     function damageCollectEffects(){
       const sources=damageEffectSources();
-      return damageEffectRows().flatMap(row=>{
+      return damageEffectRows().filter(row=>row.dataset.mode===damageModeValue()).flatMap(row=>{
         const category=damageEffectField(row,'category').value,unit=damageEffectField(row,'unit').value;
         const rank=Number(damageEffectField(row,'rank').value);
         if(!damageEffectEligibility(category,unit,rank,damageEffectField(row,'enabled').checked,sources).active)return [];
@@ -3098,9 +3211,9 @@ html.update-dialog-open { overflow: hidden; }
         const owner=damageGearOwner(unit,i);
         function add(list,category,source,pieces=2){
           (list||[]).forEach((effect,index)=>{
-            if((effect.rank||0)>eidolon || (effect.pieces||2)>pieces || !damagePresetApplicable(effect,i,scaling))return;
+            if(!damageModeAllows(effect.modifier)||(effect.rank||0)>eidolon || (effect.pieces||2)>pieces || !damagePresetApplicable(effect,i,scaling))return;
             const type=category==='Character'?(effect.rank?'Eidolon':'Major Trace'):category;
-            const key=[owner,type,source,index].join('|');
+            const key=[damageModeValue(),owner,type,source,index].join('|');
             result.push({key,owner,unit,source,category:type,effect,rank,group:effect.group || null});
           });
         }
@@ -3133,7 +3246,7 @@ html.update-dialog-open { overflow: hidden; }
         const cone=damagePresetData.cones[gear.cone.value],path=damagePaths.get(unit);
         if(cone&&path&&path!==cone.path){const p=document.createElement('p');p.className='damage-team-help';p.textContent='Selected Light Cone Path does not match this unit; its passive is excluded.';detail.append(p);}
         if(cone&&!path){const p=document.createElement('p');p.className='damage-team-help';p.textContent='Unit Path is not known here. Only activate the Light Cone if its Path matches.';detail.append(p);}
-        if(!items.length){const p=document.createElement('p');p.className='damage-team-help';p.textContent='No supported direct-hit effects for this setup. Use manual effects for any unlisted modifiers.';detail.append(p);}
+        if(!items.length){const p=document.createElement('p');p.className='damage-team-help';p.textContent='No supported effects for this damage type and setup. Use manual effects for any unlisted modifiers.';detail.append(p);}
         items.forEach(p=>{
           const state=damagePresetState.get(p.key)||{checked:false,count:1};
           if(!damagePresetState.has(p.key))damagePresetState.set(p.key,state);
@@ -3325,7 +3438,7 @@ html.update-dialog-open { overflow: hidden; }
     function monsterClear(){
       ++monsterRequest;monsterLoading=false;monsterCurrent=null;
       monsterVariant.replaceChildren(new Option('Select a monster first',''));monsterVariant.disabled=true;
-      monsterDetails.hidden=true;monsterDef.value='';monsterHp.value='';monsterTough.value='';monsterRes.value='20';monsterById('toughness').value='0.9';
+      monsterDetails.hidden=true;monsterDef.value='';monsterHp.value='';monsterTough.value='';monsterRes.value='20';monsterById('toughness').value=damageDefaultToughness();
       monsterHideResult();
     }
     async function monsterChoose(){
@@ -3343,10 +3456,11 @@ html.update-dialog-open { overflow: hidden; }
         }
         if(request!==monsterRequest||monsterSelect.value!==id)return;
         monsterCurrent=data;
+        document.getElementById('damage-break-rank').value=/elite|boss/i.test(String(data.rank||''))?'elite':'normal';
         monsterVariant.replaceChildren();
         data.child.forEach(v=>monsterVariant.add(new Option('#'+v.id+(String(v.id)===id?' · Base':'')+' · Elite '+(v.elite_group??'?')+' / Difficulty '+(v.hard_level_group??'?'),String(v.id))));
         monsterVariant.value=data.child.some(v=>String(v.id)===id)?id:String(data.child[0].id);
-        monsterVariant.disabled=false;monsterById('toughness').value='0.9';monsterApply();
+        monsterVariant.disabled=false;monsterById('toughness').value=damageDefaultToughness();monsterApply();
       }catch(error){
         if(request!==monsterRequest)return;
         monsterCurrent=null;monsterStatus.textContent='Could not load this monster. Choose Custom enemy to enter stats manually, or select the monster again.';
@@ -3361,7 +3475,7 @@ html.update-dialog-open { overflow: hidden; }
     }
     monsterSearch.addEventListener('input',monsterRenderOptions);
     monsterSelect.addEventListener('change',monsterChoose);
-    monsterVariant.addEventListener('change',()=>{monsterById('toughness').value='0.9';monsterApply();});
+    monsterVariant.addEventListener('change',()=>{monsterById('toughness').value=damageDefaultToughness();monsterApply();});
     monsterElement.addEventListener('change',monsterApplyElement);
     monsterLevel.addEventListener('input',monsterApply);
     monsterRetry.addEventListener('click',monsterLoadIndex);
@@ -3383,9 +3497,10 @@ html.update-dialog-open { overflow: hidden; }
         damageError.textContent = 'Enter a valid value in every field. Check the allowed ranges and levels.';
         return;
       }
-      const get = key => Number(document.getElementById('damage-'+key).value);
-      if (monsterLoading) { damageError.textContent='Wait for the enemy stats to load, or choose Custom enemy.'; return; }
-      if (monsterSelect.value && (!monsterCurrent || monsterDef.value === '' || monsterRes.value === '')) { damageError.textContent='Enemy data is incomplete. Enter DEF and RES manually or choose Custom enemy.'; return; }
+      const get = key => {const el=document.getElementById('damage-'+key);return Number(el.disabled&&el.type==='number'?el.defaultValue:el.value);};
+      const mode=damageModeValue();
+      if (mode!=='true' && monsterLoading) { damageError.textContent='Wait for the enemy stats to load, or choose Custom enemy.'; return; }
+      if (mode!=='true' && monsterSelect.value && (!monsterCurrent || monsterDef.value === '' || monsterRes.value === '')) { damageError.textContent='Enemy data is incomplete. Enter DEF and RES manually or choose Custom enemy.'; return; }
       const startingValues = {
         enemyDef:monsterDef.value==='' ? 200+10*get('enemy-level') : get('enemy-def'),
         stat:get('stat'),skill:get('skill'),extra:get('extra'),level:get('level'),
@@ -3396,7 +3511,13 @@ html.update-dialog-open { overflow: hidden; }
       let entries, totals;
       try { entries=[...damageCollectPresets(),...damageCollectEffects()]; totals=applyDamageEffects(startingValues,get('base-stat'),entries); }
       catch(error){damageError.textContent=error.message;return;}
-      const model=calculateDamage(totals);
+      const c={trueSource:get('true-source'),trueRate:get('true-rate'),trueFlat:get('true-flat'),
+        levelBase:document.getElementById('damage-level-base').value===''?null:get('level-base'),elation:get('elation'),merrymaking:get('merrymaking'),punchline:get('punchline'),
+        breakEffect:get('break-effect'),breakBonus:get('break-bonus'),attackToughness:get('attack-toughness'),weaknessEfficiency:get('weakness-efficiency'),superbreakRatio:get('superbreak-ratio'),
+        ticks:get('ticks'),dotStacks:get('dot-stacks'),dotTrigger:get('dot-trigger'),dotBase:document.getElementById('damage-dot-base').value,dotHpRatio:get('dot-hp-ratio'),dotHpCap:get('dot-hp-cap'),
+        hp:get('enemy-hp'),maxToughness:get('max-toughness'),rank:document.getElementById('damage-break-rank').value,element:document.getElementById('damage-element').value,breakStacks:get('break-stacks')};
+      let model;
+      try{model=calculateDamageMode(totals,mode,c);}catch(error){damageError.textContent=error.message;return;}
       if (Object.values(model).some(n => !Number.isFinite(n))) {
         damageError.textContent = 'The result is too large. Enter smaller numeric values.';
         return;
@@ -3411,10 +3532,26 @@ html.update-dialog-open { overflow: hidden; }
         'tough-mult':factor(model.toughness),'independent-mult':factor(model.independent),'reduction-mult':factor(model.reduction),
         'effective-cr':pct(model.effectiveCR),'crit-mult':factor(model.critFactor)};
       Object.entries(results).forEach(([key,value]) => {document.getElementById('damage-'+key).textContent=value;});
+      const crit=mode==='direct'||mode==='elation', repeating=mode==='dot'||mode==='breakdot';
+      const labels=mode==='true'?['Source damage','True damage','Combined damage']:crit?['Non-CRIT DMG','CRIT DMG','Average DMG']:[repeating?'Damage per trigger':'Damage per hit','',repeating?'Total damage':'Final damage'];
+      ['noncrit','critical','average'].forEach((id,i)=>{
+        const card=document.getElementById('damage-'+id).parentElement;
+        card.hidden=i===1&&!crit&&mode!=='true'||i===0&&!crit&&!repeating&&mode!=='true';
+        card.querySelector('.result-label').textContent=labels[i];
+      });
+      if(repeating)document.getElementById('damage-noncrit').textContent=fmt(model.single);
+      document.getElementById('damage-factor-details').hidden=mode==='true';
+      const visibleFactors={
+        'final-stat':mode==='direct'||mode==='dot','final-skill':(mode==='direct'||mode==='dot'&&c.dotBase==='stat'||mode==='elation'),
+        'final-cd':crit,'effective-cr':crit,'crit-mult':crit,'bonus-mult':mode!=='elation'};
+      Object.entries(visibleFactors).forEach(([id,show])=>document.getElementById('damage-'+id).parentElement.hidden=!show);
+      document.getElementById('damage-bonus-mult').previousElementSibling.textContent=['break','superbreak','breakdot'].includes(mode)?'Break DMG bonus':'DMG Bonus';
+      document.getElementById('damage-mode-breakdown').textContent=mode==='true'?'Source × '+fmt(c.trueRate)+'% + '+fmt(c.trueFlat)+' fixed damage (no additional mitigation).':
+        mode==='direct'?'':(model.levelBase?'Level multiplier: '+fmt(model.levelBase)+' · ':'')+'Base damage: '+fmt(model.base)+' · '+(mode==='elation'?'Elation / Merrymaking / Punchline':mode==='dot'?'Stack / trigger':'Break Effect')+' factor '+factor(model.special)+(repeating?' · '+model.repeat+' trigger(s)':'');
       const hpShare=document.getElementById('damage-hp-share');
       const hp=Number(monsterHp.value);
       hpShare.hidden=!(hp>0);
-      hpShare.textContent=hp>0?'Average damage: '+pct(model.average/hp)+' of enemy HP · '+fmt(Math.max(0,hp-model.average))+' HP remaining':'';
+      hpShare.textContent=hp>0?(crit?'Average damage: ':'Total damage: ')+pct(model.average/hp)+' of enemy HP · '+fmt(Math.max(0,hp-model.average))+' HP remaining':'';
       const lineup = damageUnitSelects.map((select,i)=>select.value?select.value+' E'+damageGearSelects[i].eidolon.value:'').filter(Boolean);
       damageTeamSummary.hidden = lineup.length===0;
       damageTeamSummary.textContent = lineup.join(' • ');
@@ -3424,6 +3561,10 @@ html.update-dialog-open { overflow: hidden; }
       document.getElementById('damage-applied-title').textContent='Applied extra effects ('+entries.length+')';
       damageResult.classList.add('show');
     }
+    document.getElementById('damage-mode').addEventListener('change',()=>damageModeUI(true));
+    document.getElementById('damage-dot-base').addEventListener('change',()=>damageModeUI());
+    damageForm.addEventListener('reset',()=>queueMicrotask(()=>damageModeUI(true)));
+    damageModeUI();
     damageForm.addEventListener('submit',updateDamageResult);
     damageForm.addEventListener('input',() => { damageResult.classList.remove('show'); damageError.textContent=''; });
     damageForm.addEventListener('reset',() => { damageResult.classList.remove('show'); damageError.textContent=''; });
