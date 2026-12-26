@@ -831,6 +831,12 @@ height: 150px;
 .damage-actions { display:flex; gap:12px; margin-top:20px; }
 .damage-actions .calculate { margin:0; flex:1; }
 .damage-reset { background:var(--panel-2); color:var(--text); border:1px solid var(--border); }
+.damage-monster-picker { border:1px solid rgba(185,138,232,.4);border-radius:14px;padding:14px;margin-bottom:18px;background:rgba(185,138,232,.055); }
+.damage-monster-picker h3 { margin:0 0 13px;font-size:1.05rem; }
+.damage-monster-picker .damage-team-help { margin:10px 0 0;overflow-wrap:anywhere; }
+.damage-monster-res { display:grid;grid-template-columns:repeat(auto-fit,minmax(85px,1fr));gap:6px;margin-top:9px; }
+.damage-monster-res span { padding:6px;border-radius:8px;border:1px solid rgba(185,138,232,.3);text-align:center;font-size:.82rem; }
+.damage-monster-res span.active { border-color:#b98ae8;background:rgba(185,138,232,.22);font-weight:bold; }
 .damage-results-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px; }
 .damage-metric { min-width:0; padding:15px 10px; border:1px solid var(--border); border-radius:12px; background:var(--panel); }
 .damage-metric.primary { border-color:var(--accent); background:var(--panel-2); }
@@ -989,7 +995,7 @@ html.update-dialog-open { overflow: hidden; }
           <span class="arrow" aria-hidden="true">›</span>
         </button>
       </div>
-      <p class="version-number">Current Version: v2.0.0</p>
+      <p class="version-number">Current Version: v2.0.2</p>
     </section>
 
     <section class="panel hidden" id="effective-page" aria-labelledby="effective-title">
@@ -1287,10 +1293,30 @@ html.update-dialog-open { overflow: hidden; }
 <div><label for="damage-crit-dmg">CRIT DMG (%)</label><input id="damage-crit-dmg" type="number" value="100" min="0" step="any" required></div>
 <div><label for="damage-bonus">Total DMG Bonus (%)</label><input id="damage-bonus" type="number" value="0" min="-100" step="any" required><small>Exclude bonuses added separately in the effect section.</small></div>
 </div></fieldset>
-<fieldset class="damage-group"><legend>Enemy &amp; modifiers</legend><div class="damage-fields"><div><label for="damage-enemy-level">Enemy level</label><input id="damage-enemy-level" type="number" value="95" min="1" max="200" step="1" required></div>
+<fieldset class="damage-group"><legend>Enemy &amp; modifiers</legend>
+<div class="damage-monster-picker">
+  <h3>Select an enemy</h3>
+  <div class="damage-fields">
+    <div><label for="damage-monster-search">Search monsters</label><input type="search" id="damage-monster-search" placeholder="Name or enemy ID" disabled></div>
+    <div><label for="damage-monster">Monster</label><select id="damage-monster"><option value="">Custom enemy (manual)</option></select></div>
+    <div><label for="damage-monster-variant">Enemy variant</label><select id="damage-monster-variant" disabled><option value="">Select a monster first</option></select></div>
+    <div><label for="damage-element">Attack element</label><select id="damage-element"><option>Physical</option><option>Fire</option><option>Ice</option><option>Lightning</option><option>Wind</option><option>Quantum</option><option>Imaginary</option></select></div>
+  </div>
+  <p id="damage-monster-status" class="damage-team-help" role="status">Choose a monster to populate enemy stats, or use a custom enemy.</p>
+  <button type="button" class="damage-effect-add" id="damage-monster-retry" hidden>Retry monster database</button>
+  <div id="damage-monster-details" hidden>
+    <p class="damage-team-help" id="damage-monster-weakness"></p>
+    <div class="damage-monster-res" id="damage-monster-res" aria-label="Elemental resistances"></div>
+    <p class="damage-team-help"><a id="damage-monster-source" href="https://hsr.nanoka.cc/monster" target="_blank" rel="noopener noreferrer">View selected enemy on Nanoka</a></p>
+  </div>
+  <p class="damage-team-help">Data: <a href="https://hsr.nanoka.cc/monster" target="_blank" rel="noopener noreferrer">Nanoka enemy database</a> (live game version). Stats can be edited for in-battle and stage modifiers.</p>
+</div><div class="damage-fields"><div><label for="damage-enemy-level">Enemy level</label><input id="damage-enemy-level" type="number" value="95" min="1" max="200" step="1" required></div>
+<div><label for="damage-enemy-def">Enemy DEF</label><input id="damage-enemy-def" type="number" min="0" step="any" placeholder="Auto from level"><small>Blank uses standard level-based DEF for custom enemies.</small></div>
+<div><label for="damage-enemy-hp">Enemy HP</label><input id="damage-enemy-hp" type="number" min="0" step="any" placeholder="Optional"><small>Single health bar; stage and phase multipliers may differ.</small></div>
+<div><label for="damage-max-toughness">Max toughness</label><input id="damage-max-toughness" type="number" min="0" step="any" placeholder="Optional"><small>Nanoka toughness units; intact/broken state below.</small></div>
 <div><label for="damage-def-reduction">DEF Reduction (%)</label><input id="damage-def-reduction" type="number" value="0" min="0" max="100" step="any" required></div>
 <div><label for="damage-def-ignore">DEF Ignore (%)</label><input id="damage-def-ignore" type="number" value="0" min="0" max="100" step="any" required></div>
-<div><label for="damage-res">Enemy elemental RES (%)</label><input id="damage-res" type="number" value="20" min="-100" max="90" step="any" required><small>Common values: 0 weak, 20 neutral, 40 resistant.</small></div>
+<div><label for="damage-res">Enemy elemental RES (%)</label><input id="damage-res" type="number" value="20" step="any" required><small>Common values: 0 weak, 20 neutral, 40 resistant.</small></div>
 <div><label for="damage-res-pen">RES PEN / reduction (%)</label><input id="damage-res-pen" type="number" value="0" min="0" step="any" required></div>
 <div><label for="damage-vuln">Vulnerability (%)</label><input id="damage-vuln" type="number" value="0" min="-100" step="any" required><small>Total applicable increased damage taken.</small></div>
 <div><label for="damage-reduction">Other damage reduction (%)</label><input id="damage-reduction" type="number" value="0" min="0" max="100" step="any" required><small>Combine other reductions multiplicatively; exclude toughness.</small></div>
@@ -1334,7 +1360,7 @@ html.update-dialog-open { overflow: hidden; }
   </form>
   <div class="result" id="damage-result" aria-live="polite">
     <p class="damage-team-result" id="damage-team-summary" hidden></p>
-    <div class="damage-results-grid"><div class="damage-metric"><div class="result-label">Non-CRIT DMG</div><div class="result-value" id="damage-noncrit">—</div></div><div class="damage-metric"><div class="result-label">CRIT DMG</div><div class="result-value" id="damage-critical">—</div></div><div class="damage-metric primary"><div class="result-label">Average DMG</div><div class="result-value" id="damage-average">—</div></div></div>
+    <p class="damage-team-result" id="damage-hp-share" hidden></p><div class="damage-results-grid"><div class="damage-metric"><div class="result-label">Non-CRIT DMG</div><div class="result-value" id="damage-noncrit">—</div></div><div class="damage-metric"><div class="result-label">CRIT DMG</div><div class="result-value" id="damage-critical">—</div></div><div class="damage-metric primary"><div class="result-label">Average DMG</div><div class="result-value" id="damage-average">—</div></div></div>
     <details class="damage-breakdown"><summary>Damage multiplier breakdown</summary><dl class="damage-multipliers"><div><dt>Effective scaling stat</dt><dd id="damage-final-stat">—</dd></div><div><dt>Effective skill multiplier</dt><dd id="damage-final-skill">—</dd></div><div><dt>Effective CRIT DMG</dt><dd id="damage-final-cd">—</dd></div><div><dt>Scaled base damage</dt><dd id="damage-base">—</dd></div><div><dt>DMG Bonus</dt><dd id="damage-bonus-mult">—</dd></div><div><dt>DEF multiplier</dt><dd id="damage-def-mult">—</dd></div><div><dt>Effective RES</dt><dd id="damage-effective-res">—</dd></div><div><dt>RES multiplier</dt><dd id="damage-res-mult">—</dd></div><div><dt>Vulnerability</dt><dd id="damage-vuln-mult">—</dd></div><div><dt>Toughness</dt><dd id="damage-tough-mult">—</dd></div><div><dt>Independent damage multiplier</dt><dd id="damage-independent-mult">—</dd></div><div><dt>Other reduction</dt><dd id="damage-reduction-mult">—</dd></div><div><dt>Effective CRIT Rate</dt><dd id="damage-effective-cr">—</dd></div><div><dt>Average CRIT factor</dt><dd id="damage-crit-mult">—</dd></div></dl></details>
     <details class="damage-breakdown" id="damage-applied-details" hidden><summary id="damage-applied-title">Applied extra effects</summary><ul class="damage-effect-results" id="damage-applied-effects"></ul></details>
   </div>
@@ -2455,7 +2481,15 @@ html.update-dialog-open { overflow: hidden; }
 
 
   <div class="changelog-entry">
-    <h3>v2.0.0 <span class="latest-version">Latest</span></h3>
+    <h3>v2.0.2 <span class="latest-version">Latest</span></h3>
+    <ul>
+      <li>Added a searchable live monster database and selectable enemy variants from Nanoka.</li>
+      <li>Added automatic enemy DEF, estimated HP, toughness, weaknesses and elemental RES for supported data.</li>
+      <li>Added attack-element selection and HP-relative damage results, plus editable custom enemy stats.</li>
+    </ul>
+  </div>
+  <div class="changelog-entry">
+    <h3>v2.0.0</h3>
     <ul>
       <li>Introduced a dismissible What's New popup when the latest Change Log entry changes.</li>
       <li>Added browser storage to remember which update a visitor has already seen.</li>
@@ -2615,7 +2649,7 @@ html.update-dialog-open { overflow: hidden; }
   © HoYoverse. All rights reserved.<br>
   This is an unofficial fan-made website and is not
   affiliated with or endorsed by HoYoverse.<br><br>
-  <span id="footer-version">Current Version: v2.0.0</span>
+  <span id="footer-version">Current Version: v2.0.2</span>
 </footer>
   </main>
 
@@ -2735,7 +2769,9 @@ html.update-dialog-open { overflow: hidden; }
       const base = values.stat * values.skill / 100 + values.extra;
       const effectiveCR = clamp(values.critRate / 100,0,1);
       const defenceReduction = clamp((values.defReduction + values.defIgnore)/100,0,1);
-      const def = (values.level + 20) / ((values.level + 20) + (values.enemyLevel + 20) * (1-defenceReduction));
+      const attackDefScale = 200 + 10 * values.level;
+      const enemyDef = values.enemyDef ?? (200 + 10 * values.enemyLevel);
+      const def = attackDefScale / (attackDefScale + enemyDef * (1-defenceReduction));
       const effectiveRes = clamp((values.res - values.resPen)/100,-1,0.9);
       const res = 1-effectiveRes;
       const bonus = 1+values.bonus/100;
@@ -3177,17 +3213,181 @@ html.update-dialog-open { overflow: hidden; }
     damageRefreshPresets();
     damageUpdateOptions();
 
+
+    // Enemy catalogue: use Nanoka's public JSON index, then fetch only selected details.
+    // Standard group HP curve sampled from the displayed live 4.8 Guardian Shadow
+    // (ID 8003030, HP base 1023, group 1/1) at every level; displayed values are rounded.
+    const monsterCurve = [818,1074,1125,1394,1462,1531,1601,1672,1745,1819,1946,2074,2202,2329,2457,2584,2712,2840,2967,3095,3322,3549,3775,4002,4229,4456,4683,4910,5136,5363,5801,6239,6677,7115,7553,7991,8430,8868,9306,9744,11034,12325,13615,14906,16196,17487,18778,20068,21359,22649,25778,28907,32036,35164,38293,41422,44551,47679,50808,53937,58260,62584,66907,71231,75554,79878,84201,88525,92848,97172,102596,108021,113445,118869,124294,129718,135142,140567,145991,151415,159064,166995,175220,183749,192594,201766,211277,221140,231368,241975,252974,264380,276208,288474,301193,314384,328062,342246,356955,372209];
+    const monsterElements = ['Physical','Fire','Ice','Lightning','Wind','Quantum','Imaginary'];
+    const monsterElementName = name => name==='Thunder'?'Lightning':name;
+    const monsterById = id => document.getElementById('damage-'+id);
+    const monsterSearch = monsterById('monster-search'), monsterSelect=monsterById('monster'),
+      monsterVariant=monsterById('monster-variant'), monsterElement=monsterById('element'),
+      monsterStatus=monsterById('monster-status'), monsterRetry=monsterById('monster-retry'),
+      monsterDef=monsterById('enemy-def'), monsterHp=monsterById('enemy-hp'),
+      monsterTough=monsterById('max-toughness'), monsterRes=monsterById('res'),
+      monsterLevel=monsterById('enemy-level'), monsterDetails=monsterById('monster-details');
+    const monsterRoot='https://static.nanoka.cc';
+    const monsterCache=new Map();
+    let monsterVersion='', monsterIndex=[], monsterIndexLoading=false, monsterReady=false;
+    let monsterCurrent=null, monsterLoading=false, monsterRequest=0;
+    function monsterHideResult(){ damageResult.classList.remove('show'); damageError.textContent=''; }
+    async function monsterFetch(path){
+      const controller=new AbortController();
+      const timer=setTimeout(()=>controller.abort(),15000);
+      try{
+        const response=await fetch(monsterRoot+path,{credentials:'omit',signal:controller.signal});
+        if(!response.ok)throw new Error('HTTP '+response.status);
+        return await response.json();
+      }finally{clearTimeout(timer);}
+    }
+    function monsterRenderOptions(){
+      const query=monsterSearch.value.toLowerCase().trim(),selected=monsterSelect.value;
+      const matches=monsterIndex.filter(x=>x.search.includes(query)||x.id===selected);
+      monsterSelect.replaceChildren(new Option('Custom enemy (manual)',''));
+      matches.forEach(x=>monsterSelect.add(new Option(x.name+' · '+x.rank+' · #'+x.id,x.id)));
+      monsterSelect.value=selected;
+      if(!monsterSelect.value && !monsterCurrent && !monsterLoading && monsterReady)
+        monsterStatus.textContent=matches.length+' / '+monsterIndex.length+' monsters · Live '+monsterVersion;
+    }
+    async function monsterLoadIndex(){
+      if(monsterReady||monsterIndexLoading)return;
+      monsterIndexLoading=true;monsterRetry.hidden=true;
+      monsterStatus.textContent='Loading the live enemy catalogue…';
+      try{
+        const manifest=await monsterFetch('/manifest.json');
+        const version=manifest?.hsr?.live;
+        if(typeof version!=='string'||!/^\d+(\.\d+)+$/.test(version))throw new Error('Invalid live version');
+        const data=await monsterFetch('/hsr/'+version+'/monster.json');
+        monsterIndex=Object.entries(data).filter(([id,x])=>/^\d+$/.test(id)&&x&&typeof x.en==='string'&&x.en.trim())
+          .map(([id,x])=>({id,name:x.en,rank:x.rank||'Enemy',search:[x.en,id,...(Array.isArray(x.child)?x.child:[]),x.rank||''].join(' ').toLowerCase()}))
+          .sort((a,b)=>a.name.localeCompare(b.name)||a.id.localeCompare(b.id));
+        if(!monsterIndex.length)throw new Error('Empty catalogue');
+        monsterVersion=version;monsterReady=true;monsterSearch.disabled=false;monsterRenderOptions();
+      }catch(error){
+        monsterStatus.textContent='Monster database unavailable. Use Custom enemy or retry.';
+        monsterRetry.hidden=false;
+      }finally{monsterIndexLoading=false;}
+    }
+    function monsterSetInput(input,value){
+      input.value=Number.isFinite(value)?String(Math.round(value*10000)/10000):'';
+    }
+    function monsterStats(detail,variant,level){
+      const standard=variant.hard_level_group===1&&variant.elite_group===1;
+      const baseHp=detail.hp_base*(variant.hp_modify_ratio??1);
+      const baseDef=detail.defence_base*(variant.defence_modify_ratio??1);
+      const toughness=Math.max(0,detail.stance_base*(variant.stance_modify_ratio??1)+(variant.stance_modify_value??0));
+      const hp=standard&&Number.isInteger(level)&&level>=1&&level<=100?Math.round(baseHp*monsterCurve[level-1]/1023):NaN;
+      const def=standard&&Number.isInteger(level)&&level>=1&&level<=100?baseDef*(level+20)/21:NaN;
+      const res=Array.isArray(variant.damage_type_resistance)?Object.fromEntries(monsterElements.map(e=>[e,0])):null;
+      if(res)variant.damage_type_resistance.forEach(item=>{
+        const name=monsterElementName(item.damage_type);
+        if(monsterElements.includes(name)&&Number.isFinite(item.value))res[name]=Math.round(item.value*1000000)/10000;
+      });
+      return {hp,def,toughness,res,standard};
+    }
+    function monsterApplyElement(){
+      if(!monsterCurrent)return;
+      const v=monsterCurrent.child.find(v=>String(v.id)===monsterVariant.value);
+      if(!v)return;
+      const stats=monsterStats(monsterCurrent,v,Number(monsterLevel.value));
+      monsterSetInput(monsterRes,stats.res?.[monsterElement.value]);
+      const resGrid=monsterById('monster-res');resGrid.replaceChildren();
+      if(stats.res)monsterElements.forEach(e=>{
+        const el=document.createElement('span');el.textContent=e+' '+stats.res[e]+'%';
+        el.classList.toggle('active',e===monsterElement.value);resGrid.append(el);
+      });
+      monsterHideResult();
+    }
+    function monsterApply(){
+      if(!monsterCurrent)return;
+      const v=monsterCurrent.child.find(v=>String(v.id)===monsterVariant.value);
+      if(!v)return;
+      const stats=monsterStats(monsterCurrent,v,Number(monsterLevel.value));
+      monsterSetInput(monsterDef,stats.def);
+      monsterSetInput(monsterHp,stats.hp);
+      monsterSetInput(monsterTough,stats.toughness);
+      monsterById('monster-weakness').textContent='Weaknesses: '+((v.stance_weak_list||[]).map(monsterElementName).join(', ')||'None listed')+
+        ' · Elite group '+(v.elite_group??'?')+' · Difficulty group '+(v.hard_level_group??'?');
+      monsterById('monster-source').href='https://hsr.nanoka.cc/monster/'+encodeURIComponent(monsterSelect.value)+'?from='+encodeURIComponent(monsterVersion)+'&to='+encodeURIComponent(monsterVersion);
+      monsterDetails.hidden=false;
+      const notices=[];
+      if(!stats.standard)notices.push('Special scaling group: enter DEF and HP from Nanoka manually.');
+      else if(!Number.isFinite(stats.hp))notices.push('Level outside the verified 1–100 curve: enter DEF and HP manually.');
+      else notices.push('Standard DEF and estimated HP loaded for level '+monsterLevel.value+'.');
+      if(!stats.res)notices.push('Resistance data unavailable; enter RES manually.');
+      if(monsterVersion!=='4.8')notices.push('Level curve verified against 4.8; confirm if the game scaling changed.');
+      monsterStatus.textContent=monsterCurrent.name+' · '+notices.join(' ');
+      monsterApplyElement();
+      if(stats.toughness===0)monsterById('toughness').value='1';
+      monsterHideResult();
+    }
+    function monsterClear(){
+      ++monsterRequest;monsterLoading=false;monsterCurrent=null;
+      monsterVariant.replaceChildren(new Option('Select a monster first',''));monsterVariant.disabled=true;
+      monsterDetails.hidden=true;monsterDef.value='';monsterHp.value='';monsterTough.value='';monsterRes.value='20';monsterById('toughness').value='0.9';
+      monsterHideResult();
+    }
+    async function monsterChoose(){
+      const id=monsterSelect.value;
+      monsterClear();
+      if(!id){monsterRenderOptions();return;}
+      const request=monsterRequest;monsterLoading=true;
+      monsterStatus.textContent='Loading selected enemy…';monsterRes.value='';
+      try{
+        let data=monsterCache.get(id);
+        if(!data){
+          data=await monsterFetch('/hsr/'+monsterVersion+'/en/monster/'+encodeURIComponent(id)+'.json');
+          if(!data||!Array.isArray(data.child)||!data.child.length)throw new Error('No enemy variants');
+          monsterCache.set(id,data);
+        }
+        if(request!==monsterRequest||monsterSelect.value!==id)return;
+        monsterCurrent=data;
+        monsterVariant.replaceChildren();
+        data.child.forEach(v=>monsterVariant.add(new Option('#'+v.id+(String(v.id)===id?' · Base':'')+' · Elite '+(v.elite_group??'?')+' / Difficulty '+(v.hard_level_group??'?'),String(v.id))));
+        monsterVariant.value=data.child.some(v=>String(v.id)===id)?id:String(data.child[0].id);
+        monsterVariant.disabled=false;monsterById('toughness').value='0.9';monsterApply();
+      }catch(error){
+        if(request!==monsterRequest)return;
+        monsterCurrent=null;monsterStatus.textContent='Could not load this monster. Choose Custom enemy to enter stats manually, or select the monster again.';
+      }finally{if(request===monsterRequest)monsterLoading=false;}
+    }
+    function monsterSyncAttacker(){
+      const name=damageUnitSelects[0].value;
+      const match=Array.from(document.querySelectorAll('#guides-page .character-button')).find(b=>damageNormalize(b.querySelector('.character-name')?.textContent||'')===name);
+      if(match&&monsterElements.includes(match.dataset.element)){
+        monsterElement.value=match.dataset.element;monsterApplyElement();
+      }
+    }
+    monsterSearch.addEventListener('input',monsterRenderOptions);
+    monsterSelect.addEventListener('change',monsterChoose);
+    monsterVariant.addEventListener('change',()=>{monsterById('toughness').value='0.9';monsterApply();});
+    monsterElement.addEventListener('change',monsterApplyElement);
+    monsterLevel.addEventListener('input',monsterApply);
+    monsterRetry.addEventListener('click',monsterLoadIndex);
+    damageUnitSelects[0].addEventListener('change',monsterSyncAttacker);
+    damageForm.addEventListener('reset',()=>queueMicrotask(()=>{
+      monsterClear();monsterSearch.value='';monsterSelect.value='';monsterRenderOptions();
+    }));
+    const monsterPage=document.getElementById('damage-page');
+    new MutationObserver(()=>{if(!monsterPage.classList.contains('hidden'))monsterLoadIndex();})
+      .observe(monsterPage,{attributes:true,attributeFilter:['class']});
+    if(!monsterPage.classList.contains('hidden'))monsterLoadIndex();
+
     function updateDamageResult(event) {
       if (event) event.preventDefault();
       damageError.textContent = '';
       damageResult.classList.remove('show');
       const inputs=Array.from(damageForm.querySelectorAll('input[type="number"]'));
-      if (inputs.some(input => !input.disabled && (input.value.trim()==='' || !Number.isFinite(input.valueAsNumber) || !input.validity.valid))) {
+      if (inputs.some(input => !input.disabled && ((input.value.trim()==='' && input.required) || (input.value.trim()!=='' && (!Number.isFinite(input.valueAsNumber) || !input.validity.valid))))) {
         damageError.textContent = 'Enter a valid value in every field. Check the allowed ranges and levels.';
         return;
       }
       const get = key => Number(document.getElementById('damage-'+key).value);
+      if (monsterLoading) { damageError.textContent='Wait for the enemy stats to load, or choose Custom enemy.'; return; }
+      if (monsterSelect.value && (!monsterCurrent || monsterDef.value === '' || monsterRes.value === '')) { damageError.textContent='Enemy data is incomplete. Enter DEF and RES manually or choose Custom enemy.'; return; }
       const startingValues = {
+        enemyDef:monsterDef.value==='' ? 200+10*get('enemy-level') : get('enemy-def'),
         stat:get('stat'),skill:get('skill'),extra:get('extra'),level:get('level'),
         critRate:get('crit-rate'),critDmg:get('crit-dmg'),bonus:get('bonus'),
         enemyLevel:get('enemy-level'),defReduction:get('def-reduction'),defIgnore:get('def-ignore'),
@@ -3211,6 +3411,10 @@ html.update-dialog-open { overflow: hidden; }
         'tough-mult':factor(model.toughness),'independent-mult':factor(model.independent),'reduction-mult':factor(model.reduction),
         'effective-cr':pct(model.effectiveCR),'crit-mult':factor(model.critFactor)};
       Object.entries(results).forEach(([key,value]) => {document.getElementById('damage-'+key).textContent=value;});
+      const hpShare=document.getElementById('damage-hp-share');
+      const hp=Number(monsterHp.value);
+      hpShare.hidden=!(hp>0);
+      hpShare.textContent=hp>0?'Average damage: '+pct(model.average/hp)+' of enemy HP · '+fmt(Math.max(0,hp-model.average))+' HP remaining':'';
       const lineup = damageUnitSelects.map((select,i)=>select.value?select.value+' E'+damageGearSelects[i].eidolon.value:'').filter(Boolean);
       damageTeamSummary.hidden = lineup.length===0;
       damageTeamSummary.textContent = lineup.join(' • ');
