@@ -881,7 +881,15 @@ height: 150px;
 .damage-preset-stack select {width:auto;max-width:140px;font-size:.85rem;}
 .damage-preset-stack label{display:block;font-size:.7rem;}
 .damage-manual-effects {margin-top:16px;}
-.compendium-controls {display:grid;grid-template-columns:2fr 1fr;gap:12px;}
+.compendium-controls {display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:12px;position:sticky;top:8px;z-index:5;padding:14px;background:var(--panel);border:1px solid var(--border);border-radius:14px;box-shadow:0 6px 18px rgba(0,0,0,.2);}
+.compendium-search-wrap{position:relative;display:flex;align-items:center;gap:8px}
+.compendium-search-wrap svg{position:absolute;left:12px;width:18px;height:18px;color:var(--accent);pointer-events:none}
+#compendium-search{padding-left:39px;min-width:0;flex:1;border-color:var(--accent)}
+#compendium-search::-webkit-search-cancel-button{display:none}
+.compendium-clear{flex:none;min-width:44px;padding:12px;color:var(--text);background:var(--panel-2);border:1px solid var(--border)}
+.compendium-clear:disabled{opacity:.5;cursor:default}
+#buff-compendium-page .compendium-controls label{display:block;margin:0 0 6px;color:var(--text)}
+@media(max-width:768px){.compendium-controls{top:4px;padding:10px;gap:8px}.compendium-clear{padding:10px}}
 .compendium-count {color:var(--muted);font-size:.85rem;margin:12px 0;}
 .compendium-grid {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;}
 .compendium-card {min-width:0;padding:15px;border-radius:12px;border:1px solid var(--border);background:var(--panel-2);}
@@ -1024,7 +1032,7 @@ html.update-dialog-open { overflow: hidden; }
           <span class="arrow" aria-hidden="true">›</span>
         </button>
       </div>
-      <p class="version-number">Current Version: v2.1.14</p>
+      <p class="version-number">Current Version: v2.1.15</p>
     </section>
 
     <section class="panel hidden" id="effective-page" aria-labelledby="effective-title">
@@ -1451,7 +1459,7 @@ html.update-dialog-open { overflow: hidden; }
 <section class="panel hidden" id="buff-compendium-page" aria-labelledby="buff-compendium-title">
   <div class="topline"><button class="back" type="button" data-home>← Menu</button><h2 id="buff-compendium-title">Buff and Debuff Compendium</h2></div>
   <p class="description">Search the effects collected for the damage calculator, grouped by their source. Light Cone values are in S1–S5 order. Conditions must be met for the selected hit.</p>
-  <div class="compendium-controls"><div><label for="compendium-search">Search effects</label><input id="compendium-search" type="search" placeholder="Character, Light Cone, relic, CRIT, DEF Ignore…"></div><div><label for="compendium-filter">Category</label><select id="compendium-filter"><option value="">All sources</option><option>Light Cone</option><option>Relic / Planar</option><option>Major Trace</option><option>Eidolon</option><option>Reference only</option></select></div></div>
+  <div class="compendium-controls"><div><label for="compendium-search">Search Compendium</label><div class="compendium-search-wrap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m16 16 5 5"/></svg><input id="compendium-search" type="search" autocomplete="off" placeholder="Search character, relic, Light Cone, effect…"><button id="compendium-clear" class="compendium-clear" type="button" aria-label="Clear search" title="Clear search" disabled>✕</button></div></div><div><label for="compendium-filter">Category</label><select id="compendium-filter"><option value="">All sources</option><option>Light Cone</option><option>Relic / Planar</option><option>Major Trace</option><option>Eidolon</option><option>Reference only</option></select></div></div>
   <p id="compendium-count" class="compendium-count" role="status"></p>
   <div class="compendium-grid" id="compendium-grid"></div>
   <p class="damage-reference">Data: <a href="https://www.prydwen.gg/star-rail/light-cones/" target="_blank" rel="noopener noreferrer">Light Cone database</a>, <a href="https://www.prydwen.gg/star-rail/characters/" target="_blank" rel="noopener noreferrer">character profiles</a>, and the relic descriptions already in the site guides. Eidolon data reviewed from the <a href="https://hsr-build.com/characters" target="_blank" rel="noopener noreferrer">v4.8 roster and individual character profiles</a>. E3/E5 trace-level increases must be reflected in the entered skill multiplier. Reference-only notes and utility modifiers are not direct damage multipliers; choose effects only when their stated conditions actually hold. Separate hits and kit-specific timing are not simulated.</p>
@@ -2716,7 +2724,7 @@ html.update-dialog-open { overflow: hidden; }
 
 
   <div class="changelog-entry">
-    <h3>v2.1.14 <span class="latest-version">Latest</span></h3><ul><li>Integrated 47 newly uploaded Light Cone artworks in the Compendium.</li><li>Preserved original filenames and existing damage calculator effects.</li></ul></div><div class="changelog-entry"><h3>v2.1.13</h3><ul><li>Added 36 matching Relic and Planar Ornament artwork entries to the Compendium with circular borders.</li><li>Included artwork-only entries for sets without catalogued effects.</li></ul></div><div class="changelog-entry"><h3>v2.1.12</h3><ul><li>Added artwork entries for Long Road Leads Home and Never Forget Her Flame in the Compendium.</li><li>Effects are not yet catalogued for these two Light Cones.</li></ul></div><div class="changelog-entry"><h3>v2.1.11</h3><ul><li>Integrated 135 newly uploaded Eidolon images into the corresponding Compendium entries.</li><li>Preserved exact repository filenames and rank matching.</li></ul></div><div class="changelog-entry"><h3>v2.1.10</h3><ul><li>Added existing Light Cone artwork and rank-matched Eidolon images to the Buff and Debuff Compendium.</li><li>Entries without artwork remain readable with text; improved artwork layout on mobile.</li></ul></div><div class="changelog-entry"><h3>v2.1.9</h3><ul><li>Added Acheron EX Eidolon Follow-up Attack, with target-specific bounce selection and automatic Abyss trace scaling.</li><li>EX is treated as both Ultimate DMG and Follow-up Attack damage.</li></ul></div><div class="changelog-entry"><h3>v2.1.8</h3><ul><li>Added four permanent damage calculator team presets for Black Swan, Castorice, Archer and Acheron.</li><li>Presets select the DPS and all three teammates at once.</li></ul></div><div class="changelog-entry"><h3>v2.1.7</h3><ul><li>Added a team DoT and detonation calculator with separate source stats, element resistance and combat modifiers.</li><li>Added Direct + Team DoT and Team DoT only combinations, Kafka and Hysilens detonation presets, Black Swan Arcana scaling, and Hysilens Zone procs.</li><li>Extended character, Light Cone and relic combat modifiers in the calculator and Compendium.</li></ul></div><div class="changelog-entry"><h3>v2.1.6</h3>
+    <h3>v2.1.15 <span class="latest-version">Latest</span></h3><ul><li>Improved the Compendium search with a prominent sticky search bar and clear button.</li><li>Retained live search and category filtering on desktop and mobile.</li></ul></div><div class="changelog-entry"><h3>v2.1.14</h3><ul><li>Integrated 47 newly uploaded Light Cone artworks in the Compendium.</li><li>Preserved original filenames and existing damage calculator effects.</li></ul></div><div class="changelog-entry"><h3>v2.1.13</h3><ul><li>Added 36 matching Relic and Planar Ornament artwork entries to the Compendium with circular borders.</li><li>Included artwork-only entries for sets without catalogued effects.</li></ul></div><div class="changelog-entry"><h3>v2.1.12</h3><ul><li>Added artwork entries for Long Road Leads Home and Never Forget Her Flame in the Compendium.</li><li>Effects are not yet catalogued for these two Light Cones.</li></ul></div><div class="changelog-entry"><h3>v2.1.11</h3><ul><li>Integrated 135 newly uploaded Eidolon images into the corresponding Compendium entries.</li><li>Preserved exact repository filenames and rank matching.</li></ul></div><div class="changelog-entry"><h3>v2.1.10</h3><ul><li>Added existing Light Cone artwork and rank-matched Eidolon images to the Buff and Debuff Compendium.</li><li>Entries without artwork remain readable with text; improved artwork layout on mobile.</li></ul></div><div class="changelog-entry"><h3>v2.1.9</h3><ul><li>Added Acheron EX Eidolon Follow-up Attack, with target-specific bounce selection and automatic Abyss trace scaling.</li><li>EX is treated as both Ultimate DMG and Follow-up Attack damage.</li></ul></div><div class="changelog-entry"><h3>v2.1.8</h3><ul><li>Added four permanent damage calculator team presets for Black Swan, Castorice, Archer and Acheron.</li><li>Presets select the DPS and all three teammates at once.</li></ul></div><div class="changelog-entry"><h3>v2.1.7</h3><ul><li>Added a team DoT and detonation calculator with separate source stats, element resistance and combat modifiers.</li><li>Added Direct + Team DoT and Team DoT only combinations, Kafka and Hysilens detonation presets, Black Swan Arcana scaling, and Hysilens Zone procs.</li><li>Extended character, Light Cone and relic combat modifiers in the calculator and Compendium.</li></ul></div><div class="changelog-entry"><h3>v2.1.6</h3>
     <ul><li>Added guides for Hysilens, Black Swan, Kafka and Huo Huo.</li><li>Added DoT team lineups, equipment cards and trace priorities.</li><li>Included Black Swan's Effect Hit Rate gear note and Kafka's action advance equipment setup.</li></ul>
   </div>
   <div class="changelog-entry">
@@ -2916,7 +2924,7 @@ html.update-dialog-open { overflow: hidden; }
   © HoYoverse. All rights reserved.<br>
   This is an unofficial fan-made website and is not
   affiliated with or endorsed by HoYoverse.<br><br>
-  <span id="footer-version">Current Version: v2.1.14</span>
+  <span id="footer-version">Current Version: v2.1.15</span>
 </footer>
   </main>
 
@@ -3740,11 +3748,14 @@ html.update-dialog-open { overflow: hidden; }
     });
     function compendiumRefresh(){
       const terms=compendiumSearch.value.toLowerCase().trim().split(/\s+/).filter(Boolean),category=compendiumFilter.value;
+      document.getElementById('compendium-clear').disabled=!compendiumSearch.value;
       let count=0,entries=0;
       compendiumCards.forEach(item=>{const visible=(!category||item.category===category||(category==='Reference only'&&item.text.includes('reference / combat conditions:')))&&terms.every(term=>item.text.includes(term));item.card.hidden=!visible;if(visible){count++;entries+=item.count;}});
       document.getElementById('compendium-count').textContent=count?count+' sources · '+entries+' supported modifier entries':'No matching effects.';
     }
-    compendiumSearch.addEventListener('input',compendiumRefresh);compendiumFilter.addEventListener('change',compendiumRefresh);compendiumRefresh();
+    compendiumSearch.addEventListener('input',compendiumRefresh);compendiumFilter.addEventListener('change',compendiumRefresh);
+    document.getElementById('compendium-clear').addEventListener('click',()=>{compendiumSearch.value='';compendiumRefresh();compendiumSearch.focus();});
+    compendiumRefresh();
 
     damageRefreshPresets();
     damageUpdateOptions();
