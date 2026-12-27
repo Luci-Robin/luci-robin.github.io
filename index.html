@@ -883,6 +883,19 @@ height: 150px;
 .damage-preset-stack label{display:block;font-size:.7rem;}
 .damage-manual-effects {margin-top:16px;}
 .compendium-controls {display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:12px;position:sticky;top:8px;z-index:5;padding:14px;background:var(--panel);border:1px solid var(--border);border-radius:14px;box-shadow:0 6px 18px rgba(0,0,0,.2);}
+.compendium-top-button {
+  position:fixed; right:20px; bottom:78px; z-index:1000;
+  display:flex; align-items:center; justify-content:center; gap:8px;
+  padding:12px 18px; border-radius:30px;
+  background:var(--panel-2); color:var(--text); border:1px solid var(--accent);
+  box-shadow:0 0 15px rgba(185,138,232,.15); font-size:.9rem; font-weight:600;
+  cursor:pointer; width:auto;
+}
+.compendium-top-button:hover { background:#49305f; box-shadow:0 0 20px rgba(185,138,232,.35); }
+.compendium-top-button:focus-visible { outline:2px solid var(--accent-hover); outline-offset:3px; }
+.compendium-top-button[hidden] { display:none; }
+.compendium-top-button svg { width:18px; height:18px; flex:none; }
+@media(max-width:768px){.compendium-top-button{right:12px;bottom:64px;padding:10px 14px;font-size:.8rem;}}
 .compendium-search-wrap{position:relative;display:flex;align-items:center;gap:8px}
 .compendium-search-wrap svg{position:absolute;left:12px;width:18px;height:18px;color:var(--accent);pointer-events:none}
 #compendium-search{padding-left:39px;min-width:0;flex:1;border-color:var(--accent)}
@@ -1458,11 +1471,15 @@ html.update-dialog-open { overflow: hidden; }
 </section>
 
 <section class="panel hidden" id="buff-compendium-page" aria-labelledby="buff-compendium-title">
-  <div class="topline"><button class="back" type="button" data-home>← Menu</button><h2 id="buff-compendium-title">Buff and Debuff Compendium</h2></div>
+  <div class="topline"><button class="back" type="button" data-home>← Menu</button><h2 id="buff-compendium-title" tabindex="-1">Buff and Debuff Compendium</h2></div>
   <p class="description">Search effects by source. Light Cone values are in S1–S5 order. Conditions must be met for the selected hit. Not every displayed effect is automated in the calculator.</p>
   <div class="compendium-controls"><div><label for="compendium-search">Search Compendium</label><div class="compendium-search-wrap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m16 16 5 5"/></svg><input id="compendium-search" type="search" autocomplete="off" placeholder="Search character, relic, Light Cone, effect…"><button id="compendium-clear" class="compendium-clear" type="button" aria-label="Clear search" title="Clear search" disabled>✕</button></div></div><div><label for="compendium-filter">Category</label><select id="compendium-filter"><option value="">All sources</option><option>Light Cone</option><option>Relic / Planar</option><option>Major Trace</option><option>Eidolon</option><option>Reference only</option></select></div></div>
   <p id="compendium-count" class="compendium-count" role="status"></p>
   <div class="compendium-grid" id="compendium-grid"></div>
+  <button id="compendium-top" class="compendium-top-button" type="button" hidden>
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 13 6-6 6 6"/><path d="M12 7v13M5 3h14"/></svg>
+    <span>Back to Top</span>
+  </button>
   <p class="damage-reference">Data: <a href="https://www.prydwen.gg/star-rail/light-cones/" target="_blank" rel="noopener noreferrer">Light Cone database</a>, <a href="https://www.prydwen.gg/star-rail/characters/" target="_blank" rel="noopener noreferrer">character profiles</a>, and the relic descriptions already in the site guides. Eidolon data reviewed from the <a href="https://hsr-build.com/characters" target="_blank" rel="noopener noreferrer">v4.8 roster and individual character profiles</a>. E3/E5 trace-level increases must be reflected in the entered skill multiplier. Reference-only notes and utility modifiers are not direct damage multipliers; choose effects only when their stated conditions actually hold. Separate hits and kit-specific timing are not simulated.</p>
 </section>
 
@@ -2793,7 +2810,7 @@ html.update-dialog-open { overflow: hidden; }
 
 
   <div class="changelog-entry">
-    <h3>v2.1.16 <span class="latest-version">Latest</span></h3><ul><li>Added The Dahlia, Fugue and Trailblazer • Harmony build guides with character stats, trace priorities, relics, equipment and recommended teams.</li><li>Added guide filters, individual page links and calculator equipment catalogue connections for all three.</li><li>Completed the remaining 13 Eidolon artwork links for Black Swan, Cerydra, Huo Huo, Hysilens, Kafka and Tribbie.</li></ul></div><div class="changelog-entry"><h3>v2.1.15</h3><ul><li>Added Jade, Jingliu and Mydei build guides with base stats, talent priorities, relics, owned equipment options and team examples.</li><li>Added alphabetical guide buttons, filters, direct navigation and artwork fallbacks.</li><li>Integrated all 18 Jade, Jingliu and Mydei Eidolon images into their Compendium cards.</li></ul></div><div class="changelog-entry"><h3>v2.1.14</h3>
+    <h3>v2.1.16 <span class="latest-version">Latest</span></h3><ul><li>Added The Dahlia, Fugue and Trailblazer • Harmony build guides with character stats, trace priorities, relics, equipment and recommended teams.</li><li>Added guide filters, individual page links and calculator equipment catalogue connections for all three.</li><li>Completed the remaining 13 Eidolon artwork links for Black Swan, Cerydra, Huo Huo, Hysilens, Kafka and Tribbie.</li><li>Added a floating Back to Top button for the Compendium.</li></ul></div><div class="changelog-entry"><h3>v2.1.15</h3><ul><li>Added Jade, Jingliu and Mydei build guides with base stats, talent priorities, relics, owned equipment options and team examples.</li><li>Added alphabetical guide buttons, filters, direct navigation and artwork fallbacks.</li><li>Integrated all 18 Jade, Jingliu and Mydei Eidolon images into their Compendium cards.</li></ul></div><div class="changelog-entry"><h3>v2.1.14</h3>
     <ul>
       <li>Added 47 Light Cone artworks to the Compendium, bringing artwork coverage to 96 Light Cones.</li>
       <li>Documented S1–S5 effects for all 49 previously artwork-only Light Cones, including 124 individual effect rows.</li>
@@ -3090,7 +3107,18 @@ html.update-dialog-open { overflow: hidden; }
   Object.entries(pages).forEach(([key, element]) => {
     element.classList.toggle('hidden', key !== page);
   });
+  syncCompendiumTopButton();
 }
+    function syncCompendiumTopButton() {
+      const panel = document.getElementById('buff-compendium-page');
+      document.getElementById('compendium-top').hidden =
+        panel.classList.contains('hidden') || window.scrollY < 350;
+    }
+    window.addEventListener('scroll', syncCompendiumTopButton, {passive:true});
+    document.getElementById('compendium-top').addEventListener('click', () => {
+      document.getElementById('buff-compendium-title').focus({preventScroll:true});
+      window.scrollTo({top:0, behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth'});
+    });
 
     function loadPageFromURL() {
       const hash = window.location.hash.slice(1);
