@@ -1009,7 +1009,7 @@ html.update-dialog-open { overflow: hidden; }
           <span class="arrow" aria-hidden="true">›</span>
         </button>
       </div>
-      <p class="version-number">Current Version: v2.1.7</p>
+      <p class="version-number">Current Version: v2.1.8</p>
     </section>
 
     <section class="panel hidden" id="effective-page" aria-labelledby="effective-title">
@@ -2700,7 +2700,7 @@ html.update-dialog-open { overflow: hidden; }
 
 
   <div class="changelog-entry">
-    <h3>v2.1.7 <span class="latest-version">Latest</span></h3><ul><li>Added a team DoT and detonation calculator with separate source stats, element resistance and combat modifiers.</li><li>Added Direct + Team DoT and Team DoT only combinations, Kafka and Hysilens detonation presets, Black Swan Arcana scaling, and Hysilens Zone procs.</li><li>Extended character, Light Cone and relic combat modifiers in the calculator and Compendium.</li></ul></div><div class="changelog-entry"><h3>v2.1.6</h3>
+    <h3>v2.1.8 <span class="latest-version">Latest</span></h3><ul><li>Added four permanent damage calculator team presets for Black Swan, Castorice, Archer and Acheron.</li><li>Presets select the DPS and all three teammates at once.</li></ul></div><div class="changelog-entry"><h3>v2.1.7</h3><ul><li>Added a team DoT and detonation calculator with separate source stats, element resistance and combat modifiers.</li><li>Added Direct + Team DoT and Team DoT only combinations, Kafka and Hysilens detonation presets, Black Swan Arcana scaling, and Hysilens Zone procs.</li><li>Extended character, Light Cone and relic combat modifiers in the calculator and Compendium.</li></ul></div><div class="changelog-entry"><h3>v2.1.6</h3>
     <ul><li>Added guides for Hysilens, Black Swan, Kafka and Huo Huo.</li><li>Added DoT team lineups, equipment cards and trace priorities.</li><li>Included Black Swan's Effect Hit Rate gear note and Kafka's action advance equipment setup.</li></ul>
   </div>
   <div class="changelog-entry">
@@ -2900,7 +2900,7 @@ html.update-dialog-open { overflow: hidden; }
   © HoYoverse. All rights reserved.<br>
   This is an unofficial fan-made website and is not
   affiliated with or endorsed by HoYoverse.<br><br>
-  <span id="footer-version">Current Version: v2.1.7</span>
+  <span id="footer-version">Current Version: v2.1.8</span>
 </footer>
   </main>
 
@@ -3195,7 +3195,7 @@ html.update-dialog-open { overflow: hidden; }
     Object.keys(damageEidolonRoster).forEach(name=>{if(!damageRoster.has(name))damageRoster.set(name,'');});
     const damageUnitSelects = Array.from({length:4},(_,i)=>document.getElementById('damage-unit-'+i));
     const damageTeamPreset = document.getElementById('damage-team-preset');
-    const damageEvaTeam=['Evanescia','Yao Guang','Pearl','Aeon ★ Aha'];
+    const damageFixedTeams={"evanescia-monoelation":["Evanescia","Yao Guang","Pearl","Aeon ★ Aha"],"black-swan-dot":["Black Swan","Kafka","Hysilens","Huo Huo"],"castorice-monorem":["Castorice","Evernight","Cyrene","Hyacine"],"archer-rin":["Archer","Rin Tohsaka","Sparkle","Dan Heng • Permansor Terrae"],"acheron-nihility":["Acheron","Ashveil","Mortenax Blade","Welt"]};
     const damageAbility=document.getElementById('damage-ability');
     let abilityEntries=new Map();
     const damageTeamSummary = document.getElementById('damage-team-summary');
@@ -3332,9 +3332,10 @@ html.update-dialog-open { overflow: hidden; }
       damageRefreshEffectSources();
     }
     function damageRefreshPresets() {
-      damageTeamPreset.replaceChildren(damageOption('','Custom team / solo'),damageOption('evanescia-monoelation','Evanescia (DPS) · Yao Guang, Pearl, Aeon ★ Aha'));
+      damageTeamPreset.replaceChildren(damageOption('','Custom team / solo'));
+      Object.entries(damageFixedTeams).forEach(([key,team])=>damageTeamPreset.add(damageOption(key,team[0]+' (DPS) · '+team.slice(1).join(', '))));
       const attacker = damageUnitSelects[0].value;
-      const seen = new Set(attacker==='Evanescia'?[damageEvaTeam.slice(1).sort().join('|')]:[]);
+      const seen = new Set(Object.values(damageFixedTeams).filter(team=>team[0]===attacker).map(team=>team.slice(1).sort().join('|')));
       damageGuideTeams.forEach((entry,index) => {
         if (!attacker || !entry.team.includes(attacker)) return;
         const teammates = entry.team.filter(name=>name!==attacker);
@@ -3355,15 +3356,16 @@ html.update-dialog-open { overflow: hidden; }
       damageResult.classList.remove('show');
     }));
     damageTeamPreset.addEventListener('change',()=>{
-      if(damageTeamPreset.value==='evanescia-monoelation'){
-        damageEvaTeam.forEach((name,i)=>{damageUnitSelects[i].value=name;});
+      const presetKey=damageTeamPreset.value;
+      const fixedTeam=Object.hasOwn(damageFixedTeams,presetKey)?damageFixedTeams[presetKey]:null;
+      if(fixedTeam){
+        fixedTeam.forEach((name,i)=>{damageUnitSelects[i].value=name;});
         damageRefreshPresets();
-        damageTeamPreset.value='evanescia-monoelation';
+        damageTeamPreset.value=presetKey;
         damageUpdateOptions();
         monsterSyncAttacker();
         abilityLoadUnit();
-        damageAbility.value='skill';
-        damageAbilityUI(true);
+        if(presetKey==='evanescia-monoelation'){damageAbility.value='skill';damageAbilityUI(true);}
         damageResult.classList.remove('show');
         return;
       }
