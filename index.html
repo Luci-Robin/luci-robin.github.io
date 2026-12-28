@@ -982,6 +982,7 @@ html.update-dialog-open { overflow: hidden; }
 
 #black-swan-page img[hidden], #huohuo-page img[hidden], #hysilens-page img[hidden], #kafka-page img[hidden], #black-swan-page .lightcone-placeholder[hidden], #huohuo-page .lightcone-placeholder[hidden], #hysilens-page .lightcone-placeholder[hidden], #kafka-page .lightcone-placeholder[hidden] {display:none!important;}
 #black-swan-page .lightcone-placeholder:not([hidden]), #huohuo-page .lightcone-placeholder:not([hidden]), #hysilens-page .lightcone-placeholder:not([hidden]), #kafka-page .lightcone-placeholder:not([hidden]) {display:grid;place-items:center;min-height:120px;border:1px solid #d9b8f4;border-radius:6px;margin-bottom:8px;color:var(--muted);}
+#main-menu > .changelog-button { margin-top: 14px; }
 </style>
 <link rel="stylesheet" href="tier-list.css?v=2.2.0">
 </head>
@@ -1015,6 +1016,7 @@ html.update-dialog-open { overflow: hidden; }
     <section class="panel" id="main-menu" aria-labelledby="menu-title">
       <h2 id="menu-title">Main Menu</h2>
       <div class="menu-grid">
+        <!-- Add future page buttons inside this grid. Change Log intentionally stays below the grid. -->
         <button class="menu-button" type="button" data-open="effective">
           <span>Effective Speed Calculator<small>Calculate the speed required for your target actions.</small></span>
           <span class="arrow" aria-hidden="true">›</span>
@@ -1030,7 +1032,20 @@ html.update-dialog-open { overflow: hidden; }
   </span>
   <span class="arrow" aria-hidden="true">›</span>
 </button>
-          <button class="menu-button changelog-button"
+        <button class="menu-button damage-menu-button" type="button" data-open="damage">
+          <span>Damage Calculator<small>Estimate direct-hit damage and compare CRIT outcomes.</small></span>
+          <span class="arrow" aria-hidden="true">›</span>
+        </button>
+        <button class="menu-button" type="button" data-open="tier-list">
+          <span>Tier List<small>View Luci’s personal DPS, Support and Sustain rankings.</small></span>
+          <span class="arrow" aria-hidden="true">›</span>
+        </button>
+        <button class="menu-button damage-menu-button" type="button" data-open="buff-compendium">
+          <span>Buff and Debuff Compendium<small>Search damage modifiers by source and effect.</small></span>
+          <span class="arrow" aria-hidden="true">›</span>
+        </button>
+      </div>
+      <button class="menu-button changelog-button"
         type="button" data-open="changelog">
   <span>
     Change Log
@@ -1038,19 +1053,6 @@ html.update-dialog-open { overflow: hidden; }
   </span>
   <span class="arrow" aria-hidden="true">›</span>
 </button>
-        <button class="menu-button damage-menu-button" type="button" data-open="damage">
-          <span>Damage Calculator<small>Estimate direct-hit damage and compare CRIT outcomes.</small></span>
-          <span class="arrow" aria-hidden="true">›</span>
-        </button>
-        <button class="menu-button damage-menu-button" type="button" data-open="buff-compendium">
-          <span>Buff and Debuff Compendium<small>Search damage modifiers by source and effect.</small></span>
-          <span class="arrow" aria-hidden="true">›</span>
-        </button>
-        <button class="menu-button tier-menu-button" type="button" data-open="tier-list">
-          <span>Tier List<small>View Luci’s personal DPS, Support and Sustain rankings.</small></span>
-          <span class="arrow" aria-hidden="true">›</span>
-        </button>
-      </div>
       <p class="version-number">Current Version: v2.2.0</p>
     </section>
 
@@ -2872,7 +2874,7 @@ html.update-dialog-open { overflow: hidden; }
 
 
   <div class="changelog-entry">
-    <h3>v2.2.0 <span class="latest-version">Latest</span></h3><ul><li>Added the Honkai: Star Rail Version 4.8 Tier List with 71 character entries across DPS, Support and Sustain.</li><li>Added personal ranking criteria, cost baseline, team and endgame context, and notes explaining unlisted units.</li><li>Moved four-star Herta from DPS B to Support C.</li><li>Added responsive rank tables, original supplied character artwork, role navigation and a direct page link.</li></ul></div>
+    <h3>v2.2.0 <span class="latest-version">Latest</span></h3><ul><li>Added the Honkai: Star Rail Version 4.8 Tier List with 71 character entries across DPS, Support and Sustain.</li><li>Added personal ranking criteria, cost baseline, team and endgame context, and notes explaining unlisted units.</li><li>Moved four-star Herta from DPS B to Support C.</li><li>Added responsive rank tables, original supplied character artwork, role navigation and a direct page link.</li><li>Reordered the main menu and placed the Change Log in a separate permanent bottom row.</li></ul></div>
   <div class="changelog-entry"><h3>v2.1.16</h3><ul><li>Added The Dahlia, Fugue and Trailblazer • Harmony build guides with character stats, trace priorities, relics, equipment and recommended teams.</li><li>Added guide filters, individual page links and calculator equipment catalogue connections for all three.</li><li>Completed the remaining 13 Eidolon artwork links for Black Swan, Cerydra, Huo Huo, Hysilens, Kafka and Tribbie.</li><li>Added a floating Back to Top button for the Compendium.</li><li>Added Aglaea’s build guide with full artwork, and integrated her six Eidolon images into the Compendium.</li><li>Added Trailblazer • Elation, Sparxie and Robin build guides with complete portrait, trace, relic and Light Cone artwork, and linked their 18 Eidolon images to the Compendium.</li><li>Replaced generic Light Cone labels with source categories across the build guides.</li><li>Integrated EMC, Sparxie and Robin combat buffs, nine Light Cone presets and missing Elation relic modifiers; added a separate Robin Concerto hit option and Sparxie E6 bounce scaling.</li><li>Linked 10 additional Light Cone and five relic/planar artworks, added their combat effect presets, and integrated Time Woven Into Gold and Reminiscence with stack conditions.</li><li>Added Seele’s Novaflare build guide, five teams, trace and Eidolon artwork, character combat effects and two signature Light Cone presets.</li></ul></div><div class="changelog-entry"><h3>v2.1.15</h3><ul><li>Added Jade, Jingliu and Mydei build guides with base stats, talent priorities, relics, owned equipment options and team examples.</li><li>Added alphabetical guide buttons, filters, direct navigation and artwork fallbacks.</li><li>Integrated all 18 Jade, Jingliu and Mydei Eidolon images into their Compendium cards.</li></ul></div><div class="changelog-entry"><h3>v2.1.14</h3>
     <ul>
       <li>Added 47 Light Cone artworks to the Compendium, bringing artwork coverage to 96 Light Cones.</li>
