@@ -983,6 +983,15 @@ html.update-dialog-open { overflow: hidden; }
 #black-swan-page img[hidden], #huohuo-page img[hidden], #hysilens-page img[hidden], #kafka-page img[hidden], #black-swan-page .lightcone-placeholder[hidden], #huohuo-page .lightcone-placeholder[hidden], #hysilens-page .lightcone-placeholder[hidden], #kafka-page .lightcone-placeholder[hidden] {display:none!important;}
 #black-swan-page .lightcone-placeholder:not([hidden]), #huohuo-page .lightcone-placeholder:not([hidden]), #hysilens-page .lightcone-placeholder:not([hidden]), #kafka-page .lightcone-placeholder:not([hidden]) {display:grid;place-items:center;min-height:120px;border:1px solid #d9b8f4;border-radius:6px;margin-bottom:8px;color:var(--muted);}
 #main-menu > .changelog-button { margin: 14px auto 0; width: min(100%, 48%); min-width: min(100%, 260px); }
+
+/* Team lineup portraits — preserve original list labels. */
+.team-lineup{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:7px 0 13px;max-width:100%;line-height:1}
+.team-lineup-slot{display:inline-flex;align-items:center;gap:6px;flex-shrink:0}
+.team-lineup-slot .team-lineup-icon{display:block;width:58px;height:58px;aspect-ratio:1;box-sizing:border-box;border:2px solid #d9b8f4;border-radius:50%;object-fit:cover;background-color:var(--panel);flex-shrink:0;box-shadow:0 2px 6px #0004}
+.team-lineup-slot .team-lineup-icon.team-lineup-fallback{display:grid;place-items:center;color:#e0c5ff;font-size:11px;font-weight:700;text-align:center}
+.team-lineup-or::before{content:"or";color:var(--muted);font-size:11px;font-weight:600}
+@media(max-width:600px){.team-lineup{gap:7px;margin:6px 0 12px}.team-lineup-slot{gap:4px}.team-lineup-slot .team-lineup-icon{width:42px;height:42px}}
+.team-lineup-fallback::before{content:attr(data-initials)}
 </style>
 <link rel="stylesheet" href="tier-list.css?v=2.2.0">
 </head>
@@ -2918,7 +2927,7 @@ html.update-dialog-open { overflow: hidden; }
 
 
   <div class="changelog-entry">
-    <h3>v2.2.0 <span class="latest-version">Latest</span></h3><ul><li>Added the Honkai: Star Rail Version 4.8 Tier List with 71 character entries across DPS, Support and Sustain.</li><li>Added personal ranking criteria, cost baseline, team and endgame context, and notes explaining unlisted units.</li><li>Moved four-star Herta from DPS B to Support C.</li><li>Added responsive rank tables, original supplied character artwork, role navigation and a direct page link.</li><li>Reordered the main menu and placed the Change Log in a separate permanent bottom row.</li><li>Added Madam Herta, Anaxa, Dan Heng • Imbibitor Lunae and Blade build guides, with trace art and Eidolon artwork in the Compendium.</li><li>Integrated eight additional Light Cone effect sets with all five Superimposition ranks, and added Madam Herta’s double-Erudition team note and trace effects.</li></ul></div>
+    <h3>v2.2.0 <span class="latest-version">Latest</span></h3><ul><li>Added the Honkai: Star Rail Version 4.8 Tier List with 71 character entries across DPS, Support and Sustain.</li><li>Added personal ranking criteria, cost baseline, team and endgame context, and notes explaining unlisted units.</li><li>Moved four-star Herta from DPS B to Support C.</li><li>Added responsive rank tables, original supplied character artwork, role navigation and a direct page link.</li><li>Reordered the main menu and placed the Change Log in a separate permanent bottom row.</li><li>Added Madam Herta, Anaxa, Dan Heng • Imbibitor Lunae and Blade build guides, with trace art and Eidolon artwork in the Compendium.</li><li>Integrated eight additional Light Cone effect sets with all five Superimposition ranks, and added Madam Herta’s double-Erudition team note and trace effects.</li><li>Added circular character artwork beneath all listed build-guide team lineups.</li></ul></div>
   <div class="changelog-entry"><h3>v2.1.16</h3><ul><li>Added The Dahlia, Fugue and Trailblazer • Harmony build guides with character stats, trace priorities, relics, equipment and recommended teams.</li><li>Added guide filters, individual page links and calculator equipment catalogue connections for all three.</li><li>Completed the remaining 13 Eidolon artwork links for Black Swan, Cerydra, Huo Huo, Hysilens, Kafka and Tribbie.</li><li>Added a floating Back to Top button for the Compendium.</li><li>Added Aglaea’s build guide with full artwork, and integrated her six Eidolon images into the Compendium.</li><li>Added Trailblazer • Elation, Sparxie and Robin build guides with complete portrait, trace, relic and Light Cone artwork, and linked their 18 Eidolon images to the Compendium.</li><li>Replaced generic Light Cone labels with source categories across the build guides.</li><li>Integrated EMC, Sparxie and Robin combat buffs, nine Light Cone presets and missing Elation relic modifiers; added a separate Robin Concerto hit option and Sparxie E6 bounce scaling.</li><li>Linked 10 additional Light Cone and five relic/planar artworks, added their combat effect presets, and integrated Time Woven Into Gold and Reminiscence with stack conditions.</li><li>Added Seele’s Novaflare build guide, five teams, trace and Eidolon artwork, character combat effects and two signature Light Cone presets.</li></ul></div><div class="changelog-entry"><h3>v2.1.15</h3><ul><li>Added Jade, Jingliu and Mydei build guides with base stats, talent priorities, relics, owned equipment options and team examples.</li><li>Added alphabetical guide buttons, filters, direct navigation and artwork fallbacks.</li><li>Integrated all 18 Jade, Jingliu and Mydei Eidolon images into their Compendium cards.</li></ul></div><div class="changelog-entry"><h3>v2.1.14</h3>
     <ul>
       <li>Added 47 Light Cone artworks to the Compendium, bringing artwork coverage to 96 Light Cones.</li>
@@ -5263,6 +5272,65 @@ filterGuides();
   rememberUpdate();
 })();
 
+</script>
+
+<script>
+(function renderGuideTeamPortraits(){
+  const icons={"Acheron":"images/characters/Character_Acheron_Icon.png","Aeon ★ Aha":"images/characters/Character_Aeon_★_Aha_Icon.png","Aglaea":"images/characters/Character_Aglaea_Icon.png","Anaxa":"images/characters/Character_Anaxa_Icon.png","Ashveil":"images/characters/Character_Ashveil_Icon.png","Aventurine • Waveflair":"images/characters/Character_Aventurine_%E2%80%A2_Waveflair_Icon.png","Black Swan":"images/characters/Character_Black_Swan_Icon.png","Blade":"images/characters/Character_Blade_Icon.png","Castorice":"images/characters/Character_Castorice_Icon.png","Cerydra":"images/characters/Character_Cerydra_Icon.png","Cyrene":"images/characters/Character_Cyrene_Icon.png","Dan Heng • Imbibitor Lunae":"images/characters/Character_Dan_Heng_%E2%80%A2_Imbibitor_Lunae_Icon.png","Dan Heng • Permansor Terrae":"images/characters/Character_Dan_Heng_%E2%80%A2_Permansor_Terrae_Icon.png","Evanescia":"images/characters/Character_Evanescia_Icon.png","Evernight":"images/characters/Character_Evernight_Icon.png","Fugue":"images/characters/Character_Fugue_Icon.png","Gilgamesh":"images/characters/Character_Gilgamesh_Icon.png","Himeko • Nova":"images/characters/Character_Himeko_•_Nova_Icon.png","Huo Huo":"images/characters/Character_Huohuo_Icon.png","Hyacine":"images/characters/Character_Hyacine_Icon.png","Hysilens":"images/characters/Character_Hysilens_Icon.png","Jade":"images/characters/Character_Jade_Icon.png","Jingliu":"images/characters/Character_Jingliu_Icon.png","Kafka":"images/characters/Character_Kafka_Icon.png","Madam Herta":"images/characters/Character_The_Herta_Icon.png","Mortenax Blade":"images/characters/Character_Mortenax_Blade_Icon.png","Mydei":"images/characters/Character_Mydei_Icon.png","Pearl":"images/characters/Character_Pearl_Icon.png","Rin Tohsaka":"images/characters/Character_Rin_Tohsaka_Icon.png","Robin":"images/characters/Character_Robin_Icon.png","Robin • Summeretto":"images/characters/Character_Robin_•_Summeretto_Icon.png","Saber":"images/characters/Character_Saber_Icon.png","Seele":"images/characters/Character_Seele_Icon.png","Sparkle":"images/characters/Character_Sparkle_Icon.png","Sparxie":"images/characters/Character_Sparxie_Icon.png","The Dahlia":"images/characters/Character_The_Dahlia_Icon.png","Tingyun":"images/characters/Character_Tingyun_Icon.png","Trailblazer • Elation":"images/characters/Character_Stelle_ELA_Icon.png","Trailblazer • Harmony":"images/characters/Character_Stelle_HAR_Icon.png","Trailblazer • Remembrance":"images/characters/Character_Stelle_REM_Icon.png","Tribbie":"images/characters/Character_Tribbie_Icon.png","Welt":"images/characters/Character_Welt_Icon.png","Yao Guang":"images/characters/Character_Yao_Guang_Icon.png","Yunli":"images/characters/Character_Yunli_Icon.PNG","Silver Wolf LV.999":"images/characters/Character_Silver_Wolf_LV.999_Icon.png"};
+  const aliases={"Eva":"Evanescia","YG":"Yao Guang","Aha":"Aeon ★ Aha","EMC":"Trailblazer • Elation","RMC":"Trailblazer • Remembrance","HMC":"Trailblazer • Harmony","The Herta":"Madam Herta","Huohuo":"Huo Huo","DHPT":"Dan Heng • Permansor Terrae","DHIL":"Dan Heng • Imbibitor Lunae","RobinSP":"Robin • Summeretto","MBlade":"Mortenax Blade","SW999":"Silver Wolf LV.999"};
+  const normalize=name=>aliases[name.trim()]||name.trim();
+  // Prefer up-to-date guide artwork if a character is added later.
+  document.querySelectorAll('#guides-page .character-button').forEach(button=>{
+    const name=button.querySelector('.character-name')?.textContent.trim();
+    const src=button.querySelector('img')?.getAttribute('src');
+    if(name&&src)icons[normalize(name)]=src;
+  });
+  const tierArt=new Map(Array.from(document.querySelectorAll('#tier-list-page .tier-portrait'),node=>[normalize(node.getAttribute('aria-label')||''),node]));
+  function fallback(name){
+    const portrait=tierArt.get(name);
+    if(portrait){
+      const copy=portrait.cloneNode(false);
+      copy.className='tier-portrait team-lineup-icon';
+      copy.removeAttribute('role');
+      copy.removeAttribute('aria-label');
+      copy.title=name;
+      return copy;
+    }
+    const placeholder=document.createElement('span');
+    placeholder.className='team-lineup-icon team-lineup-fallback';
+    placeholder.title=name;
+    placeholder.dataset.initials=name.split(/\s+/).filter(Boolean).slice(0,3).map(word=>word[0]).join('');
+    return placeholder;
+  }
+  function portrait(name){
+    const file=icons[name];
+    if(!file)return fallback(name);
+    const img=document.createElement('img');
+    img.className='team-lineup-icon';
+    img.src=file;img.alt='';img.title=name;img.loading='lazy';img.decoding='async';
+    img.addEventListener('error',()=>img.replaceWith(fallback(name)),{once:true});
+    return img;
+  }
+  document.querySelectorAll('.guide-section').forEach(section=>{
+    const heading=section.querySelector(':scope > h3');
+    if(!heading||!/^Recommended Teams?$/i.test(heading.textContent.trim()))return;
+    section.querySelectorAll(':scope > ol > li').forEach(li=>{
+      if(li.querySelector('.team-lineup'))return;
+      const slots=li.textContent.trim().split(',').map(value=>value.trim()).filter(Boolean);
+      if(!slots.length)return;
+      const row=document.createElement('div');row.className='team-lineup';row.setAttribute('aria-hidden','true');
+      slots.forEach(slot=>{
+        const group=document.createElement('span');group.className='team-lineup-slot';
+        slot.split(/\s+or\s+/i).forEach((part,index)=>{
+          if(index){const sep=document.createElement('span');sep.className='team-lineup-or';group.append(sep);}
+          group.append(portrait(normalize(part)));
+        });
+        row.append(group);
+      });
+      li.append(row);
+    });
+  });
+})();
 </script>
 </body>
 </html>
