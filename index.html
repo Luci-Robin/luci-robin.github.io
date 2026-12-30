@@ -1359,7 +1359,7 @@ html.update-dialog-open { overflow: hidden; }
   <div class="topline"><button class="back" type="button" data-home>← Menu</button><h2 id="damage-title">Damage Calculator</h2></div>
   <p class="description">Calculate damage against one enemy using your out-of-combat character-sheet stats. Enter percentages as shown in-game (50 means 50%). Apply only additional in-combat effects below.</p>
   <form id="damage-form" novalidate>
-    <fieldset class="damage-group"><legend>Damage type</legend><label for="damage-mode">Calculation formula</label><select id="damage-mode"><option value="direct">Direct Damage</option><option value="combined">Combined Damage (multiple types)</option><option value="true">True Damage</option><option value="elation">Elation Damage</option><option value="superbreak">Super Break Damage</option><option value="break">Weakness Break Damage</option><option value="dot">Damage over Time (DoT)</option><option value="breakdot">Break DoT / delayed Break Damage</option></select><p id="damage-mode-help" class="damage-team-help" aria-live="polite"></p><div id="damage-combined-options" hidden><label for="damage-combined-recipe">Damage combination</label><select id="damage-combined-recipe"><option value="direct,elation">Direct + Elation</option><option value="direct,true">Direct + True</option><option value="direct,teamdot">Direct + Team DoT / Detonation</option><option value="teamdot">Team DoT / Detonation only</option><option value="direct,break,superbreak">Direct + Weakness Break + Super Break</option><option value="direct,break">Direct + Weakness Break</option><option value="direct,superbreak">Direct + Super Break</option><option value="elation,true">Elation + True</option><option value="custom">Custom combination</option></select><div id="damage-combined-custom" class="damage-fields" hidden><label><input type="checkbox" data-combined-part="direct" checked> Direct</label><label><input type="checkbox" data-combined-part="elation" checked> Elation</label><label><input type="checkbox" data-combined-part="true"> True</label><label><input type="checkbox" data-combined-part="teamdot"> Team DoT / Detonation</label><label><input type="checkbox" data-combined-part="break"> Weakness Break</label><label><input type="checkbox" data-combined-part="superbreak"> Super Break</label></div><p class="damage-team-help">Selected parts are for the same enemy. Include Break or Super Break only if the attack actually triggers them. True Damage is added once, using resolved damage as its source.</p></div></fieldset>
+    <fieldset class="damage-group"><legend>Damage type</legend><label for="damage-mode">Calculation formula</label><select id="damage-mode"><option value="direct">Direct Damage</option><option value="combined">Combined Damage (multiple types)</option><option value="true">True Damage</option><option value="elation">Elation Damage</option><option value="ahaInstant">Aha Instant Damage (Elation team)</option><option value="superbreak">Super Break Damage</option><option value="break">Weakness Break Damage</option><option value="dot">Damage over Time (DoT)</option><option value="breakdot">Break DoT / delayed Break Damage</option></select><p id="damage-mode-help" class="damage-team-help" aria-live="polite"></p><div id="damage-combined-options" hidden><label for="damage-combined-recipe">Damage combination</label><select id="damage-combined-recipe"><option value="direct,elation">Direct + Elation</option><option value="direct,true">Direct + True</option><option value="direct,teamdot">Direct + Team DoT / Detonation</option><option value="teamdot">Team DoT / Detonation only</option><option value="direct,break,superbreak">Direct + Weakness Break + Super Break</option><option value="direct,break">Direct + Weakness Break</option><option value="direct,superbreak">Direct + Super Break</option><option value="elation,true">Elation + True</option><option value="custom">Custom combination</option></select><div id="damage-combined-custom" class="damage-fields" hidden><label><input type="checkbox" data-combined-part="direct" checked> Direct</label><label><input type="checkbox" data-combined-part="elation" checked> Elation</label><label><input type="checkbox" data-combined-part="true"> True</label><label><input type="checkbox" data-combined-part="teamdot"> Team DoT / Detonation</label><label><input type="checkbox" data-combined-part="break"> Weakness Break</label><label><input type="checkbox" data-combined-part="superbreak"> Super Break</label></div><p class="damage-team-help">Selected parts are for the same enemy. Include Break or Super Break only if the attack actually triggers them. True Damage is added once, using resolved damage as its source.</p></div></fieldset>
     <fieldset class="damage-group damage-team-builder">
       <legend>Unit &amp; Team</legend>
       <label for="damage-team-preset">Default Team Presets</label>
@@ -1415,7 +1415,23 @@ html.update-dialog-open { overflow: hidden; }
 <div id="teamdot-rows"></div><p class="damage-team-help">Per-source combat effects are independent from the Direct Damage effect selector. Passive ATK / elemental DMG bonuses go in sheet stats; do not enter them twice. Confirm actual debuffs, stacks and combat conditions.</p>
 <details id="teamdot-zone-effects" class="damage-preset-unit"><summary>Zone damage modifiers</summary><div id="teamdot-zone-effect-list"></div></details>
 <p class="damage-team-help" id="teamdot-notice" aria-live="polite"></p></fieldset>
-<div class="damage-layout"><fieldset class="damage-group"><legend>Out-of-combat stats &amp; damage scaling</legend><div class="damage-fields"><div data-damage-modes="direct dot"><label for="damage-scaling">Scaling attribute</label><select id="damage-scaling"><option>ATK</option><option>Max HP</option><option>DEF</option><option>Other</option></select><small>Choose the stat listed in the attack description.</small></div>
+<fieldset id="aha-instant-damage-panel" class="damage-group" hidden>
+<legend>Aha Instant — Elation team damage</legend>
+<p class="damage-team-help">Calculates one normal Aha Instant against a selected enemy. Only Elation-path team members participate or supply listed buffs. Enter the combat state at each unit's hit; this is not a turn simulator.</p>
+<div id="aha-instant-roster" class="damage-team-help" aria-live="polite"></div>
+<div class="damage-fields">
+<div><label for="damage-ai-punchline">Current team Punchline / Bliss</label><input id="damage-ai-punchline" type="number" min="0" step="any" value="40" required></div>
+<div><label for="damage-ai-enemies">Enemies on field</label><input id="damage-ai-enemies" type="number" min="1" max="5" step="1" value="1" required></div>
+</div>
+<button type="button" class="back" id="aha-instant-hit-defaults">Load expected hit multipliers for enemy count</button><div id="aha-instant-units"></div>
+<div id="aha-instant-true" hidden>
+<div class="damage-fields"><div><label for="damage-ai-extra">Additional resolved non-True DMG on this enemy</label><input id="damage-ai-extra" type="number" min="0" step="any" value="0" required><small>Only additional attacks by Elation units during this instant, not already in the rows; fixed across CRIT scenarios.</small></div>
+<div><label for="damage-ai-other">Total resolved non-True DMG on other enemies</label><input id="damage-ai-other" type="number" min="0" step="any" placeholder="Enter total, or 0" ><small>Required for multiple enemies if playable Aha participates. Use the average resolved damage; the same fixed amount is used for all CRIT scenarios.</small></div></div>
+<p class="damage-team-help">Playable Aeon ★ Aha adds 20% of the instant's resolved non-True damage (25% at E4), divided among enemies. Other True Damage and special ultimate-triggered instants are not simulated.</p>
+</div>
+<p class="damage-team-help">Multipliers default to normal Lv. 10 skills against one enemy (Silver Wolf's enhanced variant). Use the button to estimate random bounce distribution across multiple enemies. Edit the total for actual trace levels, bounces, alternate skills and hit counts. Pearl's skill has no direct hit; enter any separately resolved damage it causes in the relevant attacking unit's total. Enter only in-combat modifiers not already included in your displayed stats or selected effects.</p>
+</fieldset>
+<div class="damage-layout"><fieldset id="damage-standard-stats" class="damage-group"><legend>Out-of-combat stats &amp; damage scaling</legend><div class="damage-fields"><div data-damage-modes="direct dot"><label for="damage-scaling">Scaling attribute</label><select id="damage-scaling"><option>ATK</option><option>Max HP</option><option>DEF</option><option>Other</option></select><small>Choose the stat listed in the attack description.</small></div>
 <div data-damage-modes="direct dot"><label for="damage-stat">Out-of-combat scaling stat</label><input id="damage-stat" type="number" value="3000" min="0" step="any" required><small>Enter the equipped character's ATK, Max HP or DEF from the out-of-combat stat screen. Include passive equipment stats.</small></div>
 <div data-damage-modes="direct dot"><label for="damage-base-stat">Base scaling stat (optional, before bonuses)</label><input id="damage-base-stat" type="number" value="0" min="0" step="any" required><small>Character + Light Cone base ATK, HP or DEF. Needed only for additional percentage scaling-stat bonuses.</small></div>
 <div data-damage-modes="direct dot elation"><label for="damage-skill" id="damage-skill-label">Skill multiplier (%)</label><input id="damage-skill" type="number" value="100" min="0" step="any" required><small>Use the total scaling for one hit or damage component.</small></div>
@@ -1460,20 +1476,20 @@ html.update-dialog-open { overflow: hidden; }
     <p class="damage-team-help"><a id="damage-monster-source" href="https://hsr.nanoka.cc/monster" target="_blank" rel="noopener noreferrer">View selected enemy on Nanoka</a></p>
   </div>
   <p class="damage-team-help">Data: <a href="https://hsr.nanoka.cc/monster" target="_blank" rel="noopener noreferrer">Nanoka enemy database</a> (live game version). Stats can be edited for in-battle and stage modifiers.</p>
-</div><div class="damage-fields"><div data-damage-modes="direct dot elation break superbreak breakdot"><label for="damage-enemy-level">Enemy level</label><input id="damage-enemy-level" type="number" value="95" min="1" max="200" step="1" required></div>
-<div data-damage-modes="direct dot elation break superbreak breakdot"><label for="damage-enemy-def">Enemy DEF</label><input id="damage-enemy-def" type="number" min="0" step="any" placeholder="Auto from level"><small>Blank uses standard level-based DEF for custom enemies.</small></div>
+</div><div class="damage-fields"><div data-damage-modes="direct dot elation break superbreak breakdot ahaInstant"><label for="damage-enemy-level">Enemy level</label><input id="damage-enemy-level" type="number" value="95" min="1" max="200" step="1" required></div>
+<div data-damage-modes="direct dot elation break superbreak breakdot ahaInstant"><label for="damage-enemy-def">Enemy DEF</label><input id="damage-enemy-def" type="number" min="0" step="any" placeholder="Auto from level"><small>Blank uses standard level-based DEF for custom enemies.</small></div>
 <div><label for="damage-enemy-hp">Enemy HP</label><input id="damage-enemy-hp" type="number" min="0" step="any" placeholder="Optional"><small>Single health bar; stage and phase multipliers may differ.</small></div>
 <div data-damage-modes="break breakdot direct dot elation superbreak"><label for="damage-max-toughness">Max toughness</label><input id="damage-max-toughness" type="number" min="0" step="any" placeholder="Optional"><small>Raw Nanoka units (3 × in-game toughness). Required for initial Break and Physical/Quantum Break effects.</small></div>
-<div data-damage-modes="direct dot elation break superbreak breakdot"><label for="damage-def-reduction">DEF Reduction (%)</label><input id="damage-def-reduction" type="number" value="0" min="0" max="100" step="any" required></div>
-<div data-damage-modes="direct dot elation break superbreak breakdot"><label for="damage-def-ignore">DEF Ignore (%)</label><input id="damage-def-ignore" type="number" value="0" min="0" max="100" step="any" required></div>
-<div data-damage-modes="direct dot elation break superbreak breakdot"><label for="damage-res">Enemy elemental RES (%)</label><input id="damage-res" type="number" value="20" step="any" required><small>Common values: 0 weak, 20 neutral, 40 resistant.</small></div>
-<div data-damage-modes="direct dot elation break superbreak breakdot"><label for="damage-res-pen">RES PEN / reduction (%) (shared across selected components)</label><input id="damage-res-pen" type="number" value="0" min="0" step="any" required></div>
-<div data-damage-modes="direct dot elation break superbreak breakdot"><label for="damage-vuln">Vulnerability (%)</label><input id="damage-vuln" type="number" value="0" min="-100" step="any" required><small>Total applicable increased damage taken.</small></div>
-<div data-damage-modes="direct dot elation break superbreak breakdot"><label for="damage-reduction">Other damage reduction (%)</label><input id="damage-reduction" type="number" value="0" min="0" max="100" step="any" required><small>Combine other reductions multiplicatively; exclude toughness.</small></div>
-<div data-damage-modes="direct dot elation break superbreak breakdot"><label for="damage-toughness">Enemy toughness</label><select id="damage-toughness"><option value="0.9">Intact (×0.9)</option><option value="1">Weakness Broken (×1.0)</option></select></div></div></fieldset>
+<div data-damage-modes="direct dot elation break superbreak breakdot ahaInstant"><label for="damage-def-reduction">DEF Reduction (%)</label><input id="damage-def-reduction" type="number" value="0" min="0" max="100" step="any" required></div>
+<div data-damage-modes="direct dot elation break superbreak breakdot ahaInstant"><label for="damage-def-ignore">DEF Ignore (%)</label><input id="damage-def-ignore" type="number" value="0" min="0" max="100" step="any" required></div>
+<div data-damage-modes="direct dot elation break superbreak breakdot ahaInstant"><label for="damage-res">Enemy elemental RES (%)</label><input id="damage-res" type="number" value="20" step="any" required><small>Common values: 0 weak, 20 neutral, 40 resistant.</small></div>
+<div data-damage-modes="direct dot elation break superbreak breakdot ahaInstant"><label for="damage-res-pen">RES PEN / reduction (%) (shared across selected components)</label><input id="damage-res-pen" type="number" value="0" min="0" step="any" required></div>
+<div data-damage-modes="direct dot elation break superbreak breakdot ahaInstant"><label for="damage-vuln">Vulnerability (%)</label><input id="damage-vuln" type="number" value="0" min="-100" step="any" required><small>Total applicable increased damage taken.</small></div>
+<div data-damage-modes="direct dot elation break superbreak breakdot ahaInstant"><label for="damage-reduction">Other damage reduction (%)</label><input id="damage-reduction" type="number" value="0" min="0" max="100" step="any" required><small>Combine other reductions multiplicatively; exclude toughness.</small></div>
+<div data-damage-modes="direct dot elation break superbreak breakdot ahaInstant"><label for="damage-toughness">Enemy toughness</label><select id="damage-toughness"><option value="0.9">Intact (×0.9)</option><option value="1">Weakness Broken (×1.0)</option></select></div></div></fieldset>
 </div>
 
-    <fieldset class="damage-group">
+    <fieldset id="damage-speed-status" class="damage-group">
       <legend>Speed &amp; combat status (optional)</legend>
       <div class="damage-fields">
       <div><label for="damage-base-spd">Base SPD</label><input id="damage-base-spd" type="number" min="0" step="any" placeholder="Character base speed"><small>Percentage SPD modifiers scale from character base SPD.</small></div>
@@ -13829,6 +13845,7 @@ html.update-dialog-open { overflow: hidden; }
         direct:'Ordinary skill damage with CRIT and standard offensive and defensive multipliers.',
         combined:'Calculate each selected damage type separately and add the results for one enemy.',
         true:'Additional damage based on an already-resolved source hit. Does not apply CRIT, DEF, RES or other multipliers again.',
+        ahaInstant:'Total Elation Skill damage of selected Elation-path teammates during one Aha Instant.',
         elation:'Level-scaled Elation skill damage with Elation, Merrymaking and effective Punchline. Ordinary ATK and DMG Bonus are excluded.',
         break:'Initial Weakness Break damage. Raw enemy max toughness and the selected damage element determine the base.',
         superbreak:'Super Break scales with toughness removed by the attack rather than enemy max toughness. Normally use a broken target.',
@@ -13860,6 +13877,7 @@ html.update-dialog-open { overflow: hidden; }
       if(resetToughness)document.getElementById('damage-toughness').value=damageDefaultToughness();
       damageRefreshEffectSources();
       teamDotUI();
+      ahaInstantUI();
       damageResult.classList.remove('show');
       damageError.textContent='';
     }
@@ -14143,6 +14161,7 @@ html.update-dialog-open { overflow: hidden; }
       damageEffectRows().forEach(damageRefreshEffectRow);
       damageEffectEmpty.hidden=damageEffectRows().some(row=>row.dataset.mode===damageModeValue());
       damagePresetRender();
+      if(damageModeValue()==='ahaInstant')ahaInstantUI();
     }
     function damageAddEffect(category){
       const row=damageEffectTemplate.content.firstElementChild.cloneNode(true);
@@ -14760,7 +14779,7 @@ html.update-dialog-open { overflow: hidden; }
       damageError.textContent = '';
       damageResult.classList.remove('show');
       const inputs=Array.from(damageForm.querySelectorAll('input[type="number"]'));
-      if (inputs.some(input => !input.disabled && ((input.value.trim()==='' && input.required) || (input.value.trim()!=='' && (!Number.isFinite(input.valueAsNumber) || !input.validity.valid))))) {
+      if (inputs.some(input => !input.disabled && (damageModeValue()!=='ahaInstant'||!input.closest('[hidden]')) && ((input.value.trim()==='' && input.required) || (input.value.trim()!=='' && (!Number.isFinite(input.valueAsNumber) || !input.validity.valid))))) {
         damageError.textContent = 'Enter a valid value in every field. Check the allowed ranges and levels.';
         return;
       }
@@ -14768,6 +14787,7 @@ html.update-dialog-open { overflow: hidden; }
       const mode=damageModeValue();
       if (mode!=='true' && monsterLoading) { damageError.textContent='Wait for the enemy stats to load, or choose Custom enemy.'; return; }
       if (mode!=='true' && monsterSelect.value && (!monsterCurrent || monsterDef.value === '' || monsterRes.value === '')) { damageError.textContent='Enemy data is incomplete. Enter DEF and RES manually or choose Custom enemy.'; return; }
+      if(mode==='ahaInstant'){ahaInstantCalculate(get);return;}
       const startingValues = {
         punchlineSet:0,punchlineRelative:0,resZero:0,trueSourceRelative:0,dotTriggerSet:0,critOverflow:0,spdCrit:0,extraHits:0,relativeExtraHits:0,extraToughness:0,event:0,spdPercent:0,spdFlat:0,actionAdvance:0,speedInheritance:0,energyRegen:0,effectRes:0,healing:0,healingReceived:0,allyDmgReduction:0,enemySpdReduction:0,enemyAtkReduction:0,enemyEffectResReduction:0,enemyDmgReduction:0,skillRelative:0,guaranteedCrit:0,
         trueRelative:0,punchline:get('punchline'),trueRate:get('true-rate'),elation:get('elation'),merrymaking:get('merrymaking'),breakEffect:get('break-effect'),breakBonus:get('break-bonus'),weaknessEfficiency:get('weakness-efficiency'),superbreakRatio:get('superbreak-ratio'),
@@ -15447,6 +15467,194 @@ html.update-dialog-open { overflow: hidden; }
       td('notice').textContent='Shock and detonation ratios use base Lv. 10 (edit for higher trace levels); Arcana and Hysilens Talent use known E3/E5 levels; enable only the effects and coexisting states actually present. For repeated events, stacks and debuffs are held constant.';
       if(tdPanel.hidden)tdPanel.querySelectorAll('input,select').forEach(n=>n.disabled=true);
     }
+
+    // Aha Instant: a snapshot of participating Elation units only.
+    const aiPanel=document.getElementById('aha-instant-damage-panel');
+    const aiUnits=new Map(),aiEffects=new Map();
+    let aiRenderKey='';
+    const aiDefaults={
+      'Aeon ★ Aha':['Quantum',60], 'Aventurine • Waveflair':['Quantum',240],
+      'Evanescia':['Physical',110], 'Pearl':['Ice',0],
+      'Silver Wolf LV.999':['Imaginary',540], 'Sparxie':['Fire',550],
+      'EMC':['Lightning',220], 'Yao Guang':['Physical',200]
+    };
+    const aiBy=id=>document.getElementById(id);
+    const aiField=id=>aiBy('damage-ai-'+id);
+    const aiSlots=()=>tdSlots().filter(s=>damagePaths.get(s.name)==='Elation'||Object.prototype.hasOwnProperty.call(aiDefaults,s.name));
+    function aiExpectedMultiplier(name,enemies){
+      const base={'Aeon ★ Aha':[60,0],'Aventurine • Waveflair':[60,180],'Evanescia':[110,0],'Pearl':[0,0],'Silver Wolf LV.999':[0,540],'Sparxie':[50,500],'EMC':[0,220],'Yao Guang':[100,100]}[name];
+      return base?base[0]+base[1]/enemies:'';
+    }
+    function aiInfo(slot){
+      const key=tdOwner(slot);
+      if(!aiUnits.has(key)){
+        const [element,mult]=aiDefaults[slot.name]||['Quantum',''];
+        aiUnits.set(key,{active:true,element,mult:String(aiExpectedMultiplier(slot.name,Number(aiField('enemies').value)||1)),level:80,levelBase:'',cr:50,cd:100,elation:0,merry:0,banger:0,res:'',pen:0,ignore:0,vuln:0,extra:0});
+      }
+      return aiUnits.get(key);
+    }
+    function aiItems(target){
+      const result=[],slots=aiSlots(),targetInfo=aiInfo(target);
+      const allowed=['critRate','critDmg','elation','merrymaking','defReduction','defIgnore','resPen','vuln','independent','reduction','guaranteedCrit','critOverflow','resZero'];
+      slots.forEach(src=>{
+        const gear=src.gear,rank=Number(gear.superimposition.value)||1;
+        function add(list,category,source,pieces=2){
+          (list||[]).forEach((effect,index)=>{
+            if(effect.sheetIncluded||effect.manualOnly||effect.component||!allowed.includes(effect.modifier)||
+              effect.rank>src.rank||(effect.pieces||2)>pieces||effect.owner&&effect.owner!==src.name||
+              effect.modes&&!effect.modes.includes('elation')||effect.stat||
+              effect.element&&effect.element!==targetInfo.element||effect.path&&effect.path!=='Elation'||
+              effect.onlyAbility&&effect.onlyAbility!=='elationSkill'||
+              effect.abilities&&!effect.abilities.some(a=>a==='elationSkill'||a==='enhancedElationSkill')||
+              effect.scope==='self'&&src.i!==target.i||effect.scope==='ally'&&src.i===target.i||
+              effect.sharedPath&&slots.length<2||
+              effect.teamPathCount&&slots.filter(s=>damagePaths.get(s.name)===effect.teamPathCount.path).length<effect.teamPathCount.min||
+              /Enhanced Basic|E4 Demo/i.test(effect.label))return;
+            if(effect.group==='pearl-e1'&&!effect.label.includes(String(Math.min(4,slots.length))+' Elation')&&!(slots.length===4&&effect.label.includes('4 or more')))return;
+            const key=[tdOwner(target),tdOwner(src),category,source,index].join('|');
+            let state=aiEffects.get(key);
+            if(!state){state={checked:false,count:effect.defaultCount??1,fields:(effect.fields||[]).map(()=>0)};aiEffects.set(key,state);}
+            result.push({key,category,source,unit:src.name,effect,state,rank:category==='Character'&&effect.characterRank?src.rank:rank});
+          });
+        }
+        const cone=damagePresetData.cones[gear.cone.value];
+        if(cone&&cone.path==='Elation')add(cone.effects,'Light Cone',gear.cone.value);
+        if(gear.relic.value)add(damagePresetData.relics[gear.relic.value],'Relic',gear.relic.value,gear.relic2.value?2:4);
+        if(gear.relic2.value&&gear.relic2.value!=='__2pc')add(damagePresetData.relics[gear.relic2.value],'Relic',gear.relic2.value,2);
+        if(gear.planar.value)add(damagePresetData.relics[gear.planar.value],'Planar',gear.planar.value);
+        add(damagePresetData.characters[src.name],'Character',src.name);
+        if(src.name==='Yao Guang')add([{label:'Woe’s Whisper active before this hit (Lv. 10)',modifier:'vuln',value:16,scope:'all'}],'Elation Skill',src.name);
+      });
+      return result;
+    }
+    function aiRenderEffects(box,slot){
+      box.replaceChildren();
+      for(const p of aiItems(slot)){
+        const e=p.effect,st=p.state,row=tdNode('div');row.className='damage-preset-row';
+        const fields=tdNode('div'),controls=[];
+        const label=p.unit+' · '+p.source+' — '+e.label+' ('+damageEffectTypes[e.modifier]+')';
+        tdCheck(row,label,st.checked,v=>{st.checked=v;controls.forEach(n=>n.disabled=!v);});
+        if(e.max)controls.push(tdField(fields,e.stackLabel||'Stacks / combat value',st.count,v=>st.count=v===''?NaN:Number(v),{max:e.max,step:e.variable?'any':'1',required:true}));
+        (e.fields||[]).forEach((f,i)=>controls.push(tdField(fields,f.label,st.fields[i],v=>st.fields[i]=v===''?NaN:Number(v),{max:f.max,required:true})));
+        controls.forEach(n=>n.disabled=!st.checked);
+        if(controls.length){fields.className='damage-fields';row.append(fields);}
+        const amount=damagePresetAmount(e,p.rank,st.count,st.fields);
+        if(Number.isFinite(amount)&&!controls.length){row.append(tdNode('small','Value: '+amount));}
+        box.append(row);
+      }
+      if(!box.children.length)box.append(tdNode('p','No listed applicable combat modifiers for this setup.'));
+    }
+    function ahaInstantUI(){
+      const on=damageModeValue()==='ahaInstant';
+      aiPanel.hidden=!on;
+      aiBy('damage-standard-stats').parentElement.style.gridTemplateColumns=on?'minmax(0,1fr)':'';
+      for(const id of ['damage-standard-stats','damage-ability-group','damage-speed-status']){
+        const field=aiBy(id);field.hidden=on;
+        if(id!=='damage-standard-stats')field.querySelectorAll('input,select').forEach(n=>{if(on)n.disabled=true;else if(!n.closest('[hidden]'))n.disabled=false;});
+      }
+      if(!on){aiPanel.querySelectorAll('input,select').forEach(n=>n.disabled=true);aiRenderKey='';return;}
+      aiField('punchline').disabled=false;aiField('enemies').disabled=false;
+      const slots=aiSlots(),ignored=tdSlots().filter(s=>!slots.some(a=>a.i===s.i));
+      aiBy('aha-instant-roster').textContent=(slots.length?slots.length+' Elation unit(s): '+slots.map(s=>s.name).join(', '):'Select at least one Elation unit in the team above.')+(ignored.length?' · Excluded: '+ignored.map(s=>s.name).join(', '):'');
+      const hasAha=slots.some(s=>s.name==='Aeon ★ Aha'&&aiInfo(s).active);
+      aiBy('aha-instant-true').hidden=!hasAha;
+      aiField('extra').disabled=!hasAha;aiField('other').disabled=!hasAha||Number(aiField('enemies').value)===1;
+      const key=slots.map(s=>[tdOwner(s),s.rank,...['cone','superimposition','relic','relic2','planar'].map(k=>s.gear[k].value)].join('|')).join(';');
+      if(key===aiRenderKey&&aiBy('aha-instant-units').children.length)return;
+      aiRenderKey=key;
+      const box=aiBy('aha-instant-units');box.replaceChildren();
+      slots.forEach(slot=>{
+        const d=aiInfo(slot),card=tdNode('details');card.className='damage-preset-unit';card.open=true;
+        card.append(tdNode('summary',slot.name+' · E'+slot.rank));
+        const fields=tdNode('div');fields.className='damage-fields';
+        tdCheck(fields,'Participates in this instant',d.active,v=>{d.active=v;ahaInstantUI();});
+        const f=(name,k,opts={})=>tdField(fields,name,d[k],v=>d[k]=v,opts);
+        f('Level','level',{min:1,max:100,step:'1',required:true});
+        f('Level multiplier override (optional)','levelBase',{min:0});
+        const element=f('Damage element','element',{choices:['Physical','Fire','Ice','Lightning','Wind','Quantum','Imaginary'].map(x=>[x,x])});
+        f('Total Elation multiplier hitting this enemy (%)','mult',{required:true});
+        f('Out-of-combat CRIT Rate (%)','cr',{required:true});
+        f('Out-of-combat CRIT DMG (%)','cd',{required:true});
+        f('Elation (%) before selected effects','elation',{required:true});
+        f('Merrymaking (%) before selected effects','merry',{required:true});
+        f('Prior active Certified Banger / Party Trick (excludes current Punchline)','banger',{required:true});
+        f('Enemy elemental RES override (%)','res',{min:-100,max:100});
+        f('Additional personal RES PEN (%)','pen',{required:true});
+        f('Additional personal DEF Ignore (%)','ignore',{max:100,required:true});
+        f('Additional vulnerability at this hit (%)','vuln',{min:-100,required:true});
+        f('Other resolved non-True damage on this enemy','extra',{required:true});
+        const effects=tdNode('details');effects.className='damage-preset-unit';effects.append(tdNode('summary','Applicable combat effects (optional)'));
+        const list=tdNode('div');effects.append(list);card.append(fields,effects);box.append(card);
+        aiRenderEffects(list,slot);
+        element.addEventListener('change',()=>aiRenderEffects(list,slot));
+      });
+    }
+    function ahaInstantCalculate(get){
+      try{
+        const slots=aiSlots().filter(s=>aiInfo(s).active);
+        if(!slots.length)throw Error('Select at least one participating Elation unit.');
+        if(new Set(slots.map(s=>s.name)).size!==slots.length)throw Error('Use each participating unit only once.');
+        const enemies=Number(aiField('enemies').value),punchline=Number(aiField('punchline').value);
+        const aha=slots.find(s=>s.name==='Aeon ★ Aha');
+        if(enemies>1&&aha&&aiField('other').value==='')throw Error('Enter total resolved damage to the other enemies (or explicitly enter 0).');
+        const rows=[],totals={noncrit:0,critical:0,average:0};
+        const fmt=x=>Number(x.toFixed(2)).toLocaleString('en-US',{maximumFractionDigits:2});
+        for(const slot of slots){
+          const d=aiInfo(slot),n=k=>Number(d[k]);
+          let res=d.res!==''?n('res'):get('res');
+          if(d.res===''&&monsterCurrent){const variant=monsterCurrent.child.find(v=>String(v.id)===monsterVariant.value);const value=variant&&monsterStats(monsterCurrent,variant,Number(monsterLevel.value)).res?.[d.element];if(Number.isFinite(value))res=value;}
+          const entries=[],groups=new Set();
+          for(const p of aiItems(slot).filter(p=>p.state.checked)){
+            const e=p.effect,group=e.group;
+            if(group&&groups.has(group))throw Error(slot.name+': choose only one active effect in the '+group+' group.');
+            if(group)groups.add(group);
+            const value=damagePresetAmount(e,p.rank,p.state.count,p.state.fields);
+            if(!Number.isFinite(value))throw Error('Enter valid combat-state values for '+e.label+'.');
+            entries.push({modifier:e.modifier,value});
+          }
+          const v={stat:0,skill:n('mult'),extra:0,level:n('level'),enemyLevel:get('enemy-level'),
+            enemyDef:monsterDef.value===''?200+10*get('enemy-level'):get('enemy-def'),
+            critRate:n('cr'),critDmg:n('cd'),bonus:0,defReduction:get('def-reduction'),defIgnore:get('def-ignore')+n('ignore'),
+            res,resPen:get('res-pen')+n('pen'),vuln:get('vuln')+n('vuln'),reduction:get('reduction'),toughness:get('toughness'),
+            elation:n('elation'),merrymaking:n('merry'),punchline:punchline+n('banger'),
+            independent:1,skillRelative:0,trueRate:0,trueRelative:0,guaranteedCrit:0,critOverflow:0,spdCrit:0,resZero:0,punchlineSet:0,punchlineRelative:0,dotTriggerSet:0};
+          for(const item of entries){
+            if(item.modifier==='independent')v.independent*=1+item.value/100;
+            else if(item.modifier==='reduction')v.reduction=100*(1-(1-v.reduction/100)*(1-item.value/100));
+            else v[item.modifier]+=item.value;
+          }
+          if(v.guaranteedCrit)v.critRate=Math.max(v.critRate,v.guaranteedCrit);
+          if(v.critOverflow)v.critDmg+=Math.max(0,v.critRate-100)*v.critOverflow;
+          if(v.resZero){if(res===0)v.resPen+=20;else v.res=0;}
+          const m=calculateDamageMode(v,'elation',{levelBase:d.levelBase===''?null:n('levelBase'),elation:v.elation,merrymaking:v.merrymaking,punchline:v.punchline});
+          const row={name:slot.name,noncrit:m.noncrit+n('extra'),critical:m.critical+n('extra'),average:m.average+n('extra'),cr:m.effectiveCR,punchline:v.punchline};
+          if(['noncrit','critical','average'].some(k=>!Number.isFinite(row[k])||row[k]<0))throw Error('Invalid result for '+slot.name+'. Check the stats and effects.');
+          rows.push(row);for(const k of Object.keys(totals))totals[k]+=row[k];
+        }
+        const extra=aha?Number(aiField('extra').value):0;
+        if(extra){rows.push({name:'Additional resolved damage',noncrit:extra,critical:extra,average:extra});for(const k of Object.keys(totals))totals[k]+=extra;}
+        if(aha){
+          const ratio=aha.rank>=4?.25:.20,other=enemies>1?Number(aiField('other').value):0;
+          const row={name:'Aeon ★ Aha — True DMG',noncrit:0,critical:0,average:0};
+          for(const k of Object.keys(totals)){row[k]=(totals[k]+other)*ratio/enemies;totals[k]+=row[k];}
+          rows.push(row);
+        }
+        for(const [i,k] of ['noncrit','critical','average'].entries()){
+          const el=aiBy('damage-'+k),card=el.parentElement;card.hidden=false;el.textContent=fmt(totals[k]);card.querySelector('.result-label').textContent=['Instant Non-CRIT','Instant CRIT','Instant Average'][i];
+        }
+        const result=aiBy('damage-combined-result');result.replaceChildren();result.hidden=false;
+        rows.forEach(r=>result.append(tdNode('p',r.name+': '+fmt(r.average)+' average DMG ('+fmt(r.noncrit)+' non-CRIT / '+fmt(r.critical)+' CRIT)'+(r.cr!==undefined?' · '+fmt(r.cr*100)+'% effective CR · '+fmt(r.punchline)+' effective Punchline':''))));
+        aiBy('damage-mode-breakdown').textContent='Total for one selected enemy in one Aha Instant. Random hits, conditional buff timing and triggered extra damage must match the entered combat state.';
+        aiBy('damage-factor-details').hidden=true;aiBy('damage-applied-details').hidden=true;aiBy('damage-status-result').hidden=true;
+        damageTeamSummary.hidden=false;damageTeamSummary.textContent='Elation participants: '+slots.map(s=>s.name).join(' · ');
+        const hp=Number(monsterHp.value),share=aiBy('damage-hp-share');share.hidden=!(hp>0);share.textContent=hp>0?'Average damage: '+fmt(totals.average/hp*100)+'% of enemy HP · '+fmt(Math.max(0,hp-totals.average))+' HP remaining':'';
+        damageResult.classList.add('show');
+      }catch(e){damageError.textContent=e.message;}
+    }
+    aiField('enemies').addEventListener('input',()=>{if(damageModeValue()==='ahaInstant')ahaInstantUI();});
+    aiBy('aha-instant-hit-defaults').addEventListener('click',()=>{const n=Number(aiField('enemies').value);if(!Number.isInteger(n)||n<1||n>5){damageError.textContent='Enter 1–5 enemies first.';return;}aiSlots().forEach(s=>{const m=aiExpectedMultiplier(s.name,n);if(m!=='')aiInfo(s).mult=String(m);});aiRenderKey='';ahaInstantUI();damageResult.classList.remove('show');});
+    damageForm.addEventListener('reset',()=>queueMicrotask(()=>{aiUnits.clear();aiEffects.clear();aiRenderKey='';ahaInstantUI();}));
+
     function teamDotUI(){
       const active=damageModeValue()==='combined'&&damageCombinedParts().includes('teamdot');
       tdPanel.hidden=!active;
@@ -15693,7 +15901,8 @@ html.update-dialog-open { overflow: hidden; }
         ability:{value:damageAbility.value,variant:abilityById('variant').value,level:abilityById('level').value,component:abilityById('component').value,counts:combinedDetectedCounts},
         effects:[...damagePresetState].filter(([key])=>activeKeys.has(key)),
         manual:damageEffectRows().map(row=>({mode:row.dataset.mode,fields:Object.fromEntries(['category','unit','name','modifier','scope','value','rank','enabled'].map(k=>[k,personalGet(damageEffectField(row,k))]))})),
-        dot:{rows:tdRows,units:[...tdUnitState],effects:[...tdEffectState],nextId:tdNextId}
+        dot:{rows:tdRows,units:[...tdUnitState],effects:[...tdEffectState],nextId:tdNextId},
+        ahaInstant:{units:[...aiUnits],effects:[...aiEffects]}
       };
       return personalCopy(snapshot);
     }
@@ -15771,6 +15980,8 @@ html.update-dialog-open { overflow: hidden; }
         tdNextId=Math.max(Number(snapshot.dot?.nextId)||0,0,...tdRows.map(row=>Number(row.id)||0));
         tdUnitState.clear();(snapshot.dot?.units||[]).forEach(([key,value])=>tdUnitState.set(key,value));
         personalRestoreEffectMap(tdEffectState,snapshot.dot?.effects);
+        aiUnits.clear();(snapshot.ahaInstant?.units||[]).forEach(([key,value])=>aiUnits.set(key,value));
+        personalRestoreEffectMap(aiEffects,snapshot.ahaInstant?.effects);aiRenderKey='';
         personalRestoreEffectMap(damagePresetState,snapshot.effects);
         if(mode.value==='combined'&&damageCombinedParts().includes('teamdot')){tdRenderUnits();tdRenderRows();}
         personalRestoreFields(snapshot);
