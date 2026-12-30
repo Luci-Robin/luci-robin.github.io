@@ -1000,6 +1000,17 @@ html.update-dialog-open { overflow: hidden; }
 .compendium-return-guide{margin:0 0 12px;width:auto;}
 .compendium-return-guide[hidden]{display:none!important;}
 @media(prefers-reduced-motion:reduce){.guide-compendium-link{transition:none;}}
+
+.personal-presets{margin:14px 0 18px;padding:16px;border:1px solid var(--border);border-radius:16px;background:rgba(185,138,232,.06);}
+.personal-presets h3{margin:0 0 12px;font-size:1rem;color:var(--accent-hover);}
+.personal-preset-fields{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+.personal-preset-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;}
+.personal-preset-actions button{flex:1 1 135px;width:auto;padding:10px 12px;font-size:.88rem;border:1px solid var(--border);border-radius:10px;background:var(--panel-2);color:var(--text);font-weight:600;}
+.personal-preset-actions button:first-child{background:var(--accent);color:var(--bg);}
+.personal-preset-actions button:last-child{color:var(--danger);}
+.personal-preset-actions button:disabled{opacity:.45;cursor:not-allowed;}
+.personal-presets .damage-team-help{margin:10px 0 0;}
+@media(max-width:560px){.personal-preset-fields{grid-template-columns:1fr;gap:5px;}}
 </style>
 <link rel="stylesheet" href="tier-list.css?v=2.2.0">
 </head>
@@ -1351,8 +1362,27 @@ html.update-dialog-open { overflow: hidden; }
     <fieldset class="damage-group"><legend>Damage type</legend><label for="damage-mode">Calculation formula</label><select id="damage-mode"><option value="direct">Direct Damage</option><option value="combined">Combined Damage (multiple types)</option><option value="true">True Damage</option><option value="elation">Elation Damage</option><option value="superbreak">Super Break Damage</option><option value="break">Weakness Break Damage</option><option value="dot">Damage over Time (DoT)</option><option value="breakdot">Break DoT / delayed Break Damage</option></select><p id="damage-mode-help" class="damage-team-help" aria-live="polite"></p><div id="damage-combined-options" hidden><label for="damage-combined-recipe">Damage combination</label><select id="damage-combined-recipe"><option value="direct,elation">Direct + Elation</option><option value="direct,true">Direct + True</option><option value="direct,teamdot">Direct + Team DoT / Detonation</option><option value="teamdot">Team DoT / Detonation only</option><option value="direct,break,superbreak">Direct + Weakness Break + Super Break</option><option value="direct,break">Direct + Weakness Break</option><option value="direct,superbreak">Direct + Super Break</option><option value="elation,true">Elation + True</option><option value="custom">Custom combination</option></select><div id="damage-combined-custom" class="damage-fields" hidden><label><input type="checkbox" data-combined-part="direct" checked> Direct</label><label><input type="checkbox" data-combined-part="elation" checked> Elation</label><label><input type="checkbox" data-combined-part="true"> True</label><label><input type="checkbox" data-combined-part="teamdot"> Team DoT / Detonation</label><label><input type="checkbox" data-combined-part="break"> Weakness Break</label><label><input type="checkbox" data-combined-part="superbreak"> Super Break</label></div><p class="damage-team-help">Selected parts are for the same enemy. Include Break or Super Break only if the attack actually triggers them. True Damage is added once, using resolved damage as its source.</p></div></fieldset>
     <fieldset class="damage-group damage-team-builder">
       <legend>Unit &amp; Team</legend>
-      <label for="damage-team-preset">Team setup</label>
+      <label for="damage-team-preset">Default Team Presets</label>
       <select id="damage-team-preset"><option value="">Custom team / solo</option></select>
+      <div class="personal-presets">
+        <h3>My Saved Teams</h3>
+        <div class="personal-preset-fields">
+          <div>
+            <label for="damage-personal-preset">Saved team</label>
+            <select id="damage-personal-preset"><option value="">No team selected</option></select>
+          </div>
+          <div>
+            <label for="damage-personal-name">Team name</label>
+            <input id="damage-personal-name" type="text" maxlength="64" placeholder="e.g. My Elation team" autocomplete="off">
+          </div>
+        </div>
+        <div class="personal-preset-actions">
+          <button type="button" id="damage-personal-save">Save New Team</button>
+          <button type="button" id="damage-personal-update" disabled>Update Team</button>
+          <button type="button" id="damage-personal-delete" disabled>Delete Team</button>
+        </div>
+        <p id="damage-personal-status" class="damage-team-help" role="status" aria-live="polite">Saved only in this browser. Loading a team keeps your current enemy.</p>
+      </div>
       <div class="damage-team-slots"><div class="damage-team-slot"><div class="damage-team-avatar"><img id="damage-portrait-0" alt="" hidden><span id="damage-placeholder-0">—</span></div><label for="damage-unit-0">Damage-dealing unit</label><select id="damage-unit-0"><option value="">Select unit (optional)</option></select><details class="damage-equipment" id="damage-equipment-0" hidden open><summary>Equipment</summary><div class="damage-gear-fields"><div><label for="damage-eidolon-0">Eidolon</label><select id="damage-eidolon-0" disabled><option value="0">E0</option><option value="1">E1</option><option value="2">E2</option><option value="3">E3</option><option value="4">E4</option><option value="5">E5</option><option value="6">E6</option></select></div><div><label for="damage-relic-0">Relic set</label><select id="damage-relic-0" disabled><option value="">No relic set</option></select></div><div><label for="damage-relic2-0">Relic configuration</label><select id="damage-relic2-0" disabled><option value="">4-piece of first set</option></select></div><div><label for="damage-planar-0">Planar ornament</label><select id="damage-planar-0" disabled><option value="">No planar set</option></select></div><div><label for="damage-cone-0">Light Cone</label><select id="damage-cone-0" disabled><option value="">No Light Cone selected</option></select></div><div><label for="damage-superimposition-0">Light Cone Superimposition</label><select id="damage-superimposition-0" disabled><option value="1">S1</option><option value="2">S2</option><option value="3">S3</option><option value="4">S4</option><option value="5">S5</option></select></div></div></details></div>
 <div class="damage-team-slot"><div class="damage-team-avatar"><img id="damage-portrait-1" alt="" hidden><span id="damage-placeholder-1">—</span></div><label for="damage-unit-1">Teammate 1</label><select id="damage-unit-1"><option value="">Empty slot</option></select><details class="damage-equipment" id="damage-equipment-1" hidden open><summary>Equipment</summary><div class="damage-gear-fields"><div><label for="damage-eidolon-1">Eidolon</label><select id="damage-eidolon-1" disabled><option value="0">E0</option><option value="1">E1</option><option value="2">E2</option><option value="3">E3</option><option value="4">E4</option><option value="5">E5</option><option value="6">E6</option></select></div><div><label for="damage-relic-1">Relic set</label><select id="damage-relic-1" disabled><option value="">No relic set</option></select></div><div><label for="damage-relic2-1">Relic configuration</label><select id="damage-relic2-1" disabled><option value="">4-piece of first set</option></select></div><div><label for="damage-planar-1">Planar ornament</label><select id="damage-planar-1" disabled><option value="">No planar set</option></select></div><div><label for="damage-cone-1">Light Cone</label><select id="damage-cone-1" disabled><option value="">No Light Cone selected</option></select></div><div><label for="damage-superimposition-1">Light Cone Superimposition</label><select id="damage-superimposition-1" disabled><option value="1">S1</option><option value="2">S2</option><option value="3">S3</option><option value="4">S4</option><option value="5">S5</option></select></div></div></details></div>
 <div class="damage-team-slot"><div class="damage-team-avatar"><img id="damage-portrait-2" alt="" hidden><span id="damage-placeholder-2">—</span></div><label for="damage-unit-2">Teammate 2</label><select id="damage-unit-2"><option value="">Empty slot</option></select><details class="damage-equipment" id="damage-equipment-2" hidden open><summary>Equipment</summary><div class="damage-gear-fields"><div><label for="damage-eidolon-2">Eidolon</label><select id="damage-eidolon-2" disabled><option value="0">E0</option><option value="1">E1</option><option value="2">E2</option><option value="3">E3</option><option value="4">E4</option><option value="5">E5</option><option value="6">E6</option></select></div><div><label for="damage-relic-2">Relic set</label><select id="damage-relic-2" disabled><option value="">No relic set</option></select></div><div><label for="damage-relic2-2">Relic configuration</label><select id="damage-relic2-2" disabled><option value="">4-piece of first set</option></select></div><div><label for="damage-planar-2">Planar ornament</label><select id="damage-planar-2" disabled><option value="">No planar set</option></select></div><div><label for="damage-cone-2">Light Cone</label><select id="damage-cone-2" disabled><option value="">No Light Cone selected</option></select></div><div><label for="damage-superimposition-2">Light Cone Superimposition</label><select id="damage-superimposition-2" disabled><option value="1">S1</option><option value="2">S2</option><option value="3">S3</option><option value="4">S4</option><option value="5">S5</option></select></div></div></details></div>
@@ -15609,6 +15639,182 @@ html.update-dialog-open { overflow: hidden; }
     const abilityPreload=()=>{if(!abilityPage.classList.contains('hidden'))abilityLoadIndex().catch(()=>{});};
     new MutationObserver(abilityPreload).observe(abilityPage,{attributes:true,attributeFilter:['class']});
     abilityPreload();
+
+    // Personal damage-calculator snapshots; stored on this browser only.
+    const personalStorageKey='luci.damage.personalTeams.v1';
+    const personalSelect=document.getElementById('damage-personal-preset');
+    const personalName=document.getElementById('damage-personal-name');
+    const personalStatus=document.getElementById('damage-personal-status');
+    const personalSave=document.getElementById('damage-personal-save');
+    const personalUpdate=document.getElementById('damage-personal-update');
+    const personalDelete=document.getElementById('damage-personal-delete');
+    const personalFieldIds=Array.from(damageForm.querySelectorAll('input[id],select[id],textarea[id]'),el=>el.id).filter(id=>
+      !/^damage-(?:personal-|team-preset$|unit-\d$|(?:eidolon|relic|relic2|planar|cone|superimposition)-\d$|ability(?:-|$)|monster(?:-|$)|enemy-|max-toughness$|res$|toughness$|break-rank$)/.test(id));
+    const personalCopy=value=>JSON.parse(JSON.stringify(value));
+    const personalRead=()=>{
+      try{
+        const data=JSON.parse(localStorage.getItem(personalStorageKey)||'[]');
+        return Array.isArray(data)?data.filter(x=>x&&typeof x.id==='string'&&typeof x.name==='string'&&Array.isArray(x.snapshot?.units)&&x.snapshot.units.length===4).slice(0,50):[];
+      }catch{return [];}
+    };
+    let personalTeams=personalRead(),personalBusy=false;
+    function personalMessage(message,error=false){
+      personalStatus.textContent=message;
+      personalStatus.style.color=error?'var(--danger)':'';
+    }
+    function personalRender(selected=personalSelect.value){
+      personalSelect.replaceChildren(new Option('Choose a saved team',''));
+      personalTeams.forEach(x=>personalSelect.add(new Option(x.name,x.id)));
+      personalSelect.value=selected;
+      const exists=personalTeams.some(x=>x.id===personalSelect.value);
+      personalUpdate.disabled=!exists||personalBusy;
+      personalDelete.disabled=!exists||personalBusy;
+      personalSave.disabled=personalBusy;
+      personalSelect.disabled=personalBusy;
+    }
+    function personalWrite(next){
+      try{localStorage.setItem(personalStorageKey,JSON.stringify(next));personalTeams=next;return true;}
+      catch{personalMessage('Could not save. Browser storage may be disabled or full. Your previous saved teams were not changed.',true);return false;}
+    }
+    const personalGet=el=>el.type==='checkbox'?el.checked:el.value;
+    function personalSet(el,value){
+      if(!el||value===undefined||value===null)return false;
+      if(el.type==='checkbox'){el.checked=!!value;return true;}
+      if(el.tagName==='SELECT'&&!Array.from(el.options).some(o=>o.value===String(value)))return false;
+      el.value=String(value);return true;
+    }
+    function personalSnapshot(){
+      const activeKeys=new Set(damageMakePresets().map(p=>p.key));
+      const snapshot={
+        units:damageUnitSelects.map(el=>el.value),
+        gear:damageGearSelects.map(g=>Object.fromEntries(damageGearKeys.map(k=>[k,g[k].value]))),
+        fields:Object.fromEntries(personalFieldIds.map(id=>[id,personalGet(document.getElementById(id))])),
+        combined:Array.from(document.querySelectorAll('[data-combined-part]'),el=>[el.dataset.combinedPart,el.checked]),
+        ability:{value:damageAbility.value,variant:abilityById('variant').value,level:abilityById('level').value,component:abilityById('component').value,counts:combinedDetectedCounts},
+        effects:[...damagePresetState].filter(([key])=>activeKeys.has(key)),
+        manual:damageEffectRows().map(row=>({mode:row.dataset.mode,fields:Object.fromEntries(['category','unit','name','modifier','scope','value','rank','enabled'].map(k=>[k,personalGet(damageEffectField(row,k))]))})),
+        dot:{rows:tdRows,units:[...tdUnitState],effects:[...tdEffectState],nextId:tdNextId}
+      };
+      return personalCopy(snapshot);
+    }
+    function personalRestoreFields(snapshot){
+      personalFieldIds.forEach(id=>personalSet(document.getElementById(id),snapshot.fields?.[id]));
+      const parts=new Map(snapshot.combined||[]);
+      document.querySelectorAll('[data-combined-part]').forEach(el=>{if(parts.has(el.dataset.combinedPart))el.checked=!!parts.get(el.dataset.combinedPart);});
+    }
+    function personalRestoreEffectMap(target,entries){
+      target.clear();
+      (entries||[]).forEach(([key,state])=>{
+        if(typeof key!=='string'||!state)return;
+        target.set(key,{...state,checked:!!state.checked,count:state.count===null?NaN:state.count,fields:Array.isArray(state.fields)?state.fields.map(v=>v===null?NaN:v):[]});
+      });
+    }
+    async function personalLoad(entry){
+      if(personalBusy)return;
+      personalBusy=true;personalRender(entry.id);
+      personalMessage('Loading '+entry.name+'…');
+      const snapshot=entry.snapshot;
+      let warning='';
+      damageForm.inert=true;
+      try{
+        if(snapshot.units.some((unit,i)=>!Array.from(damageUnitSelects[i].options).some(o=>o.value===unit))){
+          try{await abilityLoadIndex();}catch{}
+        }
+        if(snapshot.units.some((unit,i)=>!Array.from(damageUnitSelects[i].options).some(o=>o.value===unit)))throw Error('A saved character is no longer available. Your current team was not changed.');
+        snapshot.units.forEach((unit,i)=>{damageUnitSelects[i].value=unit;});
+        damageGearMemory.clear();damageGearOwners.fill(null);
+        damageEffectList.replaceChildren();damagePresetState.clear();
+        tdRows=[];tdUnitState.clear();tdEffectState.clear();tdRosterKey='';
+        damageRefreshPresets();damageTeamPreset.value='';
+        damageUpdateOptions();
+        damageGearSelects.forEach((gear,i)=>{
+          damageGearKeys.forEach(key=>{if(!personalSet(gear[key],snapshot.gear?.[i]?.[key])&&snapshot.gear?.[i]?.[key])warning='Some saved equipment is no longer available.';});
+          damageGearSecond(i);damageStoreGear(i);
+        });
+        personalRestoreFields(snapshot);
+        damageModeUI(false);
+        await abilityLoadUnit();
+        const saved=snapshot.ability||{};
+        if(saved.variant&&saved.variant!==abilityById('variant').value&&personalSet(abilityById('variant'),saved.variant)){
+          const request=++abilitySelectionRequest;
+          try{const {version}=await abilityLoadIndex();await abilityLoadDetail(version,saved.variant,request);}
+          catch{warning='The saved ability variant could not be loaded; check the ability selection.';}
+        }
+        personalRestoreFields(snapshot);
+        if(!personalSet(damageAbility,saved.value||'manual')){
+          damageAbility.value='manual';warning='Saved ability unavailable; its numerical inputs were restored in manual mode.';
+        }
+        damageAbilityUI(false,false);
+        personalSet(abilityById('level'),saved.level);
+        damageAbilityUI(false,false);
+        personalSet(abilityById('component'),saved.component);
+        if(Array.isArray(saved.counts)&&saved.counts.length===combinedDetectedCounts.length){combinedDetectedCounts=saved.counts.slice();}
+        damageAbilityUI(false,false);
+        // Keep entered values, including deliberate manual multiplier overrides.
+        personalRestoreFields(snapshot);
+        const mode=document.getElementById('damage-mode'),selectedMode=mode.value;
+        (snapshot.manual||[]).forEach(item=>{
+          if(!personalSet(mode,item.mode))return;
+          damageAddEffect(item.fields?.category||'Major Trace');
+          const row=damageEffectList.lastElementChild;
+          Object.entries(item.fields||{}).forEach(([key,value])=>{
+            const field=damageEffectField(row,key);
+            if(key==='unit'&&field&&!Array.from(field.options).some(o=>o.value===value))field.add(new Option(value,value));
+            personalSet(field,value);
+          });
+          damageRefreshEffectRow(row);
+        });
+        mode.value=selectedMode;
+        // Rebuild dynamic DoT controls from saved source states, not defaults.
+        damageModeUI(false);
+        tdRows=Array.isArray(snapshot.dot?.rows)?personalCopy(snapshot.dot.rows):[];
+        tdNextId=Math.max(Number(snapshot.dot?.nextId)||0,0,...tdRows.map(row=>Number(row.id)||0));
+        tdUnitState.clear();(snapshot.dot?.units||[]).forEach(([key,value])=>tdUnitState.set(key,value));
+        personalRestoreEffectMap(tdEffectState,snapshot.dot?.effects);
+        personalRestoreEffectMap(damagePresetState,snapshot.effects);
+        if(mode.value==='combined'&&damageCombinedParts().includes('teamdot')){tdRenderUnits();tdRenderRows();}
+        personalRestoreFields(snapshot);
+        monsterApplyElement();
+        damageRefreshEffectSources();
+        damageResult.classList.remove('show');damageError.textContent='';
+        personalName.value=entry.name;
+        personalMessage('Loaded '+entry.name+'.'+(warning?' '+warning:' Current enemy retained.'));
+      }catch(error){personalMessage(error.message||'Could not load this saved team.',true);}
+      finally{damageForm.inert=false;personalBusy=false;personalRender(entry.id);}
+    }
+    function personalSaveTeam(update=false){
+      if(personalBusy)return;
+      const name=personalName.value.trim();
+      if(!name){personalMessage('Enter a name for your team.',true);personalName.focus();return;}
+      if(!damageUnitSelects[0].value){personalMessage('Select a damage-dealing unit before saving.',true);return;}
+      const existing=update?personalTeams.find(x=>x.id===personalSelect.value):null;
+      if(update&&!existing)return;
+      if(personalTeams.some(x=>x.id!==existing?.id&&x.name.toLowerCase()===name.toLowerCase())){
+        personalMessage('A saved team already uses that name. Choose another name or update that team.',true);return;
+      }
+      if(!existing&&personalTeams.length>=50){personalMessage('You can save up to 50 teams. Delete an old team first.',true);return;}
+      const id=existing?.id||(globalThis.crypto?.randomUUID?.()||Date.now().toString(36)+'-'+Math.random().toString(36).slice(2));
+      const entry={id,name,snapshot:personalSnapshot()};
+      const next=existing?personalTeams.map(x=>x.id===id?entry:x):[...personalTeams,entry];
+      if(personalWrite(next)){personalRender(id);personalName.value=name;personalMessage((existing?'Updated ':'Saved ')+name+'. Only available in this browser.');}
+    }
+    personalSelect.addEventListener('change',()=>{
+      const entry=personalTeams.find(x=>x.id===personalSelect.value);
+      if(entry)personalLoad(entry);
+      else{personalName.value='';personalRender();personalMessage('Select a saved team or create a new one.');}
+    });
+    personalSave.addEventListener('click',()=>personalSaveTeam(false));
+    personalUpdate.addEventListener('click',()=>personalSaveTeam(true));
+    personalDelete.addEventListener('click',()=>{
+      const entry=personalTeams.find(x=>x.id===personalSelect.value);
+      if(!entry||!window.confirm('Delete saved team "'+entry.name+'"?'))return;
+      if(personalWrite(personalTeams.filter(x=>x.id!==entry.id))){personalName.value='';personalRender('');personalMessage('Deleted '+entry.name+'. Current calculator settings were kept.');}
+    });
+    personalName.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();personalSaveTeam(false);}});
+    damageForm.addEventListener('reset',()=>queueMicrotask(()=>{personalName.value='';personalRender('');personalMessage('Calculator reset. Your saved teams are unchanged.');}));
+    window.addEventListener('storage',event=>{if(event.key===personalStorageKey||event.key===null){personalTeams=personalRead();personalRender();}});
+    personalRender('');
+
     damageForm.addEventListener('submit',updateDamageResult);
     damageForm.addEventListener('input',() => { damageResult.classList.remove('show'); damageError.textContent=''; });
     damageForm.addEventListener('reset',() => { damageResult.classList.remove('show'); damageError.textContent=''; });
