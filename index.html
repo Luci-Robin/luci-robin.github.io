@@ -992,6 +992,14 @@ html.update-dialog-open { overflow: hidden; }
 .team-lineup-or::before{content:"or";color:var(--muted);font-size:11px;font-weight:600}
 @media(max-width:600px){.team-lineup{gap:7px;margin:6px 0 12px}.team-lineup-slot{gap:4px}.team-lineup-slot .team-lineup-icon{width:42px;height:42px}}
 .team-lineup-fallback::before{content:attr(data-initials)}
+
+.guide-compendium-link{cursor:pointer;transition:filter .16s ease,outline-color .16s ease;outline:2px solid transparent;outline-offset:3px;border-radius:12px;}
+.guide-compendium-link:hover,.guide-compendium-link:focus-visible{outline-color:#cc9cf6;filter:brightness(1.1);}
+.guide-compendium-link.relic-icon,.guide-compendium-link.team-lineup-icon,.guide-compendium-link.guide-character-icon{border-radius:50%;}
+.compendium-focused{outline:2px solid #cc9cf6;outline-offset:4px;border-radius:12px;box-shadow:0 0 18px rgba(185,138,232,.28);}
+.compendium-return-guide{margin:0 0 12px;width:auto;}
+.compendium-return-guide[hidden]{display:none!important;}
+@media(prefers-reduced-motion:reduce){.guide-compendium-link{transition:none;}}
 </style>
 <link rel="stylesheet" href="tier-list.css?v=2.2.0">
 </head>
@@ -1488,6 +1496,7 @@ html.update-dialog-open { overflow: hidden; }
 
 <section class="panel hidden" id="buff-compendium-page" aria-labelledby="buff-compendium-title">
   <div class="topline"><button class="back" type="button" data-home>← Menu</button><h2 id="buff-compendium-title" tabindex="-1">Buff and Debuff Compendium</h2></div>
+  <button id="compendium-return-guide" class="back compendium-return-guide" type="button" hidden>← Back to guide</button>
   <p class="description">Search effects by source. Light Cone values are in S1–S5 order. Conditions must be met for the selected hit. Not every displayed effect is automated in the calculator.</p>
   <div class="compendium-controls"><div><label for="compendium-search">Search Compendium</label><div class="compendium-search-wrap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m16 16 5 5"/></svg><input id="compendium-search" type="search" autocomplete="off" placeholder="Search character, relic, Light Cone, effect…"><button id="compendium-clear" class="compendium-clear" type="button" aria-label="Clear search" title="Clear search" disabled>✕</button></div></div><div><label for="compendium-filter">Category</label><select id="compendium-filter"><option value="">All sources</option><option>Light Cone</option><option>Relic / Planar</option><option>Major Trace</option><option>Eidolon</option><option>Reference only</option></select></div></div>
   <p id="compendium-count" class="compendium-count" role="status"></p>
@@ -3678,6 +3687,13 @@ html.update-dialog-open { overflow: hidden; }
 
     function loadPageFromURL() {
       const hash = window.location.hash.slice(1);
+      if(hash.startsWith('buff-compendium/')){
+        renderPage('buff-compendium');
+        requestAnimationFrame(()=>compendiumFollowHash(hash));
+        return;
+      }
+      const returnButton=document.getElementById('compendium-return-guide');
+      if(returnButton)returnButton.hidden=true;
       const page = hash === 'AhaIC' ? 'aha' : hash === 'aha' ? 'home' : hash;
       renderPage(Object.prototype.hasOwnProperty.call(pages, page) ? page : 'home');
     }
@@ -3690,6 +3706,8 @@ html.update-dialog-open { overflow: hidden; }
         window.history.pushState(null, '', url);
       }
       renderPage(page);
+      const returnButton=document.getElementById('compendium-return-guide');
+      if(returnButton)returnButton.hidden=true;
       window.scrollTo(0, 0);
     }
 
@@ -4422,20 +4440,20 @@ html.update-dialog-open { overflow: hidden; }
         const used=new Set();
         const ranks=[...new Set(effects.map(e=>e.rank))].sort((a,b)=>a-b);
         ranks.forEach(rank=>{
-          const key=rank==='EX'?'EX':'E'+rank,row=document.createElement('div');row.className='comp-eid-rank';
+          const key=rank==='EX'?'EX':'E'+rank,row=document.createElement('div');row.className='comp-eid-rank';row.dataset.compendiumRank=key;
           if(art[key]){row.classList.add('has-art');row.append(compendiumImage(art[key],source+' '+key,'comp-eid-art'));used.add(key);}
           const body=document.createElement('div'),title=document.createElement('h4');title.textContent=key;body.append(title,listFor(effects.filter(e=>e.rank===rank)));row.append(body);card.append(row);
         });
         const extra=Object.entries(art).filter(([key])=>!used.has(key));
         if(extra.length){
           const strip=document.createElement('div');strip.className='comp-eid-strip';
-          extra.forEach(([key,path])=>{const figure=document.createElement('figure'),caption=document.createElement('figcaption');caption.textContent=key;figure.append(compendiumImage(path,source+' '+key,'comp-eid-art'),caption);strip.append(figure);});
+          extra.forEach(([key,path])=>{const figure=document.createElement('figure'),caption=document.createElement('figcaption');caption.textContent=key;figure.dataset.compendiumRank=key;figure.append(compendiumImage(path,source+' '+key,'comp-eid-art'),caption);strip.append(figure);});
           card.append(strip);
         }
       }else if(effects.length)card.append(listFor(effects));
       if(reference){const p=document.createElement('p');p.className='compendium-reference';p.textContent='Reference / combat conditions: '+reference;card.append(p);}
       if(!effects.length&&!reference){const p=document.createElement('p');p.className='compendium-reference';p.textContent='No supported direct-hit modifier collected.';card.append(p);}
-      compendiumGrid.append(card);compendiumCards.push({card,category,text:card.textContent.toLowerCase(),count:effects.filter(effect=>!effect.referenceOnly&&!effect.manualOnly).length});
+      compendiumGrid.append(card);compendiumCards.push({card,category,source,text:card.textContent.toLowerCase(),count:effects.filter(effect=>!effect.referenceOnly&&!effect.manualOnly).length});
     }
     [...new Set([...Object.keys(damagePresetData.cones),...Object.keys(compendiumConeArt)])].sort((a,b)=>a.localeCompare(b)).forEach(source=>{
       const cone=damagePresetData.cones[source];
@@ -4467,6 +4485,123 @@ html.update-dialog-open { overflow: hidden; }
     compendiumSearch.addEventListener('input',compendiumRefresh);compendiumFilter.addEventListener('change',compendiumRefresh);
     document.getElementById('compendium-clear').addEventListener('click',()=>{compendiumSearch.value='';compendiumRefresh();compendiumSearch.focus();});
     compendiumRefresh();
+
+    // Deep links from guide artwork to the existing combat-effect reference cards.
+    const compendiumNameKey=value=>String(value||'').normalize('NFKC').toLowerCase().replace(/[’‘]/g,"'").replace(/[^\p{L}\p{N}]/gu,'');
+    const compendiumAssetKey=value=>{
+      try{return decodeURIComponent(String(value||'').split(/[?#]/)[0]).split('/').pop().normalize('NFKC').toLowerCase();}
+      catch{return '';}
+    };
+    const compendiumFind=(category,name)=>compendiumCards.find(item=>item.category===category&&compendiumNameKey(item.source)===compendiumNameKey(name));
+    const compendiumArtLookup=(category,img)=>{
+      const filename=compendiumAssetKey(img?.getAttribute('src'));
+      if(!filename)return null;
+      if(category==='Light Cone'||category==='Relic / Planar'){
+        const catalogue=category==='Light Cone'?compendiumConeArt:compendiumRelicArt;
+        const match=Object.entries(catalogue).find(([,path])=>compendiumAssetKey(path)===filename);
+        return match?compendiumFind(category,match[0]):null;
+      }
+      return null;
+    };
+    function compendiumHref(item,rank=''){
+      return '#buff-compendium/'+[item.category,item.source,...(rank?[rank]:[])].map(encodeURIComponent).join('/');
+    }
+    function compendiumFollowHash(hash){
+      if(!hash.startsWith('buff-compendium/')||window.location.hash.slice(1)!==hash)return;
+      let parts;
+      try{parts=hash.split('/').slice(1).map(decodeURIComponent);}catch{return;}
+      const [category,source,rank]=parts;
+      const item=compendiumFind(category,source);
+      const back=document.getElementById('compendium-return-guide');
+      back.hidden=!history.state?.compendiumGuide;
+      if(!item)return;
+      // A stale search or category filter must never hide a linked entry.
+      compendiumSearch.value='';compendiumFilter.value='';compendiumRefresh();
+      compendiumGrid.querySelectorAll('.compendium-focused').forEach(el=>el.classList.remove('compendium-focused'));
+      const target=rank?Array.from(item.card.querySelectorAll('[data-compendium-rank]')).find(el=>el.dataset.compendiumRank===rank)||item.card:item.card;
+      target.classList.add('compendium-focused');
+      target.tabIndex=-1;
+      target.focus({preventScroll:true});
+      const controls=document.querySelector('.compendium-controls');
+      const offset=(controls?.getBoundingClientRect().height||0)+24;
+      window.scrollTo({top:Math.max(0,window.scrollY+target.getBoundingClientRect().top-offset),behavior:'instant'});
+      syncCompendiumTopButton();
+    }
+    function openCompendiumEntry(item,rank=''){
+      const previous=window.location.hash.slice(1);
+      const url=new URL(window.location.href);
+      url.hash=compendiumHref(item,rank);
+      if(url.href!==window.location.href)history.pushState({compendiumGuide:previous,guideScroll:window.scrollY},'',url);
+      renderPage('buff-compendium');
+      requestAnimationFrame(()=>compendiumFollowHash(url.hash.slice(1)));
+    }
+    document.getElementById('compendium-return-guide').addEventListener('click',()=>{
+      const state=history.state;
+      if(!state?.compendiumGuide)return;
+      history.back();
+      window.addEventListener('popstate',()=>requestAnimationFrame(()=>window.scrollTo(0,state.guideScroll||0)),{once:true});
+    });
+    function bindCompendiumLink(node,item,rank=''){
+      if(!node||!item||node.dataset.compendiumLink)return;
+      const title='View '+item.source+(rank?' '+rank:'')+' in the Compendium';
+      node.dataset.compendiumLink=compendiumHref(item,rank);
+      node.classList.add('guide-compendium-link');
+      node.setAttribute('role','link');node.tabIndex=0;
+      node.setAttribute('aria-label',title);
+      if(!node.title)node.title=title;
+      const activate=event=>{
+        if(event.type==='keydown'&&!['Enter',' '].includes(event.key))return;
+        if(event.target.closest('a,button,input,select,textarea'))return;
+        event.preventDefault();event.stopPropagation();
+        if(event.ctrlKey||event.metaKey){window.open(node.dataset.compendiumLink,'_blank','noopener');return;}
+        openCompendiumEntry(item,rank);
+      };
+      node.addEventListener('click',activate);
+      node.addEventListener('keydown',activate);
+    }
+    function compendiumCharacterEntry(name){
+      const canonical=damageNormalize(name);
+      return compendiumFind('Major Trace',canonical)||compendiumFind('Eidolon',canonical)||compendiumFind('Reference only',canonical);
+    }
+    function wireGuideCompendiumLinks(){
+      document.querySelectorAll('.guide-section .lightcone-card').forEach(card=>{
+        const item=compendiumFind('Light Cone',card.querySelector('.lightcone-name')?.textContent)||compendiumArtLookup('Light Cone',card.querySelector('img'));
+        bindCompendiumLink(card,item);
+      });
+      document.querySelectorAll('.guide-section .relic-card').forEach(card=>{
+        const pair=card.querySelectorAll('.relic-pair img');
+        if(pair.length){pair.forEach(img=>bindCompendiumLink(img,compendiumArtLookup('Relic / Planar',img)||compendiumFind('Relic / Planar',img.alt)));return;}
+        bindCompendiumLink(card,compendiumFind('Relic / Planar',card.querySelector('.relic-name')?.textContent)||compendiumArtLookup('Relic / Planar',card.querySelector('img')));
+      });
+      document.querySelectorAll('.guide-section .investment-card').forEach(card=>{
+        const img=card.querySelector('img'),path=img?.getAttribute('src')||'';
+        if(path.includes('/lightcones/')){bindCompendiumLink(card,compendiumArtLookup('Light Cone',img));return;}
+        if(path.includes('/eidolons/')){
+          const filename=compendiumAssetKey(path);
+          for(const [name,entries] of Object.entries(compendiumEidolonArt)){
+            const found=Object.entries(entries).find(([,art])=>compendiumAssetKey(art)===filename);
+            if(found){bindCompendiumLink(card,compendiumFind('Eidolon',name),found[0]);return;}
+          }
+          const name=damageNormalize(card.querySelector('.investment-name')?.textContent||'');
+          const rank=(card.querySelector('.investment-level')?.textContent||'').trim().replace(/^EX1$/,'EX');
+          bindCompendiumLink(card,compendiumFind('Eidolon',name),rank);return;
+        }
+        // Trace priority cards link to the character's combat reference, not a fabricated individual trace entry.
+        if(path.includes('/traces/')){
+          const page=card.closest('.panel');
+          const name=page?.querySelector('.guide-portrait h2')?.textContent||page?.querySelector('.guide-identity img')?.alt||'';
+          if(name)bindCompendiumLink(card,compendiumCharacterEntry(name));
+        }
+      });
+      document.querySelectorAll('.guide-header .guide-identity > img').forEach(img=>bindCompendiumLink(img,compendiumCharacterEntry(img.alt)));
+      document.querySelectorAll('.team-lineup .team-lineup-icon').forEach(icon=>{
+        const item=compendiumCharacterEntry(icon.title);
+        if(item){icon.closest('.team-lineup')?.removeAttribute('aria-hidden');bindCompendiumLink(icon,item);}
+      });
+    }
+    // The team portraits are generated by a later script, so wait for all scripts.
+    if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',wireGuideCompendiumLinks,{once:true});
+    else wireGuideCompendiumLinks();
 
     damageRefreshPresets();
     damageUpdateOptions();
